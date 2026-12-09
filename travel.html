@@ -7,6 +7,8 @@
 <title>Node Expense: Split Bills on Group Trips</title>
 <meta name="description" content="Split group trip expenses fairly — flights, hotels, food, and more. Every currency stays exact, exclude whoever skipped, and export it as one report. Friends can join from the web, too.">
 <link rel="icon" type="image/png" href="./assets/icon.png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://dizzydogstudio.github.io/travel.html">
 <link rel="alternate" hreflang="en" href="https://dizzydogstudio.github.io/travel.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://dizzydogstudio.github.io/Taiwan-travel.html">
@@ -42,7 +44,7 @@
   }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
   a { color: inherit; text-decoration: none; }
-  .phone { filter: drop-shadow(0 18px 38px rgba(24,24,40,0.14)) drop-shadow(0 2px 8px rgba(24,24,40,0.10)); }
+  .phone { height: auto; filter: drop-shadow(0 18px 38px rgba(24,24,40,0.14)) drop-shadow(0 2px 8px rgba(24,24,40,0.10)); }
 
   /* apple download button */
   .dl { display: inline-flex; align-items: center; gap: 11px; background: var(--indigo); color: #fff;
@@ -192,7 +194,7 @@
     <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
     <span><small>Download on the</small><b>App Store</b></span>
   </a>
-  <div class="hero-meta">Free to start &nbsp;·&nbsp; Friends join free &nbsp;·&nbsp; No sign-up required &nbsp;·&nbsp; <span style="white-space:nowrap">iPhone, iPad &amp; Mac</span> &nbsp;·&nbsp; <span style="white-space:nowrap">Friends can join on the web</span></div>
+  <div class="hero-meta">Free to start &nbsp;·&nbsp; <span style="white-space:nowrap">14-day free trial</span> &nbsp;·&nbsp; <span style="white-space:nowrap">Friends join free</span> &nbsp;·&nbsp; <span style="white-space:nowrap">No sign-up required</span> &nbsp;·&nbsp; <span style="white-space:nowrap">iPhone, iPad &amp; Mac</span> &nbsp;·&nbsp; <span style="white-space:nowrap">Friends can join on the web</span></div>
   <div class="hero-scenarios">
     <span>Also perfect for</span>
     <a class="scen" href="./roommates.html"><span class="scen-emoji" aria-hidden="true">🏠</span>Roommates<svg class="scen-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -246,9 +248,10 @@
         <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>An approximate net combines them into one number, using the day's rate</li>
         <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Settle each currency on its own, or the whole trip in one — each expense keeps the rate from the day it was saved</li>
         <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>A reminder bell nudges anyone who still owes you</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Go PRO and cover up to 4 friends in each group — they add expenses free, no PRO needed</li>
       </ul>
     </div>
-    <div class="feat-img"><img class="phone" src="./assets/phone-travel-summary.png" alt="Japan trip group screen — balances shown separately in JPY and USD, with an approximate net and reminder bells"></div>
+    <div class="feat-img"><img class="phone" src="./assets/phone-travel-summary.webp" alt="Japan trip group screen — balances shown separately in JPY and USD, with an approximate net and reminder bells" width="720" height="1564" decoding="async"></div>
   </section>
 
   <section class="report">
@@ -262,7 +265,7 @@
         <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Looks just as sharp on iPad as iPhone — great for reviewing the trip together</li>
       </ul>
     </div>
-    <img class="phone report-img" src="./assets/phone-travel-report.png" alt="Japan Group Expense Report on iPad — member balances by currency, suggested settle-ups, and an itemized expense list">
+    <img class="phone report-img" src="./assets/phone-travel-report.webp" alt="Japan Group Expense Report on iPad — member balances by currency, suggested settle-ups, and an itemized expense list" width="1000" height="695" decoding="async" loading="lazy">
   </section>
 
   <section class="feat alt">
@@ -276,7 +279,7 @@
         <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Works with any split mode — equal, percentage, exact amount, or Pick &amp; Pay</li>
       </ul>
     </div>
-    <div class="feat-img"><img class="phone" src="./assets/phone-travel-exclusion.png" alt="Add Expense screen for Tokyo Tower observation deck — Taylor excluded, cost split equally between the two remaining members"></div>
+    <div class="feat-img"><img class="phone" src="./assets/phone-travel-exclusion.webp" alt="Add Expense screen for Tokyo Tower observation deck — Taylor excluded, cost split equally between the two remaining members" width="720" height="1564" decoding="async" loading="lazy"></div>
   </section>
 
   <section class="feat">
@@ -292,7 +295,7 @@
         <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Location is off until you turn it on in Settings</li>
       </ul>
     </div>
-    <div class="feat-img"><img class="phone" src="./assets/phone-travel-map.png" alt="Spending Map of Tokyo — pins at Shibuya, Tokyo Tower, Senso-ji Temple, Tokyo Skytree, Ginza, Tokyo Station and Tsukiji, each sized by the amount spent and colored by category"></div>
+    <div class="feat-img"><img class="phone" src="./assets/phone-travel-map.webp" alt="Spending Map of Tokyo — pins at Shibuya, Tokyo Tower, Senso-ji Temple, Tokyo Skytree, Ginza, Tokyo Station and Tsukiji, each sized by the amount spent and colored by category" width="720" height="1564" decoding="async" loading="lazy"></div>
   </section>
 
   <section class="feat alt">
@@ -306,7 +309,7 @@
         <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Back-date each expense to the day it happened</li>
       </ul>
     </div>
-    <div class="feat-img"><img class="phone" src="./assets/phone-travel-add-later.png" alt="Add Expense screen dated September 15 — the typed address 2-3-1 Asakusa, Taito City, Tokyo, with the matched address shown below it"></div>
+    <div class="feat-img"><img class="phone" src="./assets/phone-travel-add-later.webp" alt="Add Expense screen dated September 15 — the typed address 2-3-1 Asakusa, Taito City, Tokyo, with the matched address shown below it" width="720" height="1564" decoding="async" loading="lazy"></div>
   </section>
 
 </main>
@@ -317,7 +320,7 @@
 
 <style>
   .cmp-card { max-width: 840px; margin: 0 auto; border: 1px solid var(--line,#ececef); border-radius: 16px; overflow-x: auto; }
-  .cmp-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+  .cmp-table { width: 100%; min-width: 340px; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
   .cmp-table th, .cmp-table td { padding: 13px 8px; text-align: center; }
   .cmp-table thead th { background: var(--bg-soft,#f7f7f9); font-weight: 600; font-size: 13.5px; padding: 15px 8px; }
   .cmp-table thead th.cmp-feat { text-align: left; padding-left: 18px; color: var(--muted,#6b7280); font-weight: 500; width: 38%; }
@@ -345,27 +348,26 @@
           <th class="cmp-me">Node Expense</th>
           <th>Splitwise</th>
           <th>Tricount</th>
-          <th>Settle Up</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td class="cmp-feat">Scan a receipt and split it line by line</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td><td class="cmp-no">&mdash;</td></tr>
-        <tr><td class="cmp-feat">Import a saved photo, not just the live camera</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td><td class="cmp-no">&mdash;</td></tr>
-        <tr><td class="cmp-feat">Split a single item by quantity <span style="color:#a5a3ad;">(one beer, not the round)</span></td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td><td class="cmp-no">&mdash;</td><td class="cmp-no">&mdash;</td></tr>
-        <tr><td class="cmp-feat">Your receipts are never used to train AI models <sup style="color:var(--indigo,#4f46e5);">1</sup></td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-part">May train</td><td class="cmp-no">&mdash;</td><td class="cmp-no">&mdash;</td></tr>
-        <tr><td class="cmp-feat">Settle up via Venmo, Cash App, PayPal, Apple Cash, Zelle, LINE &amp; WeChat</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-part">Venmo/PayPal</td><td class="cmp-no">&mdash;</td><td class="cmp-no">&mdash;</td></tr>
-        <tr><td class="cmp-feat">Smart debt simplification</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td><td><span class="cmp-yes">&#10003;</span></td></tr>
-        <tr><td class="cmp-feat">Record a refund on any expense</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-part">Web only</td><td class="cmp-no">&mdash;</td><td class="cmp-no">&mdash;</td></tr>
-        <tr><td class="cmp-feat">Personal spending tracker &mdash; solo, on-device</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td><td class="cmp-no">&mdash;</td><td class="cmp-no">&mdash;</td></tr>
-        <tr><td class="cmp-feat">No phone, email, or sign-up required</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td><td><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td></tr>
-        <tr><td class="cmp-feat">Pay once for life &mdash; no subscription</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td><td class="cmp-part">Free</td><td class="cmp-no">&mdash;</td></tr>
+        <tr><td class="cmp-feat">Scan a receipt and split it line by line</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td></tr>
+        <tr><td class="cmp-feat">Import a saved photo, not just the live camera</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td></tr>
+        <tr><td class="cmp-feat">Split a single item by quantity <span style="color:#a5a3ad;">(one beer, not the round)</span></td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td><td class="cmp-no">&mdash;</td></tr>
+        <tr><td class="cmp-feat">Your receipts are never used to train AI models <sup style="color:var(--indigo,#4f46e5);">1</sup></td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-part">May train</td><td class="cmp-no">&mdash;</td></tr>
+        <tr><td class="cmp-feat">Settle up via Venmo, Cash App, PayPal, Apple Cash, Zelle, LINE &amp; WeChat</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-part">Venmo/PayPal</td><td class="cmp-part">bunq</td></tr>
+        <tr><td class="cmp-feat">Smart debt simplification</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td><span class="cmp-yes">&#10003;</span></td><td class="cmp-part">Partial</td></tr>
+        <tr><td class="cmp-feat">Record a refund on any expense</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-part">Web only</td><td class="cmp-no">&mdash;</td></tr>
+        <tr><td class="cmp-feat">Personal spending tracker &mdash; solo, on-device</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td><td class="cmp-no">&mdash;</td></tr>
+        <tr><td class="cmp-feat">No phone, email, or sign-up required</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td><td><span class="cmp-yes">&#10003;</span></td></tr>
+        <tr><td class="cmp-feat">Pay once for life &mdash; no subscription</td><td class="cmp-me"><span class="cmp-yes">&#10003;</span></td><td class="cmp-no">&mdash;</td><td class="cmp-part">Free</td></tr>
       </tbody>
     </table>
   </div>
   <ol class="cmp-notes">
     <li>Per Splitwise's privacy policy, a third-party OCR vendor &ldquo;may &hellip; train an algorithm on receipts you provide.&rdquo; Node's personal scans stay on-device; group scans use Google's paid Gemini API, which is not used to train Google's models.</li>
-    <li>Comparison based on each app's publicly available App Store description and privacy policy as of <strong style="color:var(--muted,#6b7280); font-weight:600;">July 5, 2026</strong>, with the receipt-scanning rows re-checked <strong style="color:var(--muted,#6b7280); font-weight:600;">November 6, 2026</strong>; features may change over time.</li>
-    <li>Node Expense is an iPhone, iPad &amp; Mac app, with a web companion for group members. Splitwise, Tricount, and Settle Up are trademarks of their respective owners and are not affiliated with or endorsers of Node Expense.</li>
+    <li>Comparison based on each app's publicly available App Store description and privacy policy as of <strong style="color:var(--muted,#6b7280); font-weight:600;">July 5, 2026</strong>, with every row re-checked <strong style="color:var(--muted,#6b7280); font-weight:600;">December 9, 2026</strong>; features may change over time.</li>
+    <li>Node Expense is an iPhone, iPad &amp; Mac app, with a web companion for group members. Splitwise and Tricount are trademarks of their respective owners and are not affiliated with or endorsers of Node Expense.</li>
   </ol>
 </section>
 
