@@ -332,7 +332,7 @@
 
 <!-- ========== ENGLISH ========== -->
 <div class="lang-content active" id="lang-en">
-  <div class="meta"><strong>Last Updated:</strong> 2026-11-26 &nbsp;·&nbsp; <strong>Platform:</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Last Updated:</strong> 2026-12-09 &nbsp;·&nbsp; <strong>Platform:</strong> iOS, iPadOS, macOS, web</div>
 
   <h2><span class="section-number">1</span>Overview</h2>
   <p>Node Expense: Track Together ("we", "our") respects your privacy. This Privacy Policy explains what data Node Expense collects, how it is used, and what choices you have when using Node Expense. This policy also covers the Node Expense website for group members (the "web companion", at expense-tracker-70311.web.app), which lets people without an iPhone, iPad or Mac join a group and view its expenses and balances in a web browser.</p>
@@ -382,6 +382,9 @@
   <h3>Cross-Device License Sync (Sign in with Apple)</h3>
   <p>No account or sign-in is required to use the Node Expense app. If you own PRO on more than one device (iPhone, iPad, or Mac) signed in to the same Apple Account, you can <strong>optionally</strong> tap <strong>Sign in with Apple</strong> on the Subscription screen to sync your PRO license across them. We request <strong>no name and no email</strong> — only the stable, app-specific identifier Apple provides. That identifier is used <strong>solely</strong> to match your PRO license (and any App Store offer codes you have redeemed) to the same subscriber profile on each device, through RevenueCat, and to count a purchase your devices share as one PRO member in groups. For that, our servers check Apple's sign-in token and keep only a one-way hash of the identifier, together with the app identifiers of your signed-in devices (up to 10); disconnecting a device removes it from that list. It is <strong>never</strong> used for advertising, tracking, or profiling. You can disconnect a device at any time from the Subscription screen, and you can revoke the sign-in entirely in iOS/iPadOS Settings (System Settings on Mac) → your Apple Account → Sign in with Apple.</p>
 
+  <h3>Moving to a new device</h3>
+  <p>When you set up a new iPhone or iPad from a backup of your old one (or by transferring directly from it), Node Expense keeps you as the same member of your groups, with no account or sign-in. To do this, the app creates a random key on each device and keeps it in that device's keychain. The key is not synced through iCloud Keychain; it moves only inside your device's encrypted backup or a direct device-to-device transfer. Our servers keep only a one-way hash of the key, linked to the app identifier the key belongs to, with when it was last updated and when and how many times it was used. When the app on a new device finds a key from the same kind of device (an iPhone key on an iPhone, an iPad key on an iPad) and no sign-in, it sends the key and that app identifier to our servers; if the hash matches, the device continues as the same member. The key is never used for anything else, and it is not shared with anyone. If the key is missing or doesn't match, the app starts as a new member, as before.</p>
+
   <h3>Web companion (website)</h3>
   <p>The app needs no account or sign-in. The web companion does: you sign in with a Google account or with a one-time link sent to your email address, through Firebase Authentication. Firebase keeps your email address (and, for Google, the name and profile picture Google provides) so you can sign in again; your email is never shown to other group members. The name you enter when you join is your display name in that group, like in the app.</p>
   <p>When you sign in, the website records that a web client is in use, with your browser's language, so group features that need every member's device to be up to date keep working. Members of your groups see a <strong>Web</strong> label next to your name. The website currently lets you view groups, join a group, take over a place someone added for you by name, confirm or reject a payment someone recorded to you, record a payment, add group expenses and edit or delete your own, vote on deleting a group, and leave a group. A web sign-in gets the same 14-day free trial as the app, starting the first time you are in a group; its start date is stored with your web sign-in so it can't be restarted.</p>
@@ -400,7 +403,7 @@
       <tr><td><strong>Firebase Analytics</strong></td><td>Usage analytics, tied to a random identifier the app creates (no name or email); on the web companion, only if you allow it, tied to your web sign-in's identifier</td></tr>
       <tr><td><strong>Firebase Firestore</strong></td><td>Group data syncing (expenses, members, settlements, deletion requests); public Taiwan uniform-invoice lottery winning numbers</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>Receipt photos for group expenses, profile photos and group photos (compressed JPEG; who can see each is described in section 9.2)</td></tr>
-      <tr><td><strong>Firebase Authentication</strong></td><td>Anonymous user identification in the app, so subscriptions continue without a sign-in or account; on the web companion, sign-in with a Google account or an email link</td></tr>
+      <tr><td><strong>Firebase Authentication</strong></td><td>Anonymous user identification in the app, so subscriptions continue without a sign-in or account, and so a new device set up from your backup continues as the same member; on the web companion, sign-in with a Google account or an email link</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Optional sign-in to the web companion with your Google account (email address, name and profile picture)</td></tr>
       <tr><td><strong>Firebase Cloud Functions</strong></td><td>Background tasks including group deletion, push notification delivery, adding and claiming people added by name, checking App Store purchases for group access, and linking devices signed in with Apple</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Push notifications for group activity, in the app and, if you turn them on, in your web browser</td></tr>
@@ -409,6 +412,8 @@
       <tr><td><strong>Firebase App Check</strong></td><td>Fraud and abuse prevention for backend API calls; on the web companion it uses Google reCAPTCHA Enterprise, which checks information about your browser and device</td></tr>
       <tr><td><strong>Firebase Crashlytics</strong></td><td>Crash reporting and stability diagnostics</td></tr>
       <tr><td><strong>Apple Maps (MapKit)</strong></td><td>Suggests matching places as you type an address or place name, turns your device's position into an address, turns a typed address or place name into map coordinates, and finds a scanned receipt's store from the address, name or phone number printed on it, when Location Tracking is on</td></tr>
+      <tr><td><strong>7-Eleven Taiwan store map (emap.pcsc.com.tw)</strong></td><td>Looks up the name and address of the 7-ELEVEN store that issued a scanned Taiwan e-invoice, using the store number printed on it, when Location Services and Location Tracking are on; only that store number is sent (see section 7)</td></tr>
+      <tr><td><strong>Taiwan Ministry of Finance business registry (eip.fia.gov.tw)</strong></td><td>Looks up the registered address of the store that issued a scanned Taiwan invoice (an e-invoice or a cash-register uniform invoice), using the seller's tax ID printed on it, when Location Services and Location Tracking are on; only that tax ID is sent, and only for receipts from stores in Taiwan (see section 7)</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>Exchange rates for currency conversion; only a currency code is sent</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>Hosts our website, including the page a group invite link opens; the link carries the group's share code, and the page uses no cookies, analytics or third-party scripts; it also links to the web companion for people without an Apple device</td></tr>
       <tr><td><strong>Firebase Hosting</strong></td><td>Hosts the web companion; an invite link opened there carries the group's share code in the part of the address that is never sent to a server</td></tr>
@@ -460,6 +465,7 @@
     <li><strong>Personal expenses:</strong> the location is stored only on your device.</li>
     <li><strong>Group expenses:</strong> the location is part of the expense and is synced through Firebase Firestore, so every member of the group can see it (see section 9.2).</li>
     <li><strong>Looking up places:</strong> to suggest matching places as you type, to turn your current position into an address, or to turn a typed address or place name into a point on the map, the app sends that text or position to Apple's Maps service. For a typed place name, it also sends the general area of your other located expenses from around the same date, so suggestions and results favour where you actually were. When you scan a receipt, the store's address, name or phone number printed on it is sent the same way to find the store. Nothing else about you or your expenses is sent, and Apple handles these requests under its own privacy policy.</li>
+    <li><strong>Taiwan invoices:</strong> this applies only to receipts from stores in Taiwan; a receipt from anywhere else is never sent to these services. A Taiwan e-invoice usually prints the seller's tax ID but not the store's address, and a cash-register uniform invoice (收銀機統一發票) may print only part of it. When you scan one while Location Services and Location Tracking are both on, the app sends that tax ID to the Taiwan Ministry of Finance's public business registry (eip.fia.gov.tw) to find the store's registered address, which then fills in the expense's location. For a 7-ELEVEN invoice it first sends the printed store number to 7-Eleven Taiwan's store map (emap.pcsc.com.tw). Only those numbers are sent, nothing about you or your expenses; like any website, the Ministry and 7-Eleven see your device's IP address. If you have typed an address yourself, the invoice prints its own complete address, or location is off, nothing is sent. The items an e-invoice lists in its QR code are read on your device and added to the expense's note, which is stored and shared like any note you write (for example, with the other members when the expense is in a group).</li>
   </ul>
   <p>You can turn Location Tracking off at any time in the app, and withdraw location access in iOS/iPadOS Settings (System Settings on Mac).</p>
 
@@ -493,6 +499,7 @@
     <li>Group settlements (payment records between members)</li>
     <li>Group deletion requests and member votes</li>
     <li>Trial start dates (for reinstall recovery, and for web sign-ins)</li>
+    <li>Device-move keys: a one-way hash of the random key each device keeps in its keychain, linked to its app identifier, with when it was last updated and when and how many times it was used to continue on a new device (see section 2)</li>
     <li>Group access: each member's PRO and free-trial end dates, saved in every group they belong to; and App Store purchase records (transaction identifier, product, expiry date, whether refunded, and the app identifiers of the devices that hold the purchase), which are never shown to other members (see section 2); and, only if you use Sign in with Apple, a one-way hash of Apple's identifier with the app identifiers of your signed-in devices</li>
     <li>Push notification tokens (FCM), together with your notification settings (which kinds of notifications you want, and which groups you have turned off) and an unread badge count; for the web companion, a record that a web client is in use, your browser's language and, if you turned notifications on, that browser's notification token</li>
     <li>Optional payment handles for settle-up deep links (Venmo, Cash App and PayPal.me usernames; an Apple Cash phone number, which opens Messages rather than a payment app; and a Zelle phone number or email, a LINE ID and a WeChat ID, which open nothing at all and are simply shown to group members to copy)</li>
@@ -532,7 +539,7 @@
     <li>On the web companion, open a group's <strong>Members</strong> tab and choose <strong>Leave Group</strong> to leave it (once your balance is settled, as in the app).</li>
     <li>Once you have left all your groups, <strong>Delete My Web Sign-in</strong> on the website's <strong>Your groups</strong> page deletes your sign-in email address from Firebase Authentication and signs you out (see section 2).</li>
     <li>Signing out of the web companion deletes the copy of group data and your sign-in kept in that browser, and stops notifications there.</li>
-    <li>Uninstalling Node Expense removes all locally stored data from your device</li>
+    <li>Uninstalling Node Expense removes all locally stored data from your device, except the few identifiers the app keeps in your device's keychain (the app identifier used to restore your PRO purchase and the device-move key), which your device keeps so a reinstall can continue where you left off. Erasing the device removes them.</li>
   </ul>
   <p>Note: Firebase group data may persist until the group is formally deleted through the in-app deletion flow.</p>
 
@@ -562,7 +569,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-zh-hant">
-  <div class="meta"><strong>最後更新：</strong>2026-11-26 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、網頁</div>
+  <div class="meta"><strong>最後更新：</strong>2026-12-09 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、網頁</div>
 
   <h2><span class="section-number">1</span>概覽</h2>
   <p>Node Expense: Track Together（以下簡稱「我們」）尊重您的隱私。本隱私權政策說明 Node Expense 所收集的資料、其使用方式，以及您在使用 Node Expense 時所擁有的選擇。本政策也適用於供群組成員使用的 Node Expense 網站（網頁版，網址為 expense-tracker-70311.web.app），讓沒有 iPhone、iPad 或 Mac 的人也能在網頁瀏覽器中加入群組，並查看群組的費用與餘額。</p>
@@ -612,6 +619,9 @@
   <h3>跨裝置授權同步（透過 Apple 登入）</h3>
   <p>使用 Node Expense App <strong>無需帳戶或登入</strong>。若您在多台使用同一 Apple 帳戶的裝置（iPhone、iPad 或 Mac）上擁有 PRO，您可以在「訂閱」頁面<strong>選擇性地</strong>點按<strong>透過 Apple 登入</strong>，將您的 PRO 授權同步至這些裝置。我們<strong>不會索取您的姓名或電子郵件</strong>——僅取得 Apple 提供的穩定、僅限本應用程式的識別碼。該識別碼<strong>僅</strong>用於透過 RevenueCat 在每台裝置上將您的 PRO 授權（以及您兌換過的任何 App Store 優惠代碼）比對至同一個訂閱者身分，並讓您各裝置共用的購買在群組中只算作一位 PRO 成員，<strong>絕不會</strong>用於廣告、追蹤或建立個人檔案。為此，我們的伺服器會驗證 Apple 的登入權杖，並只保留該識別碼的單向雜湊值，以及您已登入裝置（最多 10 台）的 App 識別碼；中斷某台裝置的連結後，該裝置即會從清單中移除。您可隨時在「訂閱」頁面中斷某台裝置的連結，也可以在「iOS/iPadOS 設定（Mac 上為系統設定） → 您的 Apple 帳戶 → 透過 Apple 登入」中完全撤銷授權。</p>
 
+  <h3>換到新裝置</h3>
+  <p>當您以舊裝置的備份設定新的 iPhone 或 iPad（或直接從舊裝置移轉）時，Node Expense 會讓您繼續以同一位成員的身分留在您的群組中，無需帳戶或登入。為此，App 會在每台裝置上產生一組隨機金鑰，並保存在該裝置的鑰匙圈中。這組金鑰不會透過 iCloud 鑰匙圈同步，只會隨著裝置的加密備份或裝置間的直接移轉而移動。我們的伺服器只保留這組金鑰的單向雜湊值，並連結到該金鑰所屬的 App 識別碼，另記錄最後更新的時間，以及使用的時間與次數。當新裝置上的 App 找到來自同類裝置的金鑰（iPhone 的金鑰用於 iPhone、iPad 的金鑰用於 iPad），且尚未登入時，會將這組金鑰與該 App 識別碼傳送至我們的伺服器；若雜湊值相符，該裝置便以同一位成員的身分繼續使用。這組金鑰不會用於其他任何用途，也不會與任何人分享。若金鑰遺失或不相符，App 會如同以往，以新成員的身分開始。</p>
+
   <h3>網頁版（網站）</h3>
   <p>App 無需帳戶或登入，網頁版則需要：您可以透過 Firebase Authentication，以 Google 帳戶或寄到您電子郵件地址的一次性連結登入。Firebase 會保存您的電子郵件地址（若使用 Google，另含 Google 提供的姓名與頭像），讓您日後可以再次登入；您的電子郵件絕不會顯示給其他群組成員。您加入群組時輸入的名稱，就是您在該群組中的顯示名稱，與 App 相同。</p>
   <p>登入時，網站會記錄有網頁用戶端正在使用，以及您瀏覽器的語言，讓需要每位成員的裝置都保持最新的群組功能能繼續運作。您所在群組的成員會在您的名稱旁看到<strong>網頁版</strong>標籤。網站目前可讓您查看群組、加入群組、接手他人以名字為您新增的位置、確認或拒絕他人記錄給您的付款、記錄付款、新增群組費用並編輯或刪除您自己的費用、對刪除群組投票，以及離開群組。網頁版登入可享有與 App 相同的 14 天免費試用，從您首次加入群組時開始；試用開始日期會與您的網頁版登入一併儲存，因此無法重新開始。</p>
@@ -630,7 +640,7 @@
       <tr><td><strong>Firebase Analytics</strong></td><td>使用分析，與應用程式產生的隨機識別碼相關聯（不含姓名或電子郵件）；網頁版僅在您允許時使用，並與您網頁版登入的識別碼相關聯</td></tr>
       <tr><td><strong>Firebase Firestore</strong></td><td>群組資料同步（費用、成員、結算、刪除請求）；公開的台灣統一發票中獎號碼</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>群組費用的收據照片、使用者個人頭像與群組頭像的儲存（壓縮 JPEG；各自的可見對象請參閱第 9.2 節）</td></tr>
-      <tr><td><strong>Firebase Authentication</strong></td><td>App 中的匿名用戶識別，讓訂閱無需登入或帳戶即可延續；網頁版則以 Google 帳戶或電子郵件連結登入</td></tr>
+      <tr><td><strong>Firebase Authentication</strong></td><td>App 中的匿名用戶識別，讓訂閱無需登入或帳戶即可延續，並讓以您的備份設定的新裝置以同一位成員的身分繼續使用；網頁版則以 Google 帳戶或電子郵件連結登入</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>以 Google 帳戶選擇性登入網頁版（電子郵件地址、姓名與頭像）</td></tr>
       <tr><td><strong>Firebase Cloud Functions</strong></td><td>背景工作，包括群組刪除、推播通知傳送、新增與認領以名字新增的成員、驗證 App Store 購買以判斷群組權限，以及連結透過 Apple 登入的裝置</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>群組活動的推播通知：在 App 中，以及在您開啟通知的網頁瀏覽器中</td></tr>
@@ -639,6 +649,8 @@
       <tr><td><strong>Firebase App Check</strong></td><td>後端 API 呼叫的詐欺與濫用防護；在網頁版中使用 Google reCAPTCHA Enterprise，會檢查您瀏覽器與裝置的相關資訊</td></tr>
       <tr><td><strong>Firebase Crashlytics</strong></td><td>當機回報與穩定性診斷</td></tr>
       <tr><td><strong>Apple 地圖（MapKit）</strong></td><td>在開啟「位置追蹤」時，隨您輸入地址或地點名稱建議相符的地點、將您裝置的位置轉換成地址，將輸入的地址或地點名稱轉換成地圖座標，並依收據上印的地址、名稱或電話號碼找出掃描收據的店家</td></tr>
+      <tr><td><strong>7-ELEVEN 台灣門市查詢（emap.pcsc.com.tw）</strong></td><td>在開啟「定位服務」與「位置追蹤」時，依掃描的台灣電子發票上印的店號，查出開立該發票的 7-ELEVEN 門市名稱與地址；只會傳送該店號（請參閱第 7 節）</td></tr>
+      <tr><td><strong>台灣財政部營業登記資料（eip.fia.gov.tw）</strong></td><td>在開啟「定位服務」與「位置追蹤」時，依掃描的台灣發票（電子發票或收銀機統一發票）上印的賣方統一編號，查出開立該發票的商店登記地址；只會傳送該統一編號，且僅用於台灣商店的收據（請參閱第 7 節）</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>提供貨幣換算所需的匯率；僅傳送貨幣代碼</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>託管我們的網站，包括群組邀請連結開啟的頁面；連結中帶有群組的分享碼，該頁面不使用 Cookie、分析工具或第三方指令碼；並為沒有 Apple 裝置的人提供網頁版連結</td></tr>
       <tr><td><strong>Firebase Hosting</strong></td><td>託管網頁版；在網頁版開啟的邀請連結會把群組的分享碼放在網址中絕不會傳送到伺服器的部分</td></tr>
@@ -690,6 +702,7 @@
     <li><strong>個人費用：</strong>位置只儲存在您的裝置裡。</li>
     <li><strong>群組費用：</strong>位置是費用的一部分，會透過 Firebase Firestore 同步，因此群組內的所有成員都能看到（請參閱第 9.2 節）。</li>
     <li><strong>查詢地點：</strong>為了在您輸入時建議相符的地點、將您目前的位置轉換成地址，或將您輸入的地址或地點名稱轉換成地圖上的位置，Node Expense 會將該位置或文字傳送至 Apple 的地圖服務。查詢輸入的地點名稱時，也會一併傳送您在相近日期其他含有位置之費用的大致區域，讓建議與結果更貼近您實際所在的地方。掃描收據時，收據上印的店家地址、名稱或電話號碼也會以同樣方式傳送，用來找出該店家。除此之外，不會傳送任何關於您或您費用的資訊；Apple 會依其自身的隱私權政策處理這些請求。</li>
+    <li><strong>台灣發票：</strong>僅適用於台灣商店的收據；其他國家或地區的收據絕不會傳送至這些服務。台灣電子發票通常會印賣方統一編號，但不印商店地址；收銀機統一發票也可能只印出部分地址。在「定位服務」與「位置追蹤」都開啟時掃描這類發票，Node Expense 會將該統一編號傳送至台灣財政部公開的營業登記資料（eip.fia.gov.tw），查出商店的登記地址，填入這筆費用的位置。若是 7-ELEVEN 的發票，會先將印出的門市店號傳送至 7-ELEVEN 台灣的門市查詢服務（emap.pcsc.com.tw）。只會傳送這些號碼，不會傳送任何關於您或您費用的資訊；與任何網站一樣，財政部與 7-ELEVEN 會看到您裝置的 IP 位址。如果您已自行輸入地址、發票上已印有完整地址，或位置功能未開啟，則不會傳送任何資料。電子發票 QR 碼中列出的品項會在您的裝置上讀取，並加入這筆費用的備註；此備註的儲存與分享方式與您自行輸入的任何備註相同（例如，費用屬於群組時，會分享給其他成員）。</li>
   </ul>
   <p>您可以隨時在 Node Expense 中關閉「位置追蹤」，也可以在 iOS/iPadOS 設定（Mac 上為系統設定）中撤銷位置存取權限。</p>
 
@@ -723,6 +736,7 @@
     <li>群組結算（成員之間的付款記錄）</li>
     <li>群組刪除請求及成員投票</li>
     <li>試用開始日期（用於重新安裝後的復原，以及網頁版登入）</li>
+    <li>裝置移轉金鑰：每台裝置保存在鑰匙圈中的隨機金鑰的單向雜湊值，連結到其 App 識別碼，並記錄最後更新的時間，以及用於在新裝置上繼續使用的時間與次數（見第 2 節）</li>
     <li>群組權限：每位成員的 PRO 與免費試用到期日，儲存在其所屬的每個群組中；以及 App Store 購買記錄（交易識別碼、產品、到期日、是否已退款，以及持有該購買的裝置的 App 識別碼），絕不會向其他成員顯示（見第 2 節）；以及僅在您使用透過 Apple 登入時，Apple 識別碼的單向雜湊值與您已登入裝置的 App 識別碼</li>
     <li>推播通知權杖（FCM），以及您的通知設定（想接收哪些類型的通知、已關閉哪些群組的通知）和未讀標記數；網頁版則記錄有網頁用戶端正在使用、您瀏覽器的語言，以及（若您開啟通知）該瀏覽器的通知權杖</li>
     <li>用於結算深度連結的選填付款帳號（Venmo、Cash App、PayPal.me 使用者名稱；Apple Cash 電話號碼，開啟的是「訊息」而非付款應用程式；以及 Zelle 手機號碼或電子郵件、LINE ID 與微信號，這些完全不會開啟任何程式，僅顯示給群組成員複製）</li>
@@ -762,7 +776,7 @@
     <li>在網頁版中，開啟群組的<strong>成員</strong>分頁並選擇<strong>離開群組</strong>即可離開群組（與 App 相同，需先結清餘額）。</li>
     <li>離開所有群組後，在網站的<strong>您的群組</strong>頁面選擇<strong>刪除我的網頁版登入</strong>，即可從 Firebase Authentication 刪除您的登入電子郵件地址並將您登出（見第 2 節）。</li>
     <li>登出網頁版會刪除該瀏覽器中保留的群組資料副本與您的登入狀態，並停止該瀏覽器的通知。</li>
-    <li>解除安裝 Node Expense 將移除您裝置上所有本機儲存的資料</li>
+    <li>解除安裝 Node Expense 將移除您裝置上所有本機儲存的資料，但 App 保存在裝置鑰匙圈中的少數識別碼除外（用於復原您 PRO 購買項目的 App 識別碼，以及裝置移轉金鑰）；您的裝置會保留它們，讓重新安裝後可以接續使用。清除裝置後會將它們移除。</li>
   </ul>
   <p>注意：Firebase 群組資料可能在群組透過應用程式內的刪除流程正式刪除之前持續存在。</p>
 
@@ -792,7 +806,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-zh-hans">
-  <div class="meta"><strong>最后更新日期：</strong>2026-11-26 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、网页</div>
+  <div class="meta"><strong>最后更新日期：</strong>2026-12-09 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、网页</div>
 
   <h2><span class="section-number">1</span>概述</h2>
   <p>Node Expense: Track Together（"我们"、"我们的"）尊重您的隐私。本隐私政策解释了 Node Expense 收集哪些数据、如何使用这些数据，以及您在使用 Node Expense 时有哪些选择。本政策也适用于供群组成员使用的 Node Expense 网站（网页版，网址为 expense-tracker-70311.web.app），让没有 iPhone、iPad 或 Mac 的人也能在网页浏览器中加入群组，并查看群组的支出和余额。</p>
@@ -842,6 +856,9 @@
   <h3>跨设备授权同步（通过 Apple 登录）</h3>
   <p>使用 Node Expense App <strong>无需账户或登录</strong>。若您在多台使用同一 Apple 账户的设备（iPhone、iPad 或 Mac）上拥有 PRO，您可以在"订阅"页面<strong>选择性地</strong>点按<strong>通过 Apple 登录</strong>，将您的 PRO 授权同步至这些设备。我们<strong>不会索取您的姓名或电子邮件</strong>——仅获取 Apple 提供的稳定、仅限本应用的标识符。该标识符<strong>仅</strong>用于通过 RevenueCat 在每台设备上将您的 PRO 授权（以及您兑换过的任何 App Store 优惠代码）比对至同一个订阅者身份，并让您各设备共用的购买在群组中只算作一位 PRO 成员，<strong>绝不会</strong>用于广告、追踪或建立用户画像。为此，我们的服务器会验证 Apple 的登录令牌，并只保留该标识符的单向哈希值，以及您已登录设备（最多 10 台）的 App 标识符；断开某台设备的连接后，该设备即会从列表中移除。您可随时在"订阅"页面断开某台设备的连接，也可以在"iOS/iPadOS 设置（Mac 上为系统设置） → 您的 Apple 账户 → 通过 Apple 登录"中完全撤销授权。</p>
 
+  <h3>换到新设备</h3>
+  <p>当您使用旧设备的备份设置新的 iPhone 或 iPad（或直接从旧设备迁移）时，Node Expense 会让您继续以同一位成员的身份留在您的群组中，无需账户或登录。为此，App 会在每台设备上生成一个随机密钥，并保存在该设备的钥匙串中。该密钥不会通过 iCloud 钥匙串同步，只会随设备的加密备份或设备间的直接迁移而转移。我们的服务器只保留该密钥的单向哈希值，并关联到该密钥所属的 App 标识符，同时记录最后更新时间，以及使用的时间和次数。当新设备上的 App 找到来自同类设备的密钥（iPhone 的密钥用于 iPhone，iPad 的密钥用于 iPad），且尚未登录时，会将该密钥和该 App 标识符发送到我们的服务器；如果哈希值匹配，该设备便以同一位成员的身份继续使用。该密钥不会用于任何其他用途，也不会与任何人共享。如果密钥缺失或不匹配，App 会像以前一样，以新成员的身份开始。</p>
+
   <h3>网页版（网站）</h3>
   <p>App 无需账户或登录，网页版则需要：您可以通过 Firebase Authentication，使用 Google 账户或发送到您电子邮件地址的一次性链接登录。Firebase 会保存您的电子邮件地址（若使用 Google，另含 Google 提供的姓名和头像），以便您日后再次登录；您的电子邮件绝不会显示给其他群组成员。您加入群组时输入的名称，就是您在该群组中的显示名称，与 App 相同。</p>
   <p>登录时，网站会记录有网页客户端正在使用，以及您浏览器的语言，使需要每位成员的设备都保持最新的群组功能能够继续运作。您所在群组的成员会在您的名称旁看到<strong>网页版</strong>标签。网站目前可让您查看群组、加入群组、接手他人按名字为您添加的位置、确认或拒绝他人记录给您的付款、记录付款、添加群组支出并编辑或删除您自己的支出、对删除群组投票，以及离开群组。网页版登录可享有与 App 相同的 14 天免费试用，从您首次加入群组时开始；试用开始日期会与您的网页版登录一并保存，因此无法重新开始。</p>
@@ -860,7 +877,7 @@
       <tr><td><strong>Firebase Analytics</strong></td><td>使用分析，与应用生成的随机标识符相关联（不含姓名或电子邮件）；网页版仅在您允许时使用，并与您网页版登录的标识符相关联</td></tr>
       <tr><td><strong>Firebase Firestore</strong></td><td>群组数据同步（支出、成员、结算、删除申请）；公开的台湾统一发票中奖号码</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>群组支出的收据照片、用户个人头像与群组头像的存储（压缩 JPEG；各自的可见范围请参阅第 9.2 节）</td></tr>
-      <tr><td><strong>Firebase Authentication</strong></td><td>App 中的匿名用户识别，使订阅无需登录或账户即可延续；网页版则使用 Google 账户或电子邮件链接登录</td></tr>
+      <tr><td><strong>Firebase Authentication</strong></td><td>App 中的匿名用户识别，使订阅无需登录或账户即可延续，并让用您的备份设置的新设备以同一位成员的身份继续使用；网页版则使用 Google 账户或电子邮件链接登录</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>使用 Google 账户选择性登录网页版（电子邮件地址、姓名和头像）</td></tr>
       <tr><td><strong>Firebase Cloud Functions</strong></td><td>后台任务，包括群组删除、推送通知发送、添加和认领按名字添加的成员、验证 App Store 购买以判断群组权限，以及关联通过 Apple 登录的设备</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>群组活动的推送通知：在 App 中，以及在您开启通知的网页浏览器中</td></tr>
@@ -869,6 +886,8 @@
       <tr><td><strong>Firebase App Check</strong></td><td>后端 API 调用的欺诈和滥用防护；在网页版中使用 Google reCAPTCHA Enterprise，会检查您浏览器和设备的相关信息</td></tr>
       <tr><td><strong>Firebase Crashlytics</strong></td><td>崩溃报告与稳定性诊断</td></tr>
       <tr><td><strong>Apple 地图（MapKit）</strong></td><td>在开启“位置追踪”时，随您输入地址或地点名称推荐匹配的地点、将您设备的位置转换为地址，将输入的地址或地点名称转换为地图坐标，并依据收据上印的地址、名称或电话号码找出所扫描收据的商家</td></tr>
+      <tr><td><strong>7-ELEVEN 台湾门店查询（emap.pcsc.com.tw）</strong></td><td>在开启“定位服务”和“位置追踪”时，根据所扫描的台湾电子发票上印的店号，查出开具该发票的 7-ELEVEN 门店名称和地址；只会发送该店号（请参阅第 7 节）</td></tr>
+      <tr><td><strong>台湾财政部营业登记资料（eip.fia.gov.tw）</strong></td><td>在开启“定位服务”和“位置追踪”时，根据所扫描的台湾发票（电子发票或收银机统一发票）上印的卖方统一编号，查出开具该发票的商店登记地址；只会发送该统一编号，且仅用于台湾商店的收据（请参阅第 7 节）</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>提供货币换算所需的汇率；仅发送货币代码</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>托管我们的网站，包括群组邀请链接打开的页面；链接中带有群组的共享代码，该页面不使用 Cookie、分析工具或第三方脚本；并为没有 Apple 设备的人提供网页版链接</td></tr>
       <tr><td><strong>Firebase Hosting</strong></td><td>托管网页版；在网页版打开的邀请链接会把群组的共享代码放在网址中绝不会发送到服务器的部分</td></tr>
@@ -920,6 +939,7 @@
     <li><strong>个人支出：</strong>位置只存储在您的设备里。</li>
     <li><strong>群组支出：</strong>位置是支出的一部分，会通过 Firebase Firestore 同步，因此群组内的所有成员都能看到（请参阅第 9.2 节）。</li>
     <li><strong>查询地点：</strong>为了在您输入时推荐匹配的地点、将您当前的位置转换为地址，或将您输入的地址或地点名称转换为地图上的位置，Node Expense 会将该位置或文字发送至 Apple 的地图服务。查询输入的地点名称时，还会一并发送您在相近日期其他带有位置的支出的大致区域，使推荐和结果更贴近您实际所在的地方。扫描收据时，收据上印的商家地址、名称或电话号码也会以同样方式发送，用来找出该商家。除此之外，不会发送任何关于您或您支出的信息；Apple 会按照其自身的隐私政策处理这些请求。</li>
+    <li><strong>台湾发票：</strong>仅适用于台湾商店的收据；其他国家或地区的收据绝不会发送至这些服务。台湾电子发票通常会印卖方统一编号，但不印商店地址；收银机统一发票也可能只印出部分地址。在“定位服务”和“位置追踪”都开启时扫描这类发票，Node Expense 会将该统一编号发送至台湾财政部公开的营业登记资料（eip.fia.gov.tw），查出商店的登记地址，填入这笔支出的位置。如果是 7-ELEVEN 的发票，会先将印出的门店店号发送至 7-ELEVEN 台湾的门店查询服务（emap.pcsc.com.tw）。只会发送这些号码，不会发送任何关于您或您支出的信息；与任何网站一样，财政部和 7-ELEVEN 会看到您设备的 IP 地址。如果您已自行输入地址、发票上已印有完整地址，或位置功能未开启，则不会发送任何数据。电子发票二维码中列出的商品会在您的设备上读取，并添加到这笔支出的备注中；该备注的存储和分享方式与您自己输入的任何备注相同（例如，支出属于群组时，会分享给其他成员）。</li>
   </ul>
   <p>您可以随时在 Node Expense 中关闭“位置追踪”，也可以在 iOS/iPadOS 设置（Mac 上为系统设置）中撤销位置访问权限。</p>
 
@@ -953,6 +973,7 @@
     <li>群组结算（成员间的付款记录）</li>
     <li>群组删除申请和成员投票</li>
     <li>试用开始日期（用于重新安装恢复，以及网页版登录）</li>
+    <li>设备迁移密钥：每台设备保存在钥匙串中的随机密钥的单向哈希值，关联到其 App 标识符，并记录最后更新时间，以及用于在新设备上继续使用的时间和次数（见第 2 节）</li>
     <li>群组权限：每位成员的 PRO 和免费试用到期日，保存在其所在的每个群组中；以及 App Store 购买记录（交易标识符、产品、到期日、是否已退款，以及持有该购买的设备的 App 标识符），绝不会向其他成员显示（见第 2 节）；以及仅在您使用通过 Apple 登录时，Apple 标识符的单向哈希值与您已登录设备的 App 标识符</li>
     <li>推送通知令牌（FCM），以及您的通知设置（想接收哪些类型的通知、已关闭哪些群组的通知）和未读角标数；网页版则记录有网页客户端正在使用、您浏览器的语言，以及（若您开启通知）该浏览器的通知令牌</li>
     <li>用于结算深度链接的可选付款账号（Venmo、Cash App、PayPal.me 用户名；Apple Cash 电话号码，打开的是「信息」而非付款应用；以及 Zelle 手机号或邮箱、LINE ID 与微信号，这些完全不会打开任何应用，仅显示给群组成员复制）</li>
@@ -992,7 +1013,7 @@
     <li>在网页版中，打开群组的<strong>成员</strong>标签页并选择<strong>离开群组</strong>即可离开群组（与 App 相同，需先结清余额）。</li>
     <li>离开所有群组后，在网站的<strong>您的群组</strong>页面选择<strong>删除我的网页版登录</strong>，即可从 Firebase Authentication 删除您的登录电子邮件地址并让您退出登录（见第 2 节）。</li>
     <li>退出网页版登录会删除该浏览器中保留的群组数据副本和您的登录状态，并停止该浏览器的通知。</li>
-    <li>卸载 Node Expense 将删除设备上存储的所有本地数据</li>
+    <li>卸载 Node Expense 将删除设备上存储的所有本地数据，但 App 保存在设备钥匙串中的少数标识符除外（用于恢复您 PRO 购买项目的 App 标识符，以及设备迁移密钥）；您的设备会保留它们，以便重新安装后可以接着使用。抹掉设备后会将它们删除。</li>
   </ul>
   <p>注意：Firebase 群组数据可能会保留，直到通过应用内删除流程正式删除群组。</p>
 
@@ -1022,7 +1043,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-ja">
-  <div class="meta"><strong>最終更新日：</strong>2026-11-26 &nbsp;·&nbsp; <strong>プラットフォーム：</strong>iOS、iPadOS、macOS、Web</div>
+  <div class="meta"><strong>最終更新日：</strong>2026-12-09 &nbsp;·&nbsp; <strong>プラットフォーム：</strong>iOS、iPadOS、macOS、Web</div>
 
   <h2><span class="section-number">1</span>概要</h2>
   <p>Node Expense: Track Together（以下「当社」）はお客様のプライバシーを尊重します。本プライバシーポリシーは、Node Expense が収集するデータ、その使用方法、および Node Expense を使用する際のお客様の選択肢について説明します。本ポリシーは、グループメンバー向けの Node Expense ウェブサイト（Web 版、expense-tracker-70311.web.app）にも適用されます。Web 版では、iPhone、iPad、Mac をお持ちでない方も、Web ブラウザでグループに参加し、グループの支出と残高を確認できます。</p>
@@ -1072,6 +1093,9 @@
   <h3>デバイス間ライセンス同期（Apple でサインイン）</h3>
   <p>Node Expense アプリの利用に<strong>アカウントやサインインは不要</strong>です。同じ Apple アカウントでサインインした複数のデバイス（iPhone、iPad、Mac）で PRO をお持ちの場合、「サブスクリプション」画面で<strong>任意に</strong><strong>Apple でサインイン</strong>をタップすると、PRO ライセンスをそれらのデバイス間で同期できます。当社は<strong>氏名もメールアドレスも要求しません</strong>。Apple が提供する安定したアプリ固有の識別子のみを取得します。この識別子は、RevenueCat を通じて各デバイス上でお客様の PRO ライセンス（および利用済みの App Store オファーコード）を同一のサブスクライバー情報に照合し、お客様のデバイスが共有する購入をグループ内で1人の PRO メンバーとして数える目的に<strong>のみ</strong>使用され、広告・トラッキング・プロファイリングには<strong>一切</strong>使用されません。そのために当社のサーバーは Apple のサインイントークンを検証し、識別子の一方向ハッシュと、サインイン済みデバイス（最大 10 台）のアプリ識別子のみを保持します。デバイスの連携を解除すると、その一覧から削除されます。デバイスの連携はいつでも「サブスクリプション」画面から解除でき、「iOS/iPadOS 設定（Mac ではシステム設定） → お客様の Apple アカウント → Apple でサインイン」からサインインを完全に取り消すこともできます。</p>
 
+  <h3>新しいデバイスへの移行</h3>
+  <p>古いデバイスのバックアップから新しい iPhone または iPad を設定した場合（または古いデバイスから直接転送した場合）、Node Expense はアカウントやサインインなしで、お客様をグループの同じメンバーとして引き継ぎます。そのためにアプリは各デバイスでランダムなキーを作成し、そのデバイスのキーチェーンに保存します。このキーは iCloud キーチェーンでは同期されず、デバイスの暗号化されたバックアップ、またはデバイス間の直接転送によってのみ移動します。当社のサーバーは、このキーの一方向ハッシュのみを、キーが属するアプリ識別子に関連付けて保持し、最終更新日時と、使用された日時および回数も記録します。新しいデバイスのアプリが、同じ種類のデバイスのキー（iPhone のキーは iPhone、iPad のキーは iPad）を見つけ、まだサインインしていない場合、キーとそのアプリ識別子を当社のサーバーに送信します。ハッシュが一致すれば、そのデバイスは同じメンバーとして引き継がれます。このキーがほかの目的に使われることはなく、誰とも共有されません。キーがない場合や一致しない場合、アプリはこれまでどおり新しいメンバーとして開始します。</p>
+
   <h3>Web 版（ウェブサイト）</h3>
   <p>アプリにはアカウントもサインインも不要ですが、Web 版では必要です。Firebase Authentication を通じて、Google アカウント、またはメールアドレスに送られるワンタイムリンクでサインインします。Firebase は、再びサインインできるようにメールアドレス（Google の場合は、Google が提供する氏名とプロフィール写真も）を保持します。メールアドレスが他のグループメンバーに表示されることはありません。参加時に入力した名前は、アプリと同様に、そのグループでの表示名になります。</p>
   <p>サインインすると、ウェブサイトは Web クライアントが使用されていることとブラウザの言語を記録します。これにより、すべてのメンバーのデバイスが最新であることを必要とするグループ機能が引き続き動作します。所属グループのメンバーには、お客様の名前の横に <strong>Web</strong> ラベルが表示されます。ウェブサイトでは現在、グループの閲覧、グループへの参加、名前だけで追加されたお客様の位置の引き継ぎ、お客様宛てに記録された支払いの確認または拒否、支払いの記録、グループの支出の追加と自分の支出の編集・削除、グループ削除への投票、グループからの退出ができます。Web 版のサインインでも、アプリと同じ 14 日間の無料トライアルを、初めてグループに参加したときから利用できます。再開できないよう、トライアルの開始日は Web 版のサインインとともに保存されます。</p>
@@ -1090,7 +1114,7 @@
       <tr><td><strong>Firebase Analytics</strong></td><td>利用分析（アプリが生成するランダムな識別子にひも付け。氏名やメールアドレスは含まない）。Web 版では、お客様が許可した場合に限り、Web 版のサインインの識別子にひも付け</td></tr>
       <tr><td><strong>Firebase Firestore</strong></td><td>グループデータの同期（支出、メンバー、精算、削除リクエスト）、公開されている台湾統一発票の当選番号</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>グループ支出のレシート写真、ユーザープロフィール写真、グループ写真の保存（圧縮 JPEG。それぞれを閲覧できる人は第 9.2 条をご参照ください）</td></tr>
-      <tr><td><strong>Firebase Authentication</strong></td><td>アプリでは、サインインやアカウントなしでサブスクリプションを継続するための匿名ユーザー識別。Web 版では、Google アカウントまたはメールのリンクによるサインイン</td></tr>
+      <tr><td><strong>Firebase Authentication</strong></td><td>アプリでは、サインインやアカウントなしでサブスクリプションを継続し、バックアップから設定した新しいデバイスを同じメンバーとして引き継ぐための匿名ユーザー識別。Web 版では、Google アカウントまたはメールのリンクによるサインイン</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Google アカウントによる Web 版への任意のサインイン（メールアドレス、氏名、プロフィール写真）</td></tr>
       <tr><td><strong>Firebase Cloud Functions</strong></td><td>グループ削除、プッシュ通知配信、名前だけで追加された人の追加と引き継ぎ、グループの利用権限のための App Store 購入の確認、Apple でサインインしたデバイスの連携を含むバックグラウンドタスク</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>グループアクティビティのプッシュ通知（アプリ内、および通知をオンにした Web ブラウザ）</td></tr>
@@ -1099,6 +1123,8 @@
       <tr><td><strong>Firebase App Check</strong></td><td>バックエンド API 呼び出しの不正使用防止。Web 版では Google reCAPTCHA Enterprise を使用し、ブラウザとデバイスに関する情報を確認します</td></tr>
       <tr><td><strong>Firebase Crashlytics</strong></td><td>クラッシュレポートと安定性診断</td></tr>
       <tr><td><strong>Apple マップ（MapKit）</strong></td><td>「位置情報の追跡」がオンのとき、住所や場所の名前の入力中に一致する場所を候補として表示し、デバイスの位置を住所に、入力された住所や場所の名前を地図上の座標に変換し、レシートに印字された住所・名前・電話番号からスキャンした店舗を見つけます</td></tr>
+      <tr><td><strong>台湾セブン-イレブン店舗検索（emap.pcsc.com.tw）</strong></td><td>「位置情報サービス」と「位置情報の追跡」がオンのとき、スキャンした台湾の電子発票（電子インボイス）に印字された店舗番号から、発行した 7-ELEVEN 店舗の名前と住所を調べます。送信するのはその店舗番号だけです（第 7 条をご参照ください）</td></tr>
+      <tr><td><strong>台湾財政部 営業登記データベース（eip.fia.gov.tw）</strong></td><td>「位置情報サービス」と「位置情報の追跡」がオンのとき、スキャンした台湾の発票（電子発票またはレジで発行される統一発票）に印字された販売者の統一番号（納税者番号）から、発行した店舗の登記住所を調べます。送信するのはその番号だけで、台湾の店舗のレシートにのみ使われます（第 7 条をご参照ください）</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>通貨換算用の為替レート。送信されるのは通貨コードのみです</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>当社のウェブサイトをホストします。グループの招待リンクで開くページも含まれます。リンクにはグループの招待コードが含まれ、このページは Cookie、アナリティクス、サードパーティのスクリプトを使用しません。Apple デバイスをお持ちでない方向けに Web 版へのリンクも表示します</td></tr>
       <tr><td><strong>Firebase Hosting</strong></td><td>Web 版をホストします。Web 版で開く招待リンクは、グループの招待コードを、サーバーに送信されることのないアドレスの部分に含めます</td></tr>
@@ -1150,6 +1176,7 @@
     <li><strong>個人の支出：</strong>位置情報はお客様のデバイスにのみ保存されます。</li>
     <li><strong>グループの支出：</strong>位置情報は支出の一部として Firebase Firestore を通じて同期されるため、グループのすべてのメンバーが閲覧できます（第 9.2 条をご参照ください）。</li>
     <li><strong>場所の検索：</strong>入力中に一致する場所を候補として表示したり、現在地を住所に変換したり、入力された住所や場所の名前を地図上の地点に変換したりするため、Node Expense はその位置情報またはテキストを Apple のマップサービスに送信します。入力された場所の名前を検索する際は、実際にいた場所に近い候補や結果が得られるよう、近い日付に位置情報付きで記録された他の支出のおおよそのエリアも送信します。レシートをスキャンしたときは、レシートに印字された店舗の住所、名前、電話番号も、店舗を見つけるために同じ方法で送信されます。それ以外にお客様や支出に関する情報は送信されません。これらのリクエストは、Apple が自社のプライバシーポリシーに基づいて処理します。</li>
+    <li><strong>台湾の発票：</strong>台湾の店舗のレシートにのみ適用され、それ以外の国や地域のレシートがこれらのサービスに送信されることはありません。台湾の電子発票には通常、販売者の統一番号（納税者番号）は印字されますが、店舗の住所は印字されません。レジで発行される統一発票（收銀機統一發票）も、住所の一部しか印字されないことがあります。「位置情報サービス」と「位置情報の追跡」がどちらもオンのときにこれをスキャンすると、Node Expense はその番号を台湾財政部の公開営業登記データベース（eip.fia.gov.tw）に送信し、店舗の登記住所を調べて支出の場所に入力します。7-ELEVEN の発票の場合は、まず印字された店舗番号を台湾セブン-イレブンの店舗検索サービス（emap.pcsc.com.tw）に送信します。送信するのはこれらの番号だけで、お客様や支出に関する情報は送信しません。一般的なウェブサイトと同様に、財政部とセブン-イレブンにはお使いのデバイスの IP アドレスが見えます。ご自身で住所を入力した場合、発票に完全な住所が印字されている場合、または位置情報がオフの場合は、何も送信されません。電子発票の QR コードに記載された商品はお使いのデバイス上で読み取られ、支出のメモに追加されます。このメモは、ご自身で入力したメモと同じように保存・共有されます（たとえば、グループの支出であれば他のメンバーと共有されます）。</li>
   </ul>
   <p>「位置情報の追跡」は Node Expense 内でいつでもオフにでき、iOS/iPadOS の設定（Mac ではシステム設定）から位置情報へのアクセスを取り消すこともできます。</p>
 
@@ -1183,6 +1210,7 @@
     <li>グループ精算（メンバー間の支払い記録）</li>
     <li>グループ削除リクエストとメンバーの投票</li>
     <li>トライアル開始日（再インストール後の復元用、および Web 版のサインイン用）</li>
+    <li>デバイス移行キー：各デバイスがキーチェーンに保存するランダムなキーの一方向ハッシュ。アプリ識別子に関連付けられ、最終更新日時と、新しいデバイスでの引き継ぎに使用された日時および回数とともに保存されます（第 2 節を参照）</li>
     <li>グループの利用権限：各メンバーの PRO と無料トライアルの終了日（所属するすべてのグループに保存）、および App Store の購入記録（取引識別子、製品、有効期限、返金の有無、購入を保持するデバイスのアプリ識別子）。購入記録がほかのメンバーに表示されることはありません（第 2 節を参照）。Apple でサインインを使用した場合のみ、Apple の識別子の一方向ハッシュとサインイン済みデバイスのアプリ識別子</li>
     <li>プッシュ通知トークン（FCM）と、通知の設定（受け取る通知の種類、通知をオフにしたグループ）、および未読バッジの数。Web 版では、Web クライアントが使用されていることとブラウザの言語の記録、および通知をオンにした場合はそのブラウザの通知トークン</li>
     <li>精算用ディープリンクのための任意の支払いハンドル（Venmo、Cash App、PayPal.me のユーザー名、Apple Cash の電話番号（決済アプリではなくメッセージを開きます）、および Zelle の電話番号またはメールアドレス、LINE ID、WeChat ID。後者の 3 つは何も開かず、グループメンバーがコピーできるよう表示されるだけです）</li>
@@ -1222,7 +1250,7 @@
     <li>Web 版では、グループの<strong>メンバー</strong>タブを開いて<strong>グループを退出</strong>を選ぶとグループから退出できます（アプリと同様、残高の精算後）。</li>
     <li>すべてのグループから退出した後、ウェブサイトの<strong>あなたのグループ</strong>ページで<strong>Web 版のサインインを削除</strong>を選ぶと、サインイン用のメールアドレスが Firebase Authentication から削除され、サインアウトします（第 2 条を参照）。</li>
     <li>Web 版からサインアウトすると、そのブラウザに保持されているグループデータのコピーとサインイン状態が削除され、そのブラウザへの通知も停止します。</li>
-    <li>Node Expense をアンインストールすると、デバイスに保存されているすべてのローカルデータが削除されます</li>
+    <li>Node Expense をアンインストールすると、デバイスに保存されているすべてのローカルデータが削除されます。ただし、アプリがデバイスのキーチェーンに保存している少数の識別子（PRO 購入の復元に使うアプリ識別子とデバイス移行キー）は除きます。これらは再インストール後に続きから使えるよう、デバイスに保持されます。デバイスを消去すると削除されます。</li>
   </ul>
   <p>注意：Firebase のグループデータは、アプリ内の削除フローを通じてグループが正式に削除されるまで残る場合があります。</p>
 
@@ -1252,7 +1280,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-de">
-  <div class="meta"><strong>Zuletzt aktualisiert:</strong> 2026-11-26 &nbsp;·&nbsp; <strong>Plattform:</strong> iOS, iPadOS, macOS, Web</div>
+  <div class="meta"><strong>Zuletzt aktualisiert:</strong> 2026-12-09 &nbsp;·&nbsp; <strong>Plattform:</strong> iOS, iPadOS, macOS, Web</div>
 
   <h2><span class="section-number">1</span>Übersicht</h2>
   <p>Node Expense: Track Together („wir", „uns") respektiert Ihre Privatsphäre. Diese Datenschutzerklärung erläutert, welche Daten Node Expense erfasst, wie sie verwendet werden und welche Möglichkeiten Sie bei der Nutzung von Node Expense haben. Diese Datenschutzerklärung gilt auch für die Node Expense-Website für Gruppenmitglieder (die Web-Version unter expense-tracker-70311.web.app), mit der Personen ohne iPhone, iPad oder Mac in einem Webbrowser einer Gruppe beitreten und deren Ausgaben und Salden ansehen können.</p>
@@ -1302,6 +1330,9 @@
   <h3>Geräteübergreifende Lizenzsynchronisierung (Mit Apple anmelden)</h3>
   <p>Für die Nutzung der Node Expense-App sind <strong>kein Konto und keine Anmeldung erforderlich</strong>. Wenn Sie PRO auf mehreren Geräten (iPhone, iPad oder Mac) besitzen, die mit demselben Apple-Account angemeldet sind, können Sie auf dem Abonnement-Bildschirm <strong>optional</strong> auf <strong>Mit Apple anmelden</strong> tippen, um Ihre PRO-Lizenz geräteübergreifend zu synchronisieren. Wir fordern <strong>weder Name noch E-Mail-Adresse</strong> an – nur die stabile, app-spezifische Kennung, die Apple bereitstellt. Diese Kennung wird <strong>ausschließlich</strong> dazu verwendet, Ihre PRO-Lizenz (sowie eingelöste App-Store-Angebotscodes) über RevenueCat auf jedem Gerät demselben Abonnentenprofil zuzuordnen und dafür zu sorgen, dass ein von Ihren Geräten geteilter Kauf in Gruppen als ein PRO-Mitglied zählt. Dazu prüfen unsere Server das Anmeldetoken von Apple und speichern nur einen Einweg-Hash der Kennung zusammen mit den App-Kennungen Ihrer angemeldeten Geräte (bis zu 10); wenn Sie ein Gerät trennen, wird es aus dieser Liste entfernt. Sie wird <strong>niemals</strong> für Werbung, Tracking oder Profilbildung verwendet. Sie können ein Gerät jederzeit über den Abonnement-Bildschirm trennen und die Anmeldung vollständig widerrufen unter „iOS-/iPadOS-Einstellungen (Systemeinstellungen auf dem Mac) → Ihr Apple-Account → Mit Apple anmelden“.</p>
 
+  <h3>Umzug auf ein neues Gerät</h3>
+  <p>Wenn Sie ein neues iPhone oder iPad aus einem Backup Ihres alten Geräts einrichten (oder Daten direkt vom alten Gerät übertragen), bleiben Sie in Node Expense dasselbe Mitglied Ihrer Gruppen, ohne Konto oder Anmeldung. Dazu erstellt die App auf jedem Gerät einen zufälligen Schlüssel und speichert ihn im Schlüsselbund dieses Geräts. Der Schlüssel wird nicht über den iCloud-Schlüsselbund synchronisiert; er wird nur im verschlüsselten Backup Ihres Geräts oder bei einer direkten Übertragung von Gerät zu Gerät mitgenommen. Unsere Server speichern nur einen Einweg-Hash des Schlüssels, verknüpft mit der App-Kennung, zu der der Schlüssel gehört, sowie wann er zuletzt aktualisiert und wann und wie oft er verwendet wurde. Findet die App auf einem neuen Gerät einen Schlüssel von einem Gerät derselben Art (ein iPhone-Schlüssel auf einem iPhone, ein iPad-Schlüssel auf einem iPad) und besteht keine Anmeldung, sendet sie den Schlüssel und diese App-Kennung an unsere Server; stimmt der Hash überein, macht das Gerät als dasselbe Mitglied weiter. Der Schlüssel wird für nichts anderes verwendet und an niemanden weitergegeben. Fehlt der Schlüssel oder stimmt er nicht überein, startet die App wie bisher als neues Mitglied.</p>
+
   <h3>Web-Version (Website)</h3>
   <p>Die App benötigt kein Konto und keine Anmeldung, die Web-Version schon: Sie melden sich über Firebase Authentication mit einem Google-Konto oder mit einem einmaligen Link an, der an Ihre E-Mail-Adresse gesendet wird. Firebase speichert Ihre E-Mail-Adresse (bei Google zusätzlich den Namen und das Profilfoto, die Google bereitstellt), damit Sie sich erneut anmelden können; Ihre E-Mail-Adresse wird anderen Gruppenmitgliedern nie angezeigt. Der Name, den Sie beim Beitritt eingeben, ist wie in der App Ihr Anzeigename in dieser Gruppe.</p>
   <p>Wenn Sie sich anmelden, vermerkt die Website, dass ein Web-Client genutzt wird, zusammen mit der Sprache Ihres Browsers, damit Gruppenfunktionen weiter funktionieren, die voraussetzen, dass die Geräte aller Mitglieder auf dem neuesten Stand sind. Mitglieder Ihrer Gruppen sehen neben Ihrem Namen die Kennzeichnung <strong>Web</strong>. Auf der Website können Sie derzeit Gruppen ansehen, einer Gruppe beitreten, einen Platz übernehmen, den jemand per Name für Sie angelegt hat, eine für Sie erfasste Zahlung bestätigen oder ablehnen, eine Zahlung erfassen, Gruppenausgaben hinzufügen und Ihre eigenen bearbeiten oder löschen, über das Löschen einer Gruppe abstimmen und eine Gruppe verlassen. Eine Web-Anmeldung erhält denselben 14-tägigen kostenlosen Test wie die App; er beginnt, sobald Sie zum ersten Mal in einer Gruppe sind, und sein Startdatum wird mit Ihrer Web-Anmeldung gespeichert, damit er nicht neu gestartet werden kann.</p>
@@ -1320,7 +1351,7 @@
       <tr><td><strong>Firebase Analytics</strong></td><td>Nutzungsanalysen, verknüpft mit einer zufälligen, von der App erzeugten Kennung (kein Name, keine E-Mail-Adresse); in der Web-Version nur, wenn Sie es erlauben, verknüpft mit der Kennung Ihrer Web-Anmeldung</td></tr>
       <tr><td><strong>Firebase Firestore</strong></td><td>Synchronisierung von Gruppendaten (Ausgaben, Mitglieder, Abrechnungen, Löschanfragen); öffentliche Gewinnzahlen der taiwanesischen Lotterie der einheitlichen Rechnung</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>Speicherung von Belegfotos für Gruppenausgaben, Profilfotos der Nutzer und Gruppenfotos (komprimiertes JPEG; wer welches Foto sehen kann, steht in Abschnitt 9.2)</td></tr>
-      <tr><td><strong>Firebase Authentication</strong></td><td>Anonyme Nutzererkennung in der App, damit Abonnements ohne Anmeldung oder Konto fortbestehen; in der Web-Version Anmeldung mit einem Google-Konto oder einem E-Mail-Link</td></tr>
+      <tr><td><strong>Firebase Authentication</strong></td><td>Anonyme Nutzererkennung in der App, damit Abonnements ohne Anmeldung oder Konto fortbestehen und ein neues Gerät, das aus Ihrem Backup eingerichtet wurde, als dasselbe Mitglied weitermacht; in der Web-Version Anmeldung mit einem Google-Konto oder einem E-Mail-Link</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Optionale Anmeldung bei der Web-Version mit Ihrem Google-Konto (E-Mail-Adresse, Name und Profilfoto)</td></tr>
       <tr><td><strong>Firebase Cloud Functions</strong></td><td>Hintergrundaufgaben einschließlich Gruppenlöschung, Push-Benachrichtigungsversand, Hinzufügen und Übernehmen per Name hinzugefügter Personen, Prüfung von App-Store-Käufen für den Gruppenzugang sowie Verknüpfung von Geräten, die mit Apple angemeldet sind</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Push-Benachrichtigungen für Gruppenaktivitäten, in der App und – wenn Sie sie einschalten – in Ihrem Webbrowser</td></tr>
@@ -1329,6 +1360,8 @@
       <tr><td><strong>Firebase App Check</strong></td><td>Schutz vor Betrug und Missbrauch für Backend-API-Aufrufe; in der Web-Version mit Google reCAPTCHA Enterprise, das Informationen über Ihren Browser und Ihr Gerät prüft</td></tr>
       <tr><td><strong>Firebase Crashlytics</strong></td><td>Absturzberichte und Stabilitätsdiagnose</td></tr>
       <tr><td><strong>Apple Karten (MapKit)</strong></td><td>Schlägt bei eingeschalteter Standortverfolgung während der Eingabe einer Adresse oder eines Ortsnamens passende Orte vor und wandelt die Position Ihres Geräts in eine Adresse sowie eine eingegebene Adresse oder einen Ortsnamen in Kartenkoordinaten um und findet anhand der aufgedruckten Adresse, des Namens oder der Telefonnummer das Geschäft eines gescannten Belegs</td></tr>
+      <tr><td><strong>7-Eleven-Filialsuche Taiwan (emap.pcsc.com.tw)</strong></td><td>Ermittelt bei eingeschalteten Ortungsdiensten und eingeschalteter Standortverfolgung Namen und Adresse der 7-ELEVEN-Filiale, von der eine gescannte taiwanische E-Rechnung stammt, anhand der darauf gedruckten Filialnummer; gesendet wird nur diese Filialnummer (siehe Abschnitt 7)</td></tr>
+      <tr><td><strong>Unternehmensregister des taiwanischen Finanzministeriums (eip.fia.gov.tw)</strong></td><td>Ermittelt bei eingeschalteten Ortungsdiensten und eingeschalteter Standortverfolgung die eingetragene Adresse des Geschäfts, von dem eine gescannte taiwanische Rechnung (eine E-Rechnung oder eine Kassen-Einheitsrechnung) stammt, anhand der darauf gedruckten Steuernummer des Verkäufers; gesendet wird nur diese Steuernummer, und nur bei Belegen von Geschäften in Taiwan (siehe Abschnitt 7)</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>Wechselkurse für die Währungsumrechnung; es wird nur ein Währungscode gesendet</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>Hostet unsere Website, einschließlich der Seite, die ein Gruppen-Einladungslink öffnet; der Link enthält den Freigabecode der Gruppe, und die Seite verwendet keine Cookies, keine Analyse und keine Skripte von Drittanbietern; sie verlinkt außerdem auf die Web-Version für Personen ohne Apple-Gerät</td></tr>
       <tr><td><strong>Firebase Hosting</strong></td><td>Hostet die Web-Version; ein dort geöffneter Einladungslink enthält den Freigabecode der Gruppe in dem Teil der Adresse, der nie an einen Server gesendet wird</td></tr>
@@ -1380,6 +1413,7 @@
     <li><strong>Persönliche Ausgaben:</strong> Der Standort wird nur auf Ihrem Gerät gespeichert.</li>
     <li><strong>Gruppenausgaben:</strong> Der Standort ist Teil der Ausgabe und wird über Firebase Firestore synchronisiert, sodass alle Mitglieder der Gruppe ihn sehen können (siehe Abschnitt 9.2).</li>
     <li><strong>Orte nachschlagen:</strong> Um während der Eingabe passende Orte vorzuschlagen oder Ihre aktuelle Position in eine Adresse oder eine eingegebene Adresse bzw. einen Ortsnamen in einen Punkt auf der Karte umzuwandeln, sendet Node Expense diese Position bzw. diesen Text an den Kartendienst von Apple. Bei einem eingegebenen Ortsnamen wird zusätzlich der ungefähre Bereich Ihrer anderen Ausgaben mit Standort aus demselben Zeitraum gesendet, damit Vorschläge und Ergebnisse dort liegen, wo Sie tatsächlich waren. Beim Scannen eines Belegs werden die aufgedruckte Adresse, der Name oder die Telefonnummer des Geschäfts auf dieselbe Weise gesendet, um das Geschäft zu finden. Andere Informationen über Sie oder Ihre Ausgaben werden nicht gesendet; Apple verarbeitet diese Anfragen gemäß seiner eigenen Datenschutzrichtlinie.</li>
+    <li><strong>Rechnungen aus Taiwan:</strong> Dies gilt nur für Belege von Geschäften in Taiwan; Belege von anderswo werden nie an diese Dienste gesendet. Eine taiwanische E-Rechnung enthält meist die Steuernummer des Verkäufers, aber nicht die Adresse des Geschäfts, und eine Kassen-Einheitsrechnung (收銀機統一發票) enthält sie unter Umständen nur teilweise. Wenn Sie eine solche Rechnung bei eingeschalteten Ortungsdiensten und eingeschalteter Standortverfolgung scannen, sendet Node Expense diese Steuernummer an das öffentliche Unternehmensregister des taiwanischen Finanzministeriums (eip.fia.gov.tw), um die eingetragene Adresse des Geschäfts zu ermitteln, die dann als Standort der Ausgabe eingetragen wird. Bei einer Rechnung von 7-ELEVEN sendet Node Expense zuerst die gedruckte Filialnummer an die Filialsuche von 7-Eleven Taiwan (emap.pcsc.com.tw). Gesendet werden nur diese Nummern, keine Informationen über Sie oder Ihre Ausgaben; wie jede Website sehen das Ministerium und 7-Eleven die IP-Adresse Ihres Geräts. Wenn Sie selbst eine Adresse eingegeben haben, die Rechnung ihre vollständige Adresse selbst enthält oder der Standort ausgeschaltet ist, wird nichts gesendet. Die Artikel, die eine E-Rechnung in ihrem QR-Code aufführt, werden auf Ihrem Gerät gelesen und der Notiz der Ausgabe hinzugefügt; diese Notiz wird wie jede Notiz gespeichert und geteilt, die Sie selbst schreiben (zum Beispiel mit den anderen Mitgliedern, wenn die Ausgabe zu einer Gruppe gehört).</li>
   </ul>
   <p>Sie können die Standortverfolgung jederzeit in Node Expense ausschalten und den Standortzugriff in den iOS-/iPadOS-Einstellungen (Systemeinstellungen auf dem Mac) widerrufen.</p>
 
@@ -1413,6 +1447,7 @@
     <li>Gruppenabrechnungen (Zahlungsaufzeichnungen zwischen Mitgliedern)</li>
     <li>Gruppen-Löschanfragen und Mitgliederabstimmungen</li>
     <li>Teststart-Daten (zur Wiederherstellung nach Neuinstallation und für Web-Anmeldungen)</li>
+    <li>Geräteumzugs-Schlüssel: ein Einweg-Hash des zufälligen Schlüssels, den jedes Gerät in seinem Schlüsselbund speichert, verknüpft mit seiner App-Kennung, mit dem Zeitpunkt der letzten Aktualisierung sowie wann und wie oft er verwendet wurde, um auf einem neuen Gerät weiterzumachen (siehe Abschnitt 2)</li>
     <li>Gruppenzugang: die PRO- und Testende-Daten jedes Mitglieds, gespeichert in jeder Gruppe, der es angehört; sowie App-Store-Kaufbelege (Transaktionskennung, Produkt, Ablaufdatum, ob erstattet und die App-Kennungen der Geräte, die den Kauf besitzen), die anderen Mitgliedern nie angezeigt werden (siehe Abschnitt 2); und nur wenn Sie Mit Apple anmelden verwenden, ein Einweg-Hash der Apple-Kennung mit den App-Kennungen Ihrer angemeldeten Geräte</li>
     <li>Push-Benachrichtigungs-Token (FCM) sowie Ihre Benachrichtigungseinstellungen (welche Arten von Benachrichtigungen Sie erhalten möchten und für welche Gruppen Sie sie ausgeschaltet haben) und die Anzahl ungelesener Mitteilungen am App-Symbol; für die Web-Version ein Vermerk, dass ein Web-Client genutzt wird, die Sprache Ihres Browsers und, wenn Sie Benachrichtigungen eingeschaltet haben, das Benachrichtigungs-Token dieses Browsers</li>
     <li>Optionale Zahlungshandles für Abrechnungs-Deeplinks (Venmo-, Cash App- und PayPal.me-Benutzernamen; eine Apple Cash-Telefonnummer, die Nachrichten statt einer Zahlungs-App öffnet; sowie eine Zelle-Telefonnummer oder -E-Mail, eine LINE-ID und eine WeChat-ID, die gar nichts öffnen und Gruppenmitgliedern nur zum Kopieren angezeigt werden)</li>
@@ -1452,7 +1487,7 @@
     <li>In der Web-Version öffnen Sie den Tab <strong>Mitglieder</strong> einer Gruppe und wählen <strong>Gruppe verlassen</strong>, um sie zu verlassen (sobald Ihr Saldo ausgeglichen ist, wie in der App).</li>
     <li>Sobald Sie alle Ihre Gruppen verlassen haben, löscht <strong>Meine Web-Anmeldung löschen</strong> auf der Seite <strong>Deine Gruppen</strong> der Website Ihre Anmelde-E-Mail-Adresse aus Firebase Authentication und meldet Sie ab (siehe Abschnitt 2).</li>
     <li>Das Abmelden von der Web-Version löscht die in diesem Browser gespeicherte Kopie der Gruppendaten und Ihre Anmeldung und beendet dort die Benachrichtigungen.</li>
-    <li>Die Deinstallation von Node Expense entfernt alle lokal gespeicherten Daten von Ihrem Gerät</li>
+    <li>Die Deinstallation von Node Expense entfernt alle lokal gespeicherten Daten von Ihrem Gerät, mit Ausnahme der wenigen Kennungen, die die App im Schlüsselbund Ihres Geräts speichert (die App-Kennung zur Wiederherstellung Ihres PRO-Kaufs und der Geräteumzugs-Schlüssel). Ihr Gerät behält sie, damit eine Neuinstallation dort weitermachen kann, wo Sie aufgehört haben. Beim Löschen des Geräts werden sie entfernt.</li>
   </ul>
   <p>Hinweis: Firebase-Gruppendaten können bestehen bleiben, bis die Gruppe über den gruppeninternen Löschvorgang formal gelöscht wird.</p>
 
@@ -1482,7 +1517,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-es">
-  <div class="meta"><strong>Última actualización:</strong> 2026-11-26 &nbsp;·&nbsp; <strong>Plataforma:</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Última actualización:</strong> 2026-12-09 &nbsp;·&nbsp; <strong>Plataforma:</strong> iOS, iPadOS, macOS, web</div>
 
   <h2><span class="section-number">1</span>Descripción general</h2>
   <p>Node Expense: Track Together ("nosotros", "nuestro") respeta su privacidad. Esta Política de Privacidad explica qué datos recopila Node Expense, cómo se utilizan y qué opciones tiene al usar Node Expense. Esta política también cubre el sitio web de Node Expense para miembros de grupos (la versión web, en expense-tracker-70311.web.app), que permite a quienes no tienen iPhone, iPad ni Mac unirse a un grupo y ver sus gastos y saldos en un navegador web.</p>
@@ -1532,6 +1567,9 @@
   <h3>Sincronización de licencia entre dispositivos (Iniciar sesión con Apple)</h3>
   <p>No se requiere cuenta ni inicio de sesión para usar la app Node Expense. Si tiene PRO en más de un dispositivo (iPhone, iPad o Mac) con la sesión iniciada en la misma cuenta de Apple, puede <strong>opcionalmente</strong> tocar <strong>Iniciar sesión con Apple</strong> en la pantalla de Suscripción para sincronizar su licencia PRO entre ellos. <strong>No solicitamos ni nombre ni correo electrónico</strong>: solo el identificador estable y específico de la app que proporciona Apple. Ese identificador se usa <strong>únicamente</strong> para asociar su licencia PRO (y cualquier código de oferta de la App Store que haya canjeado) al mismo perfil de suscriptor en cada dispositivo, a través de RevenueCat, y para que una compra que comparten sus dispositivos cuente como un solo miembro PRO en los grupos. Para ello, nuestros servidores comprueban el token de inicio de sesión de Apple y conservan solo un hash unidireccional del identificador, junto con los identificadores de la app de sus dispositivos con la sesión iniciada (hasta 10); al desconectar un dispositivo, se elimina de esa lista. <strong>Nunca</strong> se usa para publicidad, seguimiento ni elaboración de perfiles. Puede desconectar un dispositivo en cualquier momento desde la pantalla de Suscripción, y puede revocar el inicio de sesión por completo en Configuración de iOS/iPadOS (Ajustes del Sistema en Mac) → su cuenta de Apple → Iniciar sesión con Apple.</p>
 
+  <h3>Cambio a un dispositivo nuevo</h3>
+  <p>Cuando configura un iPhone o iPad nuevo a partir de una copia de seguridad del anterior (o transfiriendo los datos directamente desde él), Node Expense le mantiene como el mismo miembro de sus grupos, sin cuenta ni inicio de sesión. Para ello, la app crea una clave aleatoria en cada dispositivo y la guarda en el llavero de ese dispositivo. La clave no se sincroniza con el llavero de iCloud; solo viaja dentro de la copia de seguridad cifrada de su dispositivo o en una transferencia directa entre dispositivos. Nuestros servidores conservan solo un hash unidireccional de la clave, vinculado al identificador de la app al que pertenece, junto con cuándo se actualizó por última vez y cuándo y cuántas veces se utilizó. Cuando la app de un dispositivo nuevo encuentra una clave de un dispositivo del mismo tipo (una clave de iPhone en un iPhone, una de iPad en un iPad) y no hay sesión iniciada, envía la clave y ese identificador de la app a nuestros servidores; si el hash coincide, el dispositivo continúa como el mismo miembro. La clave no se usa para nada más ni se comparte con nadie. Si falta la clave o no coincide, la app empieza como un miembro nuevo, como hasta ahora.</p>
+
   <h3>Versión web (sitio web)</h3>
   <p>La app no requiere cuenta ni inicio de sesión; la versión web sí: inicia sesión con una cuenta de Google o con un enlace de un solo uso enviado a su dirección de correo electrónico, a través de Firebase Authentication. Firebase guarda su dirección de correo electrónico (y, con Google, el nombre y la foto de perfil que proporciona Google) para que pueda volver a iniciar sesión; su correo electrónico nunca se muestra a otros miembros del grupo. El nombre que introduce al unirse es su nombre para mostrar en ese grupo, como en la app.</p>
   <p>Cuando inicia sesión, el sitio web registra que se está usando un cliente web, junto con el idioma de su navegador, para que sigan funcionando las funciones de grupo que necesitan que los dispositivos de todos los miembros estén actualizados. Los miembros de sus grupos ven la etiqueta <strong>Web</strong> junto a su nombre. Actualmente, el sitio web le permite ver grupos, unirse a un grupo, ocupar un lugar que alguien añadió para usted por nombre, confirmar o rechazar un pago que alguien registró a su favor, registrar un pago, añadir gastos de grupo y editar o eliminar los suyos, votar sobre la eliminación de un grupo y salir de un grupo. Un inicio de sesión web obtiene la misma prueba gratuita de 14 días que la app, que comienza la primera vez que está en un grupo; su fecha de inicio se guarda con su inicio de sesión web para que no pueda reiniciarse.</p>
@@ -1550,7 +1588,7 @@
       <tr><td><strong>Firebase Analytics</strong></td><td>Análisis de uso, vinculado a un identificador aleatorio generado por la app (sin nombre ni correo electrónico); en la versión web, solo si lo permite, vinculado al identificador de su inicio de sesión web</td></tr>
       <tr><td><strong>Firebase Firestore</strong></td><td>Sincronización de datos de grupo (gastos, miembros, liquidaciones, solicitudes de eliminación); números premiados públicos de la lotería de la factura unificada de Taiwán</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>Almacenamiento de fotos de recibos para gastos de grupo, fotos de perfil de usuario y fotos de grupo (JPEG comprimido; quién puede ver cada una se indica en la sección 9.2)</td></tr>
-      <tr><td><strong>Firebase Authentication</strong></td><td>Identificación anónima de usuario en la app, para que la suscripción continúe sin inicio de sesión ni cuenta; en la versión web, inicio de sesión con una cuenta de Google o un enlace por correo electrónico</td></tr>
+      <tr><td><strong>Firebase Authentication</strong></td><td>Identificación anónima de usuario en la app, para que la suscripción continúe sin inicio de sesión ni cuenta y para que un dispositivo nuevo configurado a partir de su copia de seguridad continúe como el mismo miembro; en la versión web, inicio de sesión con una cuenta de Google o un enlace por correo electrónico</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Inicio de sesión opcional en la versión web con su cuenta de Google (dirección de correo electrónico, nombre y foto de perfil)</td></tr>
       <tr><td><strong>Firebase Cloud Functions</strong></td><td>Tareas en segundo plano, incluida la eliminación de grupos, el envío de notificaciones push, añadir y reclamar personas añadidas por nombre, la comprobación de compras del App Store para el acceso al grupo y la vinculación de dispositivos con Iniciar sesión con Apple</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Notificaciones push para actividad de grupo, en la app y, si las activa, en su navegador web</td></tr>
@@ -1559,6 +1597,8 @@
       <tr><td><strong>Firebase App Check</strong></td><td>Prevención de fraude y abuso para las llamadas a la API del backend; en la versión web usa Google reCAPTCHA Enterprise, que examina información sobre su navegador y su dispositivo</td></tr>
       <tr><td><strong>Firebase Crashlytics</strong></td><td>Informes de fallos y diagnóstico de estabilidad</td></tr>
       <tr><td><strong>Mapas de Apple (MapKit)</strong></td><td>Sugiere lugares coincidentes mientras escribe una dirección o un nombre de lugar, convierte la posición de su dispositivo en una dirección, convierte una dirección o un nombre de lugar escrito en coordenadas del mapa, y encuentra el comercio de un recibo escaneado a partir de la dirección, el nombre o el teléfono impresos en él, cuando Seguimiento de ubicación está activado</td></tr>
+      <tr><td><strong>Buscador de tiendas de 7-Eleven Taiwán (emap.pcsc.com.tw)</strong></td><td>Encuentra el nombre y la dirección de la tienda 7-ELEVEN que emitió una factura electrónica taiwanesa escaneada, a partir del número de tienda impreso en ella, cuando Localización y Seguimiento de ubicación están activados; solo se envía ese número de tienda (consulte la sección 7)</td></tr>
+      <tr><td><strong>Registro de empresas del Ministerio de Finanzas de Taiwán (eip.fia.gov.tw)</strong></td><td>Encuentra la dirección registrada de la tienda que emitió una factura taiwanesa escaneada (una factura electrónica o una factura uniforme de caja registradora), a partir del número de identificación fiscal del vendedor impreso en ella, cuando Localización y Seguimiento de ubicación están activados; solo se envía ese número fiscal, y solo para recibos de tiendas en Taiwán (consulte la sección 7)</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>Tipos de cambio para la conversión de divisas; solo se envía un código de divisa</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>Aloja nuestro sitio web, incluida la página que abre un enlace de invitación a un grupo; el enlace lleva el código de invitación del grupo, y la página no usa cookies, analítica ni scripts de terceros; también enlaza con la versión web para quienes no tienen un dispositivo Apple</td></tr>
       <tr><td><strong>Firebase Hosting</strong></td><td>Aloja la versión web; un enlace de invitación abierto allí lleva el código de invitación del grupo en la parte de la dirección que nunca se envía a un servidor</td></tr>
@@ -1610,6 +1650,7 @@
     <li><strong>Gastos personales:</strong> la ubicación se almacena solo en su dispositivo.</li>
     <li><strong>Gastos de grupo:</strong> la ubicación forma parte del gasto y se sincroniza mediante Firebase Firestore, por lo que todos los miembros del grupo pueden verla (consulte la sección 9.2).</li>
     <li><strong>Búsqueda de lugares:</strong> para sugerir lugares coincidentes mientras escribe, para convertir su posición actual en una dirección, o una dirección o un nombre de lugar escrito en un punto del mapa, Node Expense envía esa posición o ese texto al servicio de mapas de Apple. Al buscar un nombre de lugar escrito, también envía la zona aproximada de sus otros gastos con ubicación de fechas cercanas, para que las sugerencias y los resultados favorezcan el lugar donde realmente estuvo. Al escanear un recibo, la dirección, el nombre o el teléfono del comercio impresos en él se envían de la misma forma para encontrar el comercio. No se envía ninguna otra información sobre usted ni sobre sus gastos, y Apple trata estas solicitudes conforme a su propia política de privacidad.</li>
+    <li><strong>Facturas de Taiwán:</strong> esto solo se aplica a recibos de tiendas en Taiwán; un recibo de cualquier otro lugar nunca se envía a estos servicios. Una factura electrónica taiwanesa suele imprimir el número de identificación fiscal del vendedor, pero no la dirección de la tienda, y una factura uniforme de caja registradora (收銀機統一發票) puede imprimirla solo en parte. Cuando escanea una con Localización y Seguimiento de ubicación activados, Node Expense envía ese número fiscal al registro público de empresas del Ministerio de Finanzas de Taiwán (eip.fia.gov.tw) para encontrar la dirección registrada de la tienda, que se añade como ubicación del gasto. En una factura de 7-ELEVEN, primero envía el número de tienda impreso al buscador de tiendas de 7-Eleven Taiwán (emap.pcsc.com.tw). Solo se envían esos números, nada sobre usted ni sobre sus gastos; como cualquier sitio web, el Ministerio y 7-Eleven ven la dirección IP de su dispositivo. Si ha escrito una dirección usted mismo, la factura imprime su propia dirección completa o la ubicación está desactivada, no se envía nada. Los artículos que una factura electrónica incluye en su código QR se leen en su dispositivo y se añaden a la nota del gasto, que se guarda y se comparte como cualquier nota que usted escriba (por ejemplo, con los demás miembros cuando el gasto pertenece a un grupo).</li>
   </ul>
   <p>Puede desactivar Seguimiento de ubicación en cualquier momento en Node Expense y retirar el acceso a la ubicación en los Ajustes de iOS/iPadOS (Ajustes del Sistema en Mac).</p>
 
@@ -1643,6 +1684,7 @@
     <li>Liquidaciones de grupo (registros de pago entre miembros)</li>
     <li>Solicitudes de eliminación de grupo y votos de miembros</li>
     <li>Fechas de inicio de prueba (para recuperación tras reinstalación y para inicios de sesión web)</li>
+    <li>Claves de cambio de dispositivo: un hash unidireccional de la clave aleatoria que cada dispositivo guarda en su llavero, vinculado a su identificador de la app, con cuándo se actualizó por última vez y cuándo y cuántas veces se utilizó para continuar en un dispositivo nuevo (consulte la sección 2)</li>
     <li>Acceso al grupo: las fechas de fin de PRO y de la prueba gratuita de cada miembro, guardadas en cada grupo al que pertenece; y los registros de compra del App Store (identificador de transacción, producto, fecha de vencimiento, si se reembolsó y los identificadores de la app de los dispositivos que tienen la compra), que nunca se muestran a otros miembros (véase la sección 2); y, solo si usa Iniciar sesión con Apple, un hash unidireccional del identificador de Apple con los identificadores de la app de sus dispositivos con la sesión iniciada</li>
     <li>Tokens de notificaciones push (FCM), junto con su configuración de notificaciones (qué tipos de notificaciones desea recibir y qué grupos ha desactivado) y el número de la insignia de no leídos; para la versión web, un registro de que se usa un cliente web, el idioma de su navegador y, si activó las notificaciones, el token de notificaciones de ese navegador</li>
     <li>Identificadores de pago opcionales para enlaces directos de liquidación (nombres de usuario de Venmo, Cash App y PayPal.me; un número de teléfono de Apple Cash, que abre Mensajes en lugar de una app de pago; y un teléfono o correo de Zelle, un ID de LINE y un ID de WeChat, que no abren nada y solo se muestran a los miembros del grupo para copiarlos)</li>
@@ -1682,7 +1724,7 @@
     <li>En la versión web, abra la pestaña <strong>Miembros</strong> de un grupo y elija <strong>Salir del grupo</strong> para salir de él (una vez saldado su saldo, como en la app).</li>
     <li>Una vez que haya salido de todos sus grupos, <strong>Eliminar mi inicio de sesión web</strong> en la página <strong>Tus grupos</strong> del sitio web elimina de Firebase Authentication la dirección de correo electrónico con la que inicia sesión y cierra su sesión (consulte la sección 2).</li>
     <li>Cerrar sesión en la versión web borra la copia de los datos de grupo y la sesión guardadas en ese navegador, y detiene allí las notificaciones.</li>
-    <li>Desinstalar Node Expense elimina todos los datos almacenados localmente de su dispositivo</li>
+    <li>Desinstalar Node Expense elimina todos los datos almacenados localmente de su dispositivo, excepto los pocos identificadores que la app guarda en el llavero de su dispositivo (el identificador de la app que se usa para restaurar su compra PRO y la clave de cambio de dispositivo), que su dispositivo conserva para que una reinstalación pueda continuar donde lo dejó. Borrar el dispositivo los elimina.</li>
   </ul>
   <p>Nota: Los datos de grupo de Firebase pueden persistir hasta que el grupo se elimine formalmente a través del proceso de eliminación en la app.</p>
 
@@ -1712,7 +1754,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-fr">
-  <div class="meta"><strong>Dernière mise à jour :</strong> 2026-11-26 &nbsp;·&nbsp; <strong>Plateforme :</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Dernière mise à jour :</strong> 2026-12-09 &nbsp;·&nbsp; <strong>Plateforme :</strong> iOS, iPadOS, macOS, web</div>
 
   <h2><span class="section-number">1</span>Aperçu</h2>
   <p>Node Expense : Track Together (« nous », « notre ») respecte votre vie privée. Cette Politique de Confidentialité explique quelles données Node Expense collecte, comment elles sont utilisées et quels choix vous avez lors de l'utilisation de Node Expense. Cette politique couvre aussi le site web de Node Expense destiné aux membres des groupes (la version web, à l'adresse expense-tracker-70311.web.app), qui permet aux personnes sans iPhone, iPad ni Mac de rejoindre un groupe et d'en voir les dépenses et les soldes dans un navigateur web.</p>
@@ -1762,6 +1804,9 @@
   <h3>Synchronisation de licence entre appareils (Se connecter avec Apple)</h3>
   <p>Aucun compte ni aucune connexion n'est requis pour utiliser l'app Node Expense. Si vous possédez PRO sur plusieurs appareils (iPhone, iPad ou Mac) connectés au même compte Apple, vous pouvez <strong>facultativement</strong> toucher <strong>Se connecter avec Apple</strong> sur l'écran Abonnement pour synchroniser votre licence PRO entre eux. Nous ne demandons <strong>ni nom ni e-mail</strong> — uniquement l'identifiant stable et propre à l'app fourni par Apple. Cet identifiant sert <strong>uniquement</strong> à associer votre licence PRO (ainsi que tout code promotionnel App Store que vous avez utilisé) au même profil d'abonné sur chaque appareil, via RevenueCat, et à faire compter un achat partagé par vos appareils comme un seul membre PRO dans les groupes. Pour cela, nos serveurs vérifient le jeton de connexion d'Apple et ne conservent qu'une empreinte à sens unique de l'identifiant, avec les identifiants d'app de vos appareils connectés (jusqu'à 10) ; déconnecter un appareil le retire de cette liste. Il n'est <strong>jamais</strong> utilisé à des fins de publicité, de suivi ou de profilage. Vous pouvez déconnecter un appareil à tout moment depuis l'écran Abonnement, et révoquer entièrement la connexion dans Réglages iOS/iPadOS (Réglages Système sur Mac) → votre compte Apple → Se connecter avec Apple.</p>
 
+  <h3>Passer à un nouvel appareil</h3>
+  <p>Lorsque vous configurez un nouvel iPhone ou iPad à partir d'une sauvegarde de l'ancien (ou par transfert direct depuis celui-ci), Node Expense vous conserve comme le même membre de vos groupes, sans compte ni connexion. Pour cela, l'app crée une clé aléatoire sur chaque appareil et la conserve dans le trousseau de cet appareil. La clé n'est pas synchronisée par le trousseau iCloud ; elle ne voyage que dans la sauvegarde chiffrée de votre appareil ou lors d'un transfert direct d'appareil à appareil. Nos serveurs ne conservent qu'une empreinte à sens unique de la clé, liée à l'identifiant d'app auquel elle appartient, avec la date de sa dernière mise à jour ainsi que la date et le nombre de ses utilisations. Lorsque l'app d'un nouvel appareil trouve une clé provenant d'un appareil du même type (une clé d'iPhone sur un iPhone, une clé d'iPad sur un iPad) et qu'aucune connexion n'est active, elle envoie la clé et cet identifiant d'app à nos serveurs ; si l'empreinte correspond, l'appareil continue comme le même membre. La clé ne sert à rien d'autre et n'est partagée avec personne. Si la clé est absente ou ne correspond pas, l'app démarre comme un nouveau membre, comme auparavant.</p>
+
   <h3>Version web (site web)</h3>
   <p>L'app ne demande ni compte ni connexion ; la version web, si : vous vous connectez avec un compte Google ou avec un lien à usage unique envoyé à votre adresse e-mail, via Firebase Authentication. Firebase conserve votre adresse e-mail (et, avec Google, le nom et la photo de profil fournis par Google) pour que vous puissiez vous reconnecter ; votre e-mail n'est jamais montré aux autres membres du groupe. Le nom que vous saisissez en rejoignant un groupe est votre nom d'affichage dans ce groupe, comme dans l'app.</p>
   <p>Lorsque vous vous connectez, le site web enregistre qu'un client web est utilisé, avec la langue de votre navigateur, afin que les fonctions de groupe qui exigent que l'appareil de chaque membre soit à jour continuent de fonctionner. Les membres de vos groupes voient la mention <strong>Web</strong> à côté de votre nom. Le site web permet actuellement de consulter des groupes, de rejoindre un groupe, de reprendre une place que quelqu'un a ajoutée pour vous par votre nom, de confirmer ou de refuser un paiement que quelqu'un a enregistré en votre faveur, d'enregistrer un paiement, d'ajouter des dépenses de groupe et de modifier ou supprimer les vôtres, de voter sur la suppression d'un groupe et de quitter un groupe. Une connexion web bénéficie du même essai gratuit de 14 jours que l'app, qui commence la première fois que vous êtes dans un groupe ; sa date de début est enregistrée avec votre connexion web afin qu'il ne puisse pas être redémarré.</p>
@@ -1780,7 +1825,7 @@
       <tr><td><strong>Firebase Analytics</strong></td><td>Analyses d'utilisation, liées à un identifiant aléatoire généré par l'app (sans nom ni adresse e-mail) ; sur la version web, uniquement si vous l'autorisez, liées à l'identifiant de votre connexion web</td></tr>
       <tr><td><strong>Firebase Firestore</strong></td><td>Synchronisation des données de groupe (dépenses, membres, remboursements, demandes de suppression) ; numéros gagnants publics de la loterie de la facture unifiée de Taïwan</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>Stockage des photos de reçus pour les dépenses de groupe, des photos de profil utilisateur et des photos de groupe (JPEG compressé ; qui peut voir chacune est précisé à la section 9.2)</td></tr>
-      <tr><td><strong>Firebase Authentication</strong></td><td>Identification anonyme de l'utilisateur dans l'app, pour que l'abonnement continue sans connexion ni compte ; sur la version web, connexion avec un compte Google ou un lien envoyé par e-mail</td></tr>
+      <tr><td><strong>Firebase Authentication</strong></td><td>Identification anonyme de l'utilisateur dans l'app, pour que l'abonnement continue sans connexion ni compte, et pour qu'un nouvel appareil configuré à partir de votre sauvegarde continue comme le même membre ; sur la version web, connexion avec un compte Google ou un lien envoyé par e-mail</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Connexion facultative à la version web avec votre compte Google (adresse e-mail, nom et photo de profil)</td></tr>
       <tr><td><strong>Firebase Cloud Functions</strong></td><td>Tâches en arrière-plan incluant la suppression de groupe, la livraison de notifications push, l'ajout et la revendication des personnes ajoutées par leur nom, la vérification des achats App Store pour l'accès aux groupes et l'association des appareils connectés avec Apple</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Notifications push pour l'activité de groupe, dans l'app et, si vous les activez, dans votre navigateur web</td></tr>
@@ -1789,6 +1834,8 @@
       <tr><td><strong>Firebase App Check</strong></td><td>Prévention de la fraude et des abus pour les appels d'API backend ; sur la version web, elle utilise Google reCAPTCHA Enterprise, qui examine des informations sur votre navigateur et votre appareil</td></tr>
       <tr><td><strong>Firebase Crashlytics</strong></td><td>Rapports de plantage et diagnostics de stabilité</td></tr>
       <tr><td><strong>Plans d'Apple (MapKit)</strong></td><td>Suggère des lieux correspondants pendant que vous saisissez une adresse ou un nom de lieu, convertit la position de votre appareil en adresse, convertit une adresse ou un nom de lieu saisi en coordonnées sur la carte, et retrouve le commerce d'un reçu numérisé à partir de l'adresse, du nom ou du téléphone imprimés dessus, lorsque Suivi de localisation est activé</td></tr>
+      <tr><td><strong>Recherche de magasins 7-Eleven Taïwan (emap.pcsc.com.tw)</strong></td><td>Retrouve le nom et l'adresse du magasin 7-ELEVEN qui a émis une facture électronique taïwanaise numérisée, à partir du numéro de magasin imprimé dessus, lorsque le Service de localisation et le Suivi de localisation sont activés ; seul ce numéro de magasin est envoyé (voir la section 7)</td></tr>
+      <tr><td><strong>Registre des entreprises du ministère des Finances de Taïwan (eip.fia.gov.tw)</strong></td><td>Retrouve l'adresse enregistrée du magasin qui a émis une facture taïwanaise numérisée (une facture électronique ou une facture uniforme de caisse enregistreuse), à partir du numéro d'identification fiscale du vendeur imprimé dessus, lorsque le Service de localisation et le Suivi de localisation sont activés ; seul ce numéro fiscal est envoyé, et uniquement pour les reçus de magasins situés à Taïwan (voir la section 7)</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>Taux de change pour la conversion des devises ; seul un code de devise est envoyé</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>Héberge notre site web, y compris la page qu'ouvre un lien d'invitation à un groupe ; le lien contient le code de partage du groupe, et la page n'utilise ni cookies, ni outils d'analyse, ni scripts tiers ; elle renvoie aussi vers la version web pour les personnes sans appareil Apple</td></tr>
       <tr><td><strong>Firebase Hosting</strong></td><td>Héberge la version web ; un lien d'invitation ouvert sur celle-ci contient le code de partage du groupe dans la partie de l'adresse qui n'est jamais envoyée à un serveur</td></tr>
@@ -1840,6 +1887,7 @@
     <li><strong>Dépenses personnelles :</strong> la localisation est stockée uniquement sur votre appareil.</li>
     <li><strong>Dépenses de groupe :</strong> la localisation fait partie de la dépense et est synchronisée via Firebase Firestore ; tous les membres du groupe peuvent donc la voir (voir la section 9.2).</li>
     <li><strong>Recherche de lieux :</strong> pour suggérer des lieux correspondants pendant la saisie, pour convertir votre position actuelle en adresse, ou une adresse ou un nom de lieu saisi en point sur la carte, Node Expense envoie cette position ou ce texte au service de cartes d'Apple. Pour un nom de lieu saisi, il envoie aussi la zone approximative de vos autres dépenses localisées à des dates proches, afin que les suggestions et les résultats privilégient l'endroit où vous étiez réellement. Lorsque vous numérisez un reçu, l'adresse, le nom ou le numéro de téléphone du commerce imprimés dessus sont envoyés de la même manière pour retrouver le commerce. Aucune autre information vous concernant ou concernant vos dépenses n'est envoyée, et Apple traite ces demandes conformément à sa propre politique de confidentialité.</li>
+    <li><strong>Factures de Taïwan :</strong> cela ne concerne que les reçus de magasins situés à Taïwan ; un reçu d'ailleurs n'est jamais envoyé à ces services. Une facture électronique taïwanaise indique généralement le numéro d'identification fiscale du vendeur, mais pas l'adresse du magasin, et une facture uniforme de caisse enregistreuse (收銀機統一發票) peut n'en indiquer qu'une partie. Lorsque vous en numérisez une alors que le Service de localisation et le Suivi de localisation sont tous deux activés, Node Expense envoie ce numéro fiscal au registre public des entreprises du ministère des Finances de Taïwan (eip.fia.gov.tw) pour retrouver l'adresse enregistrée du magasin, qui devient l'emplacement de la dépense. Pour une facture 7-ELEVEN, Node Expense envoie d'abord le numéro de magasin imprimé au service de recherche de magasins de 7-Eleven Taïwan (emap.pcsc.com.tw). Seuls ces numéros sont envoyés, rien qui vous concerne ou concerne vos dépenses ; comme tout site web, le ministère et 7-Eleven voient l'adresse IP de votre appareil. Si vous avez saisi une adresse vous-même, si la facture indique elle-même son adresse complète, ou si la localisation est désactivée, rien n'est envoyé. Les articles qu'une facture électronique liste dans son code QR sont lus sur votre appareil et ajoutés à la note de la dépense, qui est conservée et partagée comme toute note que vous écrivez (par exemple, avec les autres membres lorsque la dépense fait partie d'un groupe).</li>
   </ul>
   <p>Vous pouvez désactiver Suivi de localisation à tout moment dans Node Expense et retirer l'accès à la localisation dans les Réglages iOS/iPadOS (Réglages Système sur Mac).</p>
 
@@ -1873,6 +1921,7 @@
     <li>Remboursements de groupe (enregistrements de paiement entre membres)</li>
     <li>Demandes de suppression de groupe et votes des membres</li>
     <li>Dates de début d'essai (pour la récupération après réinstallation et pour les connexions web)</li>
+    <li>Clés de changement d'appareil : une empreinte à sens unique de la clé aléatoire que chaque appareil conserve dans son trousseau, liée à son identifiant d'app, avec la date de sa dernière mise à jour ainsi que la date et le nombre de ses utilisations pour continuer sur un nouvel appareil (voir la section 2)</li>
     <li>Accès au groupe : les dates de fin de PRO et d'essai gratuit de chaque membre, enregistrées dans chaque groupe dont il fait partie ; et les reçus d'achat App Store (identifiant de transaction, produit, date d'expiration, remboursement éventuel et identifiants d'app des appareils qui détiennent l'achat), jamais montrés aux autres membres (voir section 2) ; et, uniquement si vous utilisez Se connecter avec Apple, une empreinte à sens unique de l'identifiant Apple avec les identifiants d'app de vos appareils connectés</li>
     <li>Jetons de notification push (FCM), avec vos réglages de notification (les types de notifications que vous souhaitez recevoir et les groupes que vous avez désactivés) et le nombre affiché sur la pastille de non-lus ; pour la version web, un enregistrement indiquant qu'un client web est utilisé, la langue de votre navigateur et, si vous avez activé les notifications, le jeton de notification de ce navigateur</li>
     <li>Identifiants de paiement optionnels pour les liens profonds de remboursement (noms d'utilisateur Venmo, Cash App et PayPal.me ; un numéro de téléphone Apple Cash, qui ouvre Messages et non une application de paiement ; ainsi qu'un numéro de téléphone ou e-mail Zelle, un identifiant LINE et un identifiant WeChat, qui n'ouvrent rien du tout et sont simplement affichés aux membres du groupe pour être copiés)</li>
@@ -1912,7 +1961,7 @@
     <li>Sur la version web, ouvrez l'onglet <strong>Membres</strong> d'un groupe et choisissez <strong>Quitter le groupe</strong> pour le quitter (une fois votre solde réglé, comme dans l'app).</li>
     <li>Une fois que vous avez quitté tous vos groupes, <strong>Supprimer ma connexion web</strong> sur la page <strong>Vos groupes</strong> du site web supprime votre adresse e-mail de connexion de Firebase Authentication et vous déconnecte (voir la section 2).</li>
     <li>Se déconnecter de la version web supprime la copie des données de groupe et la connexion conservées dans ce navigateur, et y arrête les notifications.</li>
-    <li>La désinstallation de Node Expense supprime toutes les données stockées localement de votre appareil</li>
+    <li>La désinstallation de Node Expense supprime toutes les données stockées localement de votre appareil, à l'exception des quelques identifiants que l'app conserve dans le trousseau de votre appareil (l'identifiant d'app utilisé pour restaurer votre achat PRO et la clé de changement d'appareil), que votre appareil garde pour qu'une réinstallation puisse reprendre là où vous en étiez. Effacer l'appareil les supprime.</li>
   </ul>
   <p>Remarque : Les données de groupe Firebase peuvent persister jusqu'à ce que le groupe soit formellement supprimé via le processus de suppression intégré à l'app.</p>
 
@@ -1943,7 +1992,7 @@
 </div>
 <!-- ========== KOREAN ========== -->
 <div class="lang-content" hidden id="lang-ko">
-  <div class="meta"><strong>최종 업데이트:</strong> 2026-11-26 &nbsp;·&nbsp; <strong>플랫폼:</strong> iOS, iPadOS, macOS, 웹</div>
+  <div class="meta"><strong>최종 업데이트:</strong> 2026-12-09 &nbsp;·&nbsp; <strong>플랫폼:</strong> iOS, iPadOS, macOS, 웹</div>
 
   <h2><span class="section-number">1</span>개요</h2>
   <p>Node Expense: Track Together(이하 "당사")는 귀하의 개인정보를 소중히 여깁니다. 본 개인정보처리방침은 Node Expense가 수집하는 데이터, 사용 방법, 그리고 귀하의 선택권에 대해 설명합니다. 본 방침은 그룹 멤버를 위한 Node Expense 웹사이트(웹 버전, expense-tracker-70311.web.app)에도 적용됩니다. 웹 버전에서는 iPhone, iPad, Mac이 없는 사람도 웹 브라우저에서 그룹에 참가하고 그룹의 지출과 잔액을 확인할 수 있습니다.</p>
@@ -1993,6 +2042,9 @@
   <h3>기기 간 라이선스 동기화 (Apple로 로그인)</h3>
   <p>Node Expense 앱 사용에는 <strong>계정이나 로그인이 필요하지 않습니다</strong>. 동일한 Apple 계정으로 로그인한 여러 기기(iPhone, iPad, Mac)에서 PRO를 보유하고 있다면, 구독 화면에서 <strong>선택적으로</strong> <strong>Apple로 로그인</strong>을 탭하여 PRO 라이선스를 기기 간에 동기화할 수 있습니다. 당사는 <strong>이름이나 이메일을 요청하지 않으며</strong>, Apple이 제공하는 안정적이고 앱에 한정된 식별자만 받습니다. 이 식별자는 RevenueCat을 통해 각 기기에서 귀하의 PRO 라이선스(및 귀하가 사용한 App Store 오퍼 코드)를 동일한 구독자 프로필에 대조하고, 귀하의 기기들이 공유하는 구매를 그룹에서 PRO 멤버 한 명으로 계산하는 용도로만 사용되며, 광고·추적·프로파일링에는 <strong>절대</strong> 사용되지 않습니다. 이를 위해 당사 서버는 Apple의 로그인 토큰을 확인하고, 식별자의 단방향 해시와 로그인한 기기(최대 10대)의 앱 식별자만 보관합니다. 기기 연결을 해제하면 해당 목록에서 삭제됩니다. 구독 화면에서 언제든지 기기 연결을 해제할 수 있고, 「iOS/iPadOS 설정(Mac에서는 시스템 설정) → 귀하의 Apple 계정 → Apple로 로그인」에서 로그인을 완전히 취소할 수 있습니다.</p>
 
+  <h3>새 기기로 옮기기</h3>
+  <p>이전 기기의 백업으로 새 iPhone 또는 iPad를 설정하면(또는 이전 기기에서 직접 전송하면), Node Expense는 계정이나 로그인 없이 귀하를 그룹의 같은 멤버로 유지합니다. 이를 위해 앱은 각 기기에서 무작위 키를 만들어 해당 기기의 키체인에 보관합니다. 이 키는 iCloud 키체인으로 동기화되지 않으며, 기기의 암호화된 백업이나 기기 간 직접 전송을 통해서만 옮겨집니다. 당사 서버는 이 키의 단방향 해시만 키가 속한 앱 식별자와 연결하여 보관하며, 마지막으로 업데이트된 시점과 사용된 시점 및 횟수도 함께 기록합니다. 새 기기의 앱이 같은 종류의 기기에서 온 키(iPhone의 키는 iPhone에서, iPad의 키는 iPad에서)를 찾고 로그인되어 있지 않으면, 키와 해당 앱 식별자를 당사 서버로 보냅니다. 해시가 일치하면 그 기기는 같은 멤버로 계속 사용됩니다. 이 키는 다른 어떤 용도로도 사용되지 않으며 누구와도 공유되지 않습니다. 키가 없거나 일치하지 않으면 앱은 이전과 같이 새 멤버로 시작합니다.</p>
+
   <h3>웹 버전 (웹사이트)</h3>
   <p>앱은 계정이나 로그인이 필요하지 않지만, 웹 버전은 필요합니다. Firebase Authentication을 통해 Google 계정 또는 귀하의 이메일 주소로 전송되는 일회용 링크로 로그인합니다. Firebase는 귀하가 다시 로그인할 수 있도록 이메일 주소(Google의 경우 Google이 제공하는 이름과 프로필 사진 포함)를 보관하며, 귀하의 이메일은 다른 그룹 멤버에게 절대 표시되지 않습니다. 참가할 때 입력한 이름은 앱과 마찬가지로 해당 그룹에서의 표시 이름이 됩니다.</p>
   <p>로그인하면 웹사이트는 웹 클라이언트가 사용 중이라는 사실과 브라우저 언어를 기록합니다. 이를 통해 모든 멤버의 기기가 최신 상태여야 하는 그룹 기능이 계속 작동합니다. 그룹 멤버에게는 귀하의 이름 옆에 <strong>웹</strong> 표시가 보입니다. 현재 웹사이트에서는 그룹 보기, 그룹 참가, 누군가 이름으로 추가해 둔 귀하의 자리 이어받기, 귀하에게 기록된 결제 확인 또는 거절, 결제 기록, 그룹 지출 추가 및 본인 지출 편집·삭제, 그룹 삭제 투표, 그룹 나가기를 할 수 있습니다. 웹 로그인에도 앱과 동일한 14일 무료 체험이 제공되며, 처음 그룹에 참가할 때 시작됩니다. 체험을 다시 시작할 수 없도록 시작일이 웹 로그인과 함께 저장됩니다.</p>
@@ -2011,7 +2063,7 @@
       <tr><td><strong>Firebase Analytics</strong></td><td>사용 분석, 앱이 생성한 무작위 식별자와 연결 (이름이나 이메일 없음); 웹 버전에서는 귀하가 허용한 경우에만 웹 로그인 식별자와 연결</td></tr>
       <tr><td><strong>Firebase Firestore</strong></td><td>그룹 데이터 동기화 (지출, 멤버, 정산, 삭제 요청); 공개된 대만 통일발표 복권 당첨 번호</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>그룹 지출의 영수증 사진, 사용자 프로필 사진 및 그룹 사진 저장 (압축 JPEG, 각각을 볼 수 있는 사람은 제9.2조 참조)</td></tr>
-      <tr><td><strong>Firebase Authentication</strong></td><td>앱에서는 로그인이나 계정 없이 구독을 유지하기 위한 익명 사용자 식별, 웹 버전에서는 Google 계정 또는 이메일 링크를 통한 로그인</td></tr>
+      <tr><td><strong>Firebase Authentication</strong></td><td>앱에서는 로그인이나 계정 없이 구독을 유지하고 백업으로 설정한 새 기기를 같은 멤버로 이어 가기 위한 익명 사용자 식별, 웹 버전에서는 Google 계정 또는 이메일 링크를 통한 로그인</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Google 계정을 통한 웹 버전 선택적 로그인 (이메일 주소, 이름, 프로필 사진)</td></tr>
       <tr><td><strong>Firebase Cloud Functions</strong></td><td>그룹 삭제, 푸시 알림 발송, 이름으로 추가된 사람의 추가 및 본인 확인, 그룹 이용 권한을 위한 App Store 구매 확인, Apple로 로그인한 기기 연결 등 백그라운드 작업</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>그룹 활동에 대한 푸시 알림 (앱 및 알림을 켠 경우 웹 브라우저)</td></tr>
@@ -2020,6 +2072,8 @@
       <tr><td><strong>Firebase App Check</strong></td><td>백엔드 API 호출에 대한 사기 및 남용 방지 (웹 버전에서는 브라우저와 기기 정보를 확인하는 Google reCAPTCHA Enterprise 사용)</td></tr>
       <tr><td><strong>Firebase Crashlytics</strong></td><td>충돌 보고 및 안정성 진단</td></tr>
       <tr><td><strong>Apple 지도 (MapKit)</strong></td><td>위치 추적이 켜져 있을 때 주소나 장소 이름을 입력하는 동안 일치하는 장소를 제안하고, 기기의 위치를 주소로, 입력한 주소나 장소 이름을 지도 좌표로 변환하며, 스캔한 영수증에 인쇄된 주소·이름·전화번호로 매장을 찾음</td></tr>
+      <tr><td><strong>대만 세븐일레븐 매장 검색 (emap.pcsc.com.tw)</strong></td><td>위치 서비스와 위치 추적이 켜져 있을 때, 스캔한 대만 전자 영수증에 인쇄된 매장 번호로 해당 7-ELEVEN 매장의 이름과 주소를 찾음. 전송되는 것은 그 매장 번호뿐임(제7조 참조)</td></tr>
+      <tr><td><strong>대만 재정부 사업자 등록 정보 (eip.fia.gov.tw)</strong></td><td>위치 서비스와 위치 추적이 켜져 있을 때, 스캔한 대만 영수증(전자 영수증 또는 금전등록기 통일 영수증)에 인쇄된 판매자의 사업자 등록 번호로 해당 매장의 등록 주소를 찾음. 전송되는 것은 그 사업자 등록 번호뿐이며, 대만 매장의 영수증에만 사용됨(제7조 참조)</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>통화 환산을 위한 환율 (통화 코드만 전송)</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>그룹 초대 링크가 여는 페이지를 포함한 당사 웹사이트 호스팅 (링크에는 그룹의 공유 코드가 포함되며, 이 페이지는 쿠키, 분석 도구, 타사 스크립트를 사용하지 않음, Apple 기기가 없는 사람을 위한 웹 버전 링크도 제공)</td></tr>
       <tr><td><strong>Firebase Hosting</strong></td><td>웹 버전 호스팅 (웹 버전에서 여는 초대 링크는 그룹의 공유 코드를 서버로 절대 전송되지 않는 주소 부분에 담음)</td></tr>
@@ -2071,6 +2125,7 @@
     <li><strong>개인 지출:</strong> 위치는 귀하의 기기에만 저장됩니다.</li>
     <li><strong>그룹 지출:</strong> 위치는 지출의 일부로 Firebase Firestore를 통해 동기화되므로 그룹의 모든 멤버가 볼 수 있습니다 (제9.2조 참조).</li>
     <li><strong>장소 검색:</strong> 입력하는 동안 일치하는 장소를 제안하거나, 현재 위치를 주소로, 또는 입력한 주소나 장소 이름을 지도상의 위치로 변환하기 위해 Node Expense는 해당 위치나 텍스트를 Apple의 지도 서비스로 전송합니다. 입력한 장소 이름을 검색할 때는 실제로 있었던 곳에 가까운 제안과 결과가 나오도록, 비슷한 날짜에 위치가 기록된 다른 지출의 대략적인 지역도 함께 전송합니다. 영수증을 스캔할 때는 영수증에 인쇄된 매장의 주소, 이름 또는 전화번호도 매장을 찾기 위해 같은 방식으로 전송됩니다. 그 밖에 귀하나 귀하의 지출에 관한 정보는 전송되지 않으며, Apple은 자체 개인정보 처리방침에 따라 이러한 요청을 처리합니다.</li>
+    <li><strong>대만 영수증:</strong> 대만 매장의 영수증에만 적용되며, 그 밖의 국가나 지역의 영수증은 이 서비스로 절대 전송되지 않습니다. 대만 전자 영수증에는 보통 판매자의 사업자 등록 번호는 인쇄되지만 매장 주소는 인쇄되지 않으며, 금전등록기 통일 영수증(收銀機統一發票)에는 주소의 일부만 인쇄될 수 있습니다. 위치 서비스와 위치 추적이 모두 켜져 있을 때 이런 영수증을 스캔하면, Node Expense는 그 사업자 등록 번호를 대만 재정부의 공개 사업자 등록 정보(eip.fia.gov.tw)로 전송해 매장의 등록 주소를 찾고, 이를 지출의 위치로 입력합니다. 7-ELEVEN 영수증이라면 먼저 인쇄된 매장 번호를 대만 세븐일레븐의 매장 검색 서비스(emap.pcsc.com.tw)로 전송합니다. 전송되는 것은 이 번호들뿐이며 귀하나 귀하의 지출에 관한 정보는 전송되지 않습니다. 다른 웹사이트와 마찬가지로 재정부와 세븐일레븐은 기기의 IP 주소를 볼 수 있습니다. 직접 주소를 입력했거나, 영수증에 전체 주소가 인쇄되어 있거나, 위치 기능이 꺼져 있으면 아무것도 전송되지 않습니다. 전자 영수증의 QR 코드에 담긴 품목은 기기에서 읽혀 지출의 메모에 추가되며, 이 메모는 직접 작성한 메모와 똑같이 저장되고 공유됩니다(예: 그룹 지출이라면 다른 멤버와 공유됨).</li>
   </ul>
   <p>위치 추적은 Node Expense에서 언제든지 끌 수 있으며, iOS/iPadOS 설정(Mac에서는 시스템 설정)에서 위치 접근 권한을 철회할 수도 있습니다.</p>
 
@@ -2104,6 +2159,7 @@
     <li>그룹 정산 (멤버 간 결제 기록)</li>
     <li>그룹 삭제 요청 및 멤버 투표</li>
     <li>체험 시작일 (재설치 후 복구용 및 웹 로그인용)</li>
+    <li>기기 이전 키: 각 기기가 키체인에 보관하는 무작위 키의 단방향 해시로, 해당 기기의 앱 식별자와 연결되며, 마지막 업데이트 시점과 새 기기에서 계속 사용하기 위해 사용된 시점 및 횟수와 함께 저장됨 (2항 참조)</li>
     <li>그룹 이용 권한: 각 멤버의 PRO 및 무료 체험 종료일 (속한 모든 그룹에 저장) 및 App Store 구매 기록 (거래 식별자, 상품, 만료일, 환불 여부, 구매를 보유한 기기의 앱 식별자). 구매 기록은 다른 멤버에게 표시되지 않습니다 (2항 참조). Apple로 로그인을 사용하는 경우에만, Apple 식별자의 단방향 해시와 로그인한 기기의 앱 식별자</li>
     <li>푸시 알림 토큰 (FCM)과 알림 설정(받을 알림 유형, 알림을 끈 그룹) 및 읽지 않은 배지 수, 웹 버전의 경우 웹 클라이언트 사용 기록, 브라우저 언어 및 알림을 켠 경우 해당 브라우저의 알림 토큰</li>
     <li>정산 딥링크를 위한 선택적 결제 식별자 (Venmo, Cash App, PayPal.me 사용자명, 결제 앱이 아닌 메시지를 여는 Apple Cash 전화번호, 그리고 아무것도 열지 않고 그룹 멤버가 복사할 수 있도록 표시되기만 하는 Zelle 전화번호 또는 이메일, LINE ID, WeChat ID)</li>
@@ -2143,7 +2199,7 @@
     <li>웹 버전에서 그룹의 <strong>멤버</strong> 탭을 열고 <strong>그룹 나가기</strong>를 선택하면 그룹에서 나갈 수 있음 (앱과 마찬가지로 잔액 정산 후)</li>
     <li>모든 그룹에서 나간 후 웹사이트의 <strong>내 그룹</strong> 페이지에서 <strong>내 웹 로그인 삭제</strong>를 선택하면 로그인 이메일 주소가 Firebase Authentication에서 삭제되고 로그아웃됨 (제2조 참조)</li>
     <li>웹 버전에서 로그아웃하면 해당 브라우저에 보관된 그룹 데이터 사본과 로그인 상태가 삭제되고 그 브라우저의 알림이 중지됨</li>
-    <li>Node Expense 삭제 시 기기에 로컬로 저장된 모든 데이터가 제거됨</li>
+    <li>Node Expense 삭제 시 기기에 로컬로 저장된 모든 데이터가 제거됨. 단, 앱이 기기의 키체인에 보관하는 몇 가지 식별자(PRO 구매 복원에 쓰는 앱 식별자와 기기 이전 키)는 재설치 후 이어서 사용할 수 있도록 기기에 남아 있으며, 기기를 지우면 제거됨</li>
   </ul>
   <p>참고: Firebase 그룹 데이터는 앱 내 삭제 프로세스를 통해 그룹이 공식적으로 삭제될 때까지 유지될 수 있습니다.</p>
 
