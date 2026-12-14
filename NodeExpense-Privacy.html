@@ -334,7 +334,7 @@
 
 <!-- ========== ENGLISH ========== -->
 <div class="lang-content active" id="lang-en">
-  <div class="meta"><strong>Last Updated:</strong> 2026-12-09 &nbsp;·&nbsp; <strong>Platform:</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Last Updated:</strong> 2026-12-14 &nbsp;·&nbsp; <strong>Platform:</strong> iOS, iPadOS, macOS, web</div>
 
   <h2><span class="section-number">1</span>Overview</h2>
   <p>Node Expense: Track Together ("we", "our") respects your privacy. This Privacy Policy explains what data Node Expense collects, how it is used, and what choices you have when using Node Expense. This policy also covers the Node Expense website for group members (the "web companion", at expense-tracker-70311.web.app), which lets people without an iPhone, iPad or Mac join a group and view its expenses and balances in a web browser.</p>
@@ -404,11 +404,11 @@
       <tr><td><strong>RevenueCat</strong></td><td>Subscription &amp; in-app purchase management, free trial tracking; tells our servers when a subscription renews, ends or is refunded, so group access stays correct</td></tr>
       <tr><td><strong>Sign in with Apple</strong></td><td>Optional cross-device sync of your PRO license (only if you enable it); provides a stable, app-specific identifier — no name or email</td></tr>
       <tr><td><strong>Firebase Analytics</strong></td><td>Usage analytics, tied to a random identifier the app creates (no name or email); on the web companion, only if you allow it, tied to your web sign-in's identifier</td></tr>
-      <tr><td><strong>Firebase Firestore</strong></td><td>Group data syncing (expenses, members, settlements, deletion requests); public Taiwan uniform-invoice lottery winning numbers</td></tr>
+      <tr><td><strong>Firebase Firestore</strong></td><td>Group data syncing (expenses, members, settlements, deletion requests); Let Friends Pick links; public Taiwan uniform-invoice lottery winning numbers</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>Receipt photos for group expenses, profile photos and group photos (compressed JPEG; who can see each is described in section 9.2)</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>Anonymous user identification in the app, so subscriptions continue without a sign-in or account, and so a new device set up from your backup continues as the same member; on the web companion, sign-in with a Google account or an email link</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Optional sign-in to the web companion with your Google account (email address, name and profile picture)</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Background tasks including group deletion, push notification delivery, adding and claiming people added by name, checking App Store purchases for group access, and linking devices signed in with Apple</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Background tasks including group deletion, push notification delivery, adding and claiming people added by name, creating and ending Let Friends Pick links and saving friends' picks, checking App Store purchases for group access, and linking devices signed in with Apple</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Push notifications for group activity, in the app and, if you turn them on, in your web browser</td></tr>
       <tr><td><strong>Google Gemini API (via Firebase AI Logic)</strong></td><td>AI-powered OCR and line-item extraction from receipt photos scanned via Pick &amp; Pay (PRO subscription feature)</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>Remote feature configuration (e.g., per-account monthly scan caps) without requiring an app update</td></tr>
@@ -419,7 +419,7 @@
       <tr><td><strong>Taiwan Ministry of Finance business registry (eip.fia.gov.tw)</strong></td><td>Looks up the registered address of the store that issued a scanned Taiwan invoice (an e-invoice or a cash-register uniform invoice), using the seller's tax ID printed on it, when Location Services and Location Tracking are on; only that tax ID is sent, and only for receipts from stores in Taiwan (see section 7)</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>Exchange rates for currency conversion; only a currency code is sent</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>Hosts our website, including the page a group invite link opens; the link carries the group's share code, and the page uses no cookies, analytics or third-party scripts; it also links to the web companion for people without an Apple device</td></tr>
-      <tr><td><strong>Firebase Hosting</strong></td><td>Hosts the web companion; an invite link opened there carries the group's share code in the part of the address that is never sent to a server</td></tr>
+      <tr><td><strong>Firebase Hosting</strong></td><td>Hosts the web companion; an invite link opened there carries the group's share code in the part of the address that is never sent to a server, and so does a Let Friends Pick link's id</td></tr>
     </tbody>
   </table>
   <div class="highlight-box">Firebase is used as a sync layer for group-related features only. Personal (non-group) expense data is <strong>never</strong> uploaded to cloud services, apart from the location lookups described in section 7.</div>
@@ -451,6 +451,19 @@
 
   <h3>Opting out</h3>
   <p>Pick &amp; Pay is entirely optional. You can split group expenses using any of the other split modes (Equal, By %, By $) without sending any data to the Gemini API. If you never use Pick &amp; Pay, no receipt images are sent to Google.</p>
+
+  <h3>Letting friends pick their own items (Let Friends Pick)</h3>
+  <p>On the <strong>Pick Items</strong> screen, a PRO subscriber can tap <strong>Let Friends Pick</strong> to share the bill as a link or QR code. Friends open it in a web browser and tap the items they had, without the app, an account or a sign-in. This is separate from the receipt scan above: nothing about it is sent to the Gemini API.</p>
+  <p>To make the link work, our server stores a copy of the bill:</p>
+  <ul>
+    <li>the items, their prices and quantities, the tax and tip, the currency and the expense's note</li>
+    <li>the names and identifiers of everyone in the group, including people added by name</li>
+    <li>the payer's name and payment handles</li>
+    <li>each person's picks (and which ones the payer added), and, once the expense is saved, each person's final amount</li>
+  </ul>
+  <p><strong>Anyone who has the link can see all of this</strong>, so share it only with the people on the bill.</p>
+  <p>A friend who isn't on the list can type their name; it is added to the link and to the bill in your app as a guest. The browser remembers which name a friend chose for that link, so a reload doesn't ask again. The page uses no analytics and sets no cookies of its own; like the rest of the website it uses Google reCAPTCHA Enterprise (through Firebase App Check) to protect against abuse (see section 2).</p>
+  <p>Your app has the final say: friends' picks are only suggestions until you tap <strong>Split</strong> and save. Tapping <strong>Split</strong> freezes everyone's picks until you open <strong>Pick Items</strong> again. The link is deleted automatically 7 days after you create it, whether or not it was used. Tapping <strong>Stop Sharing</strong>, or leaving Pick &amp; Pay without saving, ends the link so no one can pick any more; its data is still deleted at the 7-day mark. To prevent abuse, we keep a count of how many links your account has made each day.</p>
 
     <h2><span class="section-number">5</span>Taiwan Uniform Invoice Lottery</h2>
   <p>Taiwan electronic invoices (電子發票) carry a number eligible for the government's bi-monthly uniform-invoice lottery (統一發票). Node Expense includes an optional, <strong>off-by-default</strong> feature that checks your scanned invoice numbers against the official winning numbers and notifies you of a possible win.</p>
@@ -507,6 +520,7 @@
     <li>Push notification tokens (FCM), together with your notification settings (which kinds of notifications you want, and which groups you have turned off) and an unread badge count; for the web companion, a record that a web client is in use, your browser's language and, if you turned notifications on, that browser's notification token</li>
     <li>Optional payment handles for settle-up deep links (Venmo, Cash App and PayPal.me usernames; an Apple Cash phone number, which opens Messages rather than a payment app; and a Zelle phone number or email, a LINE ID and a WeChat ID, which open nothing at all and are simply shown to group members to copy)</li>
     <li><strong>Pick &amp; Pay scan tracking</strong> — a small per-account record of how many scans you've made this month and whether your trial freebie has been used. Used to enforce per-account monthly limits and to show you your remaining scans in Settings. Contains no information about the contents of any receipt.</li>
+    <li><strong>Let Friends Pick links</strong> — a copy of one bill (items, prices, tax, tip, currency and note), the names and identifiers of the group's people, the payer's name and payment handles, each person's picks and, once saved, final amounts; readable by anyone who has the link and automatically deleted 7 days after it's made (see section 4). Also a per-account count of links made each day.</li>
     <li><strong>Group activity history</strong> — a record of every action performed in the group (expenses added, edited, refunded, or deleted; members who joined, left, or were removed). This data is stored in Firebase Firestore and is <strong>automatically and permanently deleted after 90 days</strong>. Activity older than 90 days cannot be recovered.</li>
     <li>Comments on group expenses (the text, your display name and the time; visible to all members of the group)</li>
     <li>Payment reminder timers (which member reminded whom, in which group, and when, so reminders can't be sent too often)</li>
@@ -536,6 +550,7 @@
     <li>Removing a receipt photo from a group expense (via the Edit screen) deletes the underlying file from Firebase Storage.</li>
     <li>Deleting an itemised (Pick &amp; Pay) expense removes the line-item detail along with the expense.</li>
     <li>Deleting the auto-attached Pick &amp; Pay receipt photo (via the Edit screen) removes both the local copy and the copy in Firebase Storage that other group members can see.</li>
+    <li>A Let Friends Pick link, with the copy of the bill and everyone's picks, is deleted automatically 7 days after it's made. <strong>Stop Sharing</strong> ends it sooner for picking, but its data stays until then.</li>
     <li>Updating your profile photo overwrites the previous photo in Firebase Storage. Choosing "Remove Photo" deletes it from Firebase Storage. The photo is also no longer visible to other members of any group you've joined once removed, though existing devices may retain a cached copy until next sync.</li>
     <li>Updating or removing a group photo works the same way: updating overwrites the existing photo in Firebase Storage, and choosing "Remove Photo" deletes it. Only the group admin can perform these actions. The photo is also deleted from Firebase Storage when the group itself is deleted, regardless of which deletion option is chosen.</li>
     <li>Group admins can prune inactive groups directly from Settings → Data &amp; Privacy → Inactive Groups. A group is eligible for pruning after 6 months of inactivity with all debts settled. When an admin initiates deletion, all affected group members receive a push notification identifying who deleted the group. The admin may choose to export group expenses, retain them locally, or delete them entirely before the group is removed from Firebase.</li>
@@ -572,7 +587,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-zh-hant">
-  <div class="meta"><strong>最後更新：</strong>2026-12-09 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、網頁</div>
+  <div class="meta"><strong>最後更新：</strong>2026-12-14 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、網頁</div>
 
   <h2><span class="section-number">1</span>概覽</h2>
   <p>Node Expense: Track Together（以下簡稱「我們」）尊重您的隱私。本隱私權政策說明 Node Expense 所收集的資料、其使用方式，以及您在使用 Node Expense 時所擁有的選擇。本政策也適用於供群組成員使用的 Node Expense 網站（網頁版，網址為 expense-tracker-70311.web.app），讓沒有 iPhone、iPad 或 Mac 的人也能在網頁瀏覽器中加入群組，並查看群組的費用與餘額。</p>
@@ -642,11 +657,11 @@
       <tr><td><strong>RevenueCat</strong></td><td>訂閱與應用程式內購管理，包括免費試用追蹤；並在訂閱續訂、結束或退款時通知我們的伺服器，以維持群組權限正確</td></tr>
       <tr><td><strong>透過 Apple 登入</strong></td><td>選用的 PRO 授權跨裝置同步（僅在您啟用時）；提供穩定、僅限本應用程式的識別碼——不含姓名或電子郵件</td></tr>
       <tr><td><strong>Firebase Analytics</strong></td><td>使用分析，與應用程式產生的隨機識別碼相關聯（不含姓名或電子郵件）；網頁版僅在您允許時使用，並與您網頁版登入的識別碼相關聯</td></tr>
-      <tr><td><strong>Firebase Firestore</strong></td><td>群組資料同步（費用、成員、結算、刪除請求）；公開的台灣統一發票中獎號碼</td></tr>
+      <tr><td><strong>Firebase Firestore</strong></td><td>群組資料同步（費用、成員、結算、刪除請求）；「讓朋友自己選」連結；公開的台灣統一發票中獎號碼</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>群組費用的收據照片、使用者個人頭像與群組頭像的儲存（壓縮 JPEG；各自的可見對象請參閱第 9.2 節）</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>App 中的匿名用戶識別，讓訂閱無需登入或帳戶即可延續，並讓以您的備份設定的新裝置以同一位成員的身分繼續使用；網頁版則以 Google 帳戶或電子郵件連結登入</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>以 Google 帳戶選擇性登入網頁版（電子郵件地址、姓名與頭像）</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>背景工作，包括群組刪除、推播通知傳送、新增與認領以名字新增的成員、驗證 App Store 購買以判斷群組權限，以及連結透過 Apple 登入的裝置</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>背景工作，包括群組刪除、推播通知傳送、新增與認領以名字新增的成員、建立與結束「讓朋友自己選」連結並儲存朋友的選擇、驗證 App Store 購買以判斷群組權限，以及連結透過 Apple 登入的裝置</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>群組活動的推播通知：在 App 中，以及在您開啟通知的網頁瀏覽器中</td></tr>
       <tr><td><strong>Google Gemini API（透過 Firebase AI Logic）</strong></td><td>透過 Pick &amp; Pay 掃描收據照片進行 AI 驅動的 OCR 與逐項提取（PRO 訂閱功能）</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>無需更新應用程式即可遠端配置功能參數（例如每帳戶每月掃描上限）</td></tr>
@@ -657,7 +672,7 @@
       <tr><td><strong>台灣財政部營業登記資料（eip.fia.gov.tw）</strong></td><td>在開啟「定位服務」與「位置追蹤」時，依掃描的台灣發票（電子發票或收銀機統一發票）上印的賣方統一編號，查出開立該發票的商店登記地址；只會傳送該統一編號，且僅用於台灣商店的收據（請參閱第 7 節）</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>提供貨幣換算所需的匯率；僅傳送貨幣代碼</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>託管我們的網站，包括群組邀請連結開啟的頁面；連結中帶有群組的分享碼，該頁面不使用 Cookie、分析工具或第三方指令碼；並為沒有 Apple 裝置的人提供網頁版連結</td></tr>
-      <tr><td><strong>Firebase Hosting</strong></td><td>託管網頁版；在網頁版開啟的邀請連結會把群組的分享碼放在網址中絕不會傳送到伺服器的部分</td></tr>
+      <tr><td><strong>Firebase Hosting</strong></td><td>託管網頁版；在網頁版開啟的邀請連結會把群組的分享碼放在網址中絕不會傳送到伺服器的部分；「讓朋友自己選」連結的代碼也一樣</td></tr>
     </tbody>
   </table>
   <div class="highlight-box">Firebase 僅作為群組相關功能的同步層。個人（非群組）費用資料<strong>絕不會</strong>上傳至雲端服務。唯一的例外是第 7 節所述的地點查詢。</div>
@@ -689,6 +704,19 @@
 
   <h3>選擇不使用</h3>
   <p>Pick &amp; Pay 完全為選用功能。您可使用其他任何分攤模式(平均、按 %、按 $)分攤群組費用,無需傳送任何資料給 Gemini API。若您從未使用 Pick &amp; Pay,則不會有任何收據圖片傳送至 Google。</p>
+
+  <h3>讓朋友點選自己的項目（讓朋友自己選）</h3>
+  <p>PRO 訂閱者可在<strong>選擇項目</strong>畫面點選<strong>讓朋友自己選</strong>，以連結或 QR 碼分享帳單。朋友在網頁瀏覽器中開啟後，點選自己點的項目即可，不需要 App、帳號或登入。這與上述的收據掃描無關：此功能不會傳送任何資料給 Gemini API。</p>
+  <p>為了讓連結運作，我們的伺服器會儲存這張帳單的副本：</p>
+  <ul>
+    <li>項目及其價格與數量、稅金與小費、幣別，以及這筆支出的備註</li>
+    <li>群組裡所有人的名字與識別碼，包括以名字新增的成員</li>
+    <li>付款人的名字與付款帳號</li>
+    <li>每個人的選擇（以及哪些是付款人新增的），以及支出儲存後每個人最終應付的金額</li>
+  </ul>
+  <p><strong>任何拿到連結的人都能看到上述所有內容</strong>，因此請只分享給這張帳單上的人。</p>
+  <p>不在名單上的朋友可以輸入自己的名字；這個名字會以訪客身分加入連結以及您 App 中的帳單。瀏覽器會記住朋友在該連結中選擇的名字，重新整理時就不必再選一次。此頁面不使用任何分析工具，也不會設定自己的 Cookie；和網站的其他部分一樣，它使用 Google reCAPTCHA Enterprise（透過 Firebase App Check）來防止濫用（請參閱第 2 節）。</p>
+  <p>最終以您的 App 為準：在您點選<strong>分攤</strong>並儲存之前，朋友的選擇都只是建議。點選<strong>分攤</strong>會凍結所有人的選擇，直到您再次打開<strong>選擇項目</strong>。連結會在您建立後 7 天自動刪除，無論是否使用過。點選<strong>停止分享</strong>，或未儲存就離開 Pick &amp; Pay，都會結束連結，之後任何人都無法再選擇；但其資料仍會在滿 7 天時才刪除。為防止濫用，我們會記錄您的帳號每天建立了多少個連結。</p>
 
     <h2><span class="section-number">5</span>台灣統一發票對獎</h2>
   <p>台灣的電子發票載有可參加政府每兩個月一次之統一發票對獎的號碼。Node Expense 提供一項選用且<strong>預設關閉</strong>的功能，會將您掃描的發票號碼與官方中獎號碼比對，並在您可能中獎時通知您。</p>
@@ -745,6 +773,7 @@
     <li>推播通知權杖（FCM），以及您的通知設定（想接收哪些類型的通知、已關閉哪些群組的通知）和未讀標記數；網頁版則記錄有網頁用戶端正在使用、您瀏覽器的語言，以及（若您開啟通知）該瀏覽器的通知權杖</li>
     <li>用於結算深度連結的選填付款帳號（Venmo、Cash App、PayPal.me 使用者名稱；Apple Cash 電話號碼，開啟的是「訊息」而非付款應用程式；以及 Zelle 手機號碼或電子郵件、LINE ID 與微信號，這些完全不會開啟任何程式，僅顯示給群組成員複製）</li>
     <li><strong>Pick &amp; Pay 掃描追蹤</strong>——記錄您本月已進行的掃描次數及試用免費額度是否已使用的小型每帳戶記錄。用於執行每帳戶每月限制，並在「設定」中向您顯示剩餘掃描次數。不包含任何收據內容的資訊。</li>
+    <li><strong>「讓朋友自己選」連結</strong>——一張帳單的副本（項目、價格、稅金、小費、幣別與備註）、群組成員的名字與識別碼、付款人的名字與付款帳號、每個人的選擇，以及儲存後的最終金額；任何拿到連結的人都能讀取，並會在建立後 7 天自動刪除（請參閱第 4 節）。另有每個帳號每天建立連結數量的計數。</li>
     <li><strong>群組活動記錄</strong>——群組內所有操作的記錄（費用的新增、編輯、退款或刪除；成員的加入、離開或移除）。此資料儲存於 Firebase Firestore，並於 <strong>90 天後自動永久刪除</strong>。超過 90 天的活動記錄無法復原。</li>
     <li>群組費用的留言（內容、您的顯示名稱及時間；群組內所有成員皆可看到）</li>
     <li>付款提醒計時器（哪位成員在哪個群組、於何時提醒了誰，用以避免過於頻繁地發送提醒）</li>
@@ -774,6 +803,7 @@
     <li>從群組費用中移除收據照片（透過編輯畫面）會將底層檔案從 Firebase Storage 中刪除。</li>
     <li>刪除逐項（Pick &amp; Pay）費用時，會連同該費用一併移除逐項明細。</li>
     <li>從編輯畫面刪除自動附加的 Pick &amp; Pay 收據照片時，會同時移除本機副本以及 Firebase Storage 中其他群組成員可見的副本。</li>
+    <li>「讓朋友自己選」連結連同帳單副本與所有人的選擇，會在建立後 7 天自動刪除。點選<strong>停止分享</strong>可提早結束選擇，但其資料仍會保留到那時。</li>
     <li>更新個人頭像會覆寫 Firebase Storage 中的舊照片。選擇「移除照片」會將其從 Firebase Storage 中刪除。移除後，其他成員將無法再看到您的頭像，惟現有裝置可能在下次同步前仍保留快取副本。</li>
     <li>更新或移除群組頭像的運作方式相同：更新會覆寫 Firebase Storage 中的現有照片，選擇「移除照片」則會將其刪除。此操作僅限群組管理員執行。群組本身被刪除時，無論選擇哪種刪除選項，群組頭像也會一併從 Firebase Storage 中刪除。</li>
     <li>群組管理員可直接在「設定 → 資料與隱私 → 閒置群組」中清理閒置群組。群組需在停止活動超過 6 個月且所有債務已結清後，方可進行清理。當管理員發起刪除請求時，所有受影響的群組成員將收到推播通知，通知內容包含刪除群組的管理員姓名。管理員可選擇在將群組從 Firebase 移除前，匯出群組費用、將其保留於本機，或全部刪除。</li>
@@ -810,7 +840,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-zh-hans">
-  <div class="meta"><strong>最后更新日期：</strong>2026-12-09 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、网页</div>
+  <div class="meta"><strong>最后更新日期：</strong>2026-12-14 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、网页</div>
 
   <h2><span class="section-number">1</span>概述</h2>
   <p>Node Expense: Track Together（"我们"、"我们的"）尊重您的隐私。本隐私政策解释了 Node Expense 收集哪些数据、如何使用这些数据，以及您在使用 Node Expense 时有哪些选择。本政策也适用于供群组成员使用的 Node Expense 网站（网页版，网址为 expense-tracker-70311.web.app），让没有 iPhone、iPad 或 Mac 的人也能在网页浏览器中加入群组，并查看群组的支出和余额。</p>
@@ -880,11 +910,11 @@
       <tr><td><strong>RevenueCat</strong></td><td>订阅和应用内购买管理，包括免费试用跟踪；并在订阅续订、结束或退款时通知我们的服务器，以保持群组权限正确</td></tr>
       <tr><td><strong>通过 Apple 登录</strong></td><td>可选的 PRO 授权跨设备同步（仅在您启用时）；提供稳定、仅限本应用的标识符——不含姓名或电子邮件</td></tr>
       <tr><td><strong>Firebase Analytics</strong></td><td>使用分析，与应用生成的随机标识符相关联（不含姓名或电子邮件）；网页版仅在您允许时使用，并与您网页版登录的标识符相关联</td></tr>
-      <tr><td><strong>Firebase Firestore</strong></td><td>群组数据同步（支出、成员、结算、删除申请）；公开的台湾统一发票中奖号码</td></tr>
+      <tr><td><strong>Firebase Firestore</strong></td><td>群组数据同步（支出、成员、结算、删除申请）；“让朋友自己选”链接；公开的台湾统一发票中奖号码</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>群组支出的收据照片、用户个人头像与群组头像的存储（压缩 JPEG；各自的可见范围请参阅第 9.2 节）</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>App 中的匿名用户识别，使订阅无需登录或账户即可延续，并让用您的备份设置的新设备以同一位成员的身份继续使用；网页版则使用 Google 账户或电子邮件链接登录</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>使用 Google 账户选择性登录网页版（电子邮件地址、姓名和头像）</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>后台任务，包括群组删除、推送通知发送、添加和认领按名字添加的成员、验证 App Store 购买以判断群组权限，以及关联通过 Apple 登录的设备</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>后台任务，包括群组删除、推送通知发送、添加和认领按名字添加的成员、创建和结束“让朋友自己选”链接并保存朋友的选择、验证 App Store 购买以判断群组权限，以及关联通过 Apple 登录的设备</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>群组活动的推送通知：在 App 中，以及在您开启通知的网页浏览器中</td></tr>
       <tr><td><strong>Google Gemini API（通过 Firebase AI Logic）</strong></td><td>通过 Pick &amp; Pay 扫描收据照片进行 AI 驱动的 OCR 和逐项提取（PRO 订阅功能）</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>无需更新应用即可远程配置功能参数（例如每账户每月扫描上限）</td></tr>
@@ -895,7 +925,7 @@
       <tr><td><strong>台湾财政部营业登记资料（eip.fia.gov.tw）</strong></td><td>在开启“定位服务”和“位置追踪”时，根据所扫描的台湾发票（电子发票或收银机统一发票）上印的卖方统一编号，查出开具该发票的商店登记地址；只会发送该统一编号，且仅用于台湾商店的收据（请参阅第 7 节）</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>提供货币换算所需的汇率；仅发送货币代码</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>托管我们的网站，包括群组邀请链接打开的页面；链接中带有群组的共享代码，该页面不使用 Cookie、分析工具或第三方脚本；并为没有 Apple 设备的人提供网页版链接</td></tr>
-      <tr><td><strong>Firebase Hosting</strong></td><td>托管网页版；在网页版打开的邀请链接会把群组的共享代码放在网址中绝不会发送到服务器的部分</td></tr>
+      <tr><td><strong>Firebase Hosting</strong></td><td>托管网页版；在网页版打开的邀请链接会把群组的共享代码放在网址中绝不会发送到服务器的部分；“让朋友自己选”链接的代码也一样</td></tr>
     </tbody>
   </table>
   <div class="highlight-box">Firebase 仅用作群组相关功能的同步层。个人（非群组）支出数据<strong>绝不会</strong>上传到云端服务。唯一的例外是第 7 节所述的地点查询。</div>
@@ -927,6 +957,19 @@
 
   <h3>选择不使用</h3>
   <p>Pick &amp; Pay 完全为可选功能。您可以使用其他任何分摊模式（平均、按 %、按 $）分摊群组支出，无需向 Gemini API 发送任何数据。若您从未使用 Pick &amp; Pay，则不会有任何收据图片发送至 Google。</p>
+
+  <h3>让朋友点选自己的项目（让朋友自己选）</h3>
+  <p>PRO 订阅者可以在<strong>选择项目</strong>界面轻点<strong>让朋友自己选</strong>，以链接或二维码分享账单。朋友在网页浏览器中打开后，点选自己点的项目即可，无需 App、账户或登录。这与上述的收据扫描无关：此功能不会向 Gemini API 发送任何数据。</p>
+  <p>为了让链接正常工作，我们的服务器会保存这张账单的副本：</p>
+  <ul>
+    <li>项目及其价格和数量、税费和小费、币种，以及这笔支出的备注</li>
+    <li>群组里所有人的名字和标识符，包括按名字添加的成员</li>
+    <li>付款人的名字和付款账号</li>
+    <li>每个人的选择（以及哪些是付款人添加的），以及支出保存后每个人最终应付的金额</li>
+  </ul>
+  <p><strong>任何拿到链接的人都能看到上述所有内容</strong>，因此请只分享给这张账单上的人。</p>
+  <p>不在名单上的朋友可以输入自己的名字；这个名字会以访客身份加入链接以及您 App 中的账单。浏览器会记住朋友在该链接中选择的名字，刷新页面时就不必再选一次。此页面不使用任何分析工具，也不会设置自己的 Cookie；和网站的其他部分一样，它使用 Google reCAPTCHA Enterprise（通过 Firebase App Check）来防止滥用（请参阅第 2 节）。</p>
+  <p>最终以您的 App 为准：在您轻点<strong>分摊</strong>并保存之前，朋友的选择都只是建议。轻点<strong>分摊</strong>会冻结所有人的选择，直到您再次打开<strong>选择项目</strong>。链接会在您创建后 7 天自动删除，无论是否使用过。轻点<strong>停止分享</strong>，或未保存就离开 Pick &amp; Pay，都会结束链接，之后任何人都无法再选择；但其数据仍会在满 7 天时才删除。为防止滥用，我们会记录您的账户每天创建了多少个链接。</p>
 
     <h2><span class="section-number">5</span>台湾统一发票对奖</h2>
   <p>台湾的电子发票载有可参加政府每两个月一次的统一发票对奖的号码。Node Expense 提供一项可选且<strong>默认关闭</strong>的功能，会将您扫描的发票号码与官方中奖号码比对，并在您可能中奖时通知您。</p>
@@ -983,6 +1026,7 @@
     <li>推送通知令牌（FCM），以及您的通知设置（想接收哪些类型的通知、已关闭哪些群组的通知）和未读角标数；网页版则记录有网页客户端正在使用、您浏览器的语言，以及（若您开启通知）该浏览器的通知令牌</li>
     <li>用于结算深度链接的可选付款账号（Venmo、Cash App、PayPal.me 用户名；Apple Cash 电话号码，打开的是「信息」而非付款应用；以及 Zelle 手机号或邮箱、LINE ID 与微信号，这些完全不会打开任何应用，仅显示给群组成员复制）</li>
     <li><strong>Pick &amp; Pay 扫描跟踪</strong>——记录您本月已进行的扫描次数及试用免费额度是否已使用的小型每账户记录。用于执行每账户每月限制，并在「设置」中向您显示剩余扫描次数。不包含任何收据内容的信息。</li>
+    <li><strong>“让朋友自己选”链接</strong>——一张账单的副本（项目、价格、税费、小费、币种和备注）、群组成员的名字和标识符、付款人的名字和付款账号、每个人的选择，以及保存后的最终金额；任何拿到链接的人都能读取，并会在创建后 7 天自动删除（请参阅第 4 节）。另有每个账户每天创建链接数量的计数。</li>
     <li><strong>群组活动记录</strong>——群组内所有操作的记录（支出的添加、编辑、退款或删除；成员的加入、离开或移除）。此数据存储于 Firebase Firestore，并于 <strong>90 天后自动永久删除</strong>。超过 90 天的活动记录无法恢复。</li>
     <li>群组支出的留言（内容、您的显示名称及时间；群组内所有成员均可看到）</li>
     <li>付款提醒计时器（哪位成员在哪个群组、于何时提醒了谁，用于避免过于频繁地发送提醒）</li>
@@ -1012,6 +1056,7 @@
     <li>从群组支出中移除收据照片（通过编辑界面）会将底层文件从 Firebase Storage 中删除。</li>
     <li>删除逐项（Pick &amp; Pay）支出时，会连同该支出一并移除逐项明细。</li>
     <li>从编辑界面删除自动附加的 Pick &amp; Pay 收据照片时，会同时移除本地副本以及 Firebase Storage 中其他群组成员可见的副本。</li>
+    <li>“让朋友自己选”链接连同账单副本和所有人的选择，会在创建后 7 天自动删除。轻点<strong>停止分享</strong>可提前结束选择，但其数据仍会保留到那时。</li>
     <li>更新个人头像会覆盖 Firebase Storage 中的旧照片。选择"移除照片"会将其从 Firebase Storage 中删除。移除后，其他成员将无法再看到您的头像，但现有设备可能在下次同步前仍保留缓存副本。</li>
     <li>更新或移除群组头像的方式相同：更新会覆盖 Firebase Storage 中的现有照片，选择"移除照片"则会将其删除。此操作仅限群组管理员执行。群组本身被删除时，无论选择哪种删除选项，群组头像也会一并从 Firebase Storage 中删除。</li>
     <li>群组管理员可直接在"设置 → 数据与隐私 → 闲置群组"中清理闲置群组。群组需在停止活动超过 6 个月且所有债务已结清后，方可进行清理。管理员发起删除时，所有受影响的群组成员将收到推送通知，通知中包含删除群组的管理员姓名。管理员可在将群组从 Firebase 移除前，选择导出群组支出、保留至本地，或全部删除。</li>
@@ -1048,7 +1093,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-ja">
-  <div class="meta"><strong>最終更新日：</strong>2026-12-09 &nbsp;·&nbsp; <strong>プラットフォーム：</strong>iOS、iPadOS、macOS、Web</div>
+  <div class="meta"><strong>最終更新日：</strong>2026-12-14 &nbsp;·&nbsp; <strong>プラットフォーム：</strong>iOS、iPadOS、macOS、Web</div>
 
   <h2><span class="section-number">1</span>概要</h2>
   <p>Node Expense: Track Together（以下「当社」）はお客様のプライバシーを尊重します。本プライバシーポリシーは、Node Expense が収集するデータ、その使用方法、および Node Expense を使用する際のお客様の選択肢について説明します。本ポリシーは、グループメンバー向けの Node Expense ウェブサイト（Web 版、expense-tracker-70311.web.app）にも適用されます。Web 版では、iPhone、iPad、Mac をお持ちでない方も、Web ブラウザでグループに参加し、グループの支出と残高を確認できます。</p>
@@ -1118,11 +1163,11 @@
       <tr><td><strong>RevenueCat</strong></td><td>サブスクリプションとアプリ内購入の管理、無料トライアルの追跡。サブスクリプションの更新・終了・返金を当社のサーバーに通知し、グループの利用権限を正しく保ちます</td></tr>
       <tr><td><strong>Apple でサインイン</strong></td><td>任意の PRO ライセンスのデバイス間同期（有効にした場合のみ）。安定したアプリ固有の識別子を提供。氏名・メールアドレスは含みません</td></tr>
       <tr><td><strong>Firebase Analytics</strong></td><td>利用分析（アプリが生成するランダムな識別子にひも付け。氏名やメールアドレスは含まない）。Web 版では、お客様が許可した場合に限り、Web 版のサインインの識別子にひも付け</td></tr>
-      <tr><td><strong>Firebase Firestore</strong></td><td>グループデータの同期（支出、メンバー、精算、削除リクエスト）、公開されている台湾統一発票の当選番号</td></tr>
+      <tr><td><strong>Firebase Firestore</strong></td><td>グループデータの同期（支出、メンバー、精算、削除リクエスト）、「友達に選んでもらう」のリンク、公開されている台湾統一発票の当選番号</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>グループ支出のレシート写真、ユーザープロフィール写真、グループ写真の保存（圧縮 JPEG。それぞれを閲覧できる人は第 9.2 条をご参照ください）</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>アプリでは、サインインやアカウントなしでサブスクリプションを継続し、バックアップから設定した新しいデバイスを同じメンバーとして引き継ぐための匿名ユーザー識別。Web 版では、Google アカウントまたはメールのリンクによるサインイン</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Google アカウントによる Web 版への任意のサインイン（メールアドレス、氏名、プロフィール写真）</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>グループ削除、プッシュ通知配信、名前だけで追加された人の追加と引き継ぎ、グループの利用権限のための App Store 購入の確認、Apple でサインインしたデバイスの連携を含むバックグラウンドタスク</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>グループ削除、プッシュ通知配信、名前だけで追加された人の追加と引き継ぎ、「友達に選んでもらう」リンクの作成・終了と友達の選択の保存、グループの利用権限のための App Store 購入の確認、Apple でサインインしたデバイスの連携を含むバックグラウンドタスク</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>グループアクティビティのプッシュ通知（アプリ内、および通知をオンにした Web ブラウザ）</td></tr>
       <tr><td><strong>Google Gemini API（Firebase AI Logic 経由）</strong></td><td>Pick &amp; Pay でスキャンしたレシート写真の AI による OCR とアイテム抽出（PRO サブスクリプション機能）</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>アプリの更新を必要としない機能設定のリモート構成（例: アカウントごとの月間スキャン上限）</td></tr>
@@ -1133,7 +1178,7 @@
       <tr><td><strong>台湾財政部 営業登記データベース（eip.fia.gov.tw）</strong></td><td>「位置情報サービス」と「位置情報の追跡」がオンのとき、スキャンした台湾の発票（電子発票またはレジで発行される統一発票）に印字された販売者の統一番号（納税者番号）から、発行した店舗の登記住所を調べます。送信するのはその番号だけで、台湾の店舗のレシートにのみ使われます（第 7 条をご参照ください）</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>通貨換算用の為替レート。送信されるのは通貨コードのみです</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>当社のウェブサイトをホストします。グループの招待リンクで開くページも含まれます。リンクにはグループの招待コードが含まれ、このページは Cookie、アナリティクス、サードパーティのスクリプトを使用しません。Apple デバイスをお持ちでない方向けに Web 版へのリンクも表示します</td></tr>
-      <tr><td><strong>Firebase Hosting</strong></td><td>Web 版をホストします。Web 版で開く招待リンクは、グループの招待コードを、サーバーに送信されることのないアドレスの部分に含めます</td></tr>
+      <tr><td><strong>Firebase Hosting</strong></td><td>Web 版をホストします。Web 版で開く招待リンクは、グループの招待コードを、サーバーに送信されることのないアドレスの部分に含めます。「友達に選んでもらう」リンクの ID も同様です</td></tr>
     </tbody>
   </table>
   <div class="highlight-box">Firebase はグループ関連機能の同期レイヤーとしてのみ使用されます。個人（非グループ）の支出データはクラウドサービスに<strong>一切</strong>アップロードされません。唯一の例外は、第 7 条に記載の場所の検索です。</div>
@@ -1165,6 +1210,19 @@
 
   <h3>オプトアウト</h3>
   <p>Pick &amp; Pay は完全に任意です。他の分割モード（均等、％ で、$ で）でグループ支出を分割すれば、Gemini API にデータを送信する必要はありません。Pick &amp; Pay を一度も使用しなければ、レシート画像が Google に送信されることはありません。</p>
+
+  <h3>友達に自分の品目を選んでもらう（友達に選んでもらう）</h3>
+  <p>PRO サブスクリプションをご利用の方は、<strong>アイテムを選択</strong>画面で<strong>友達に選んでもらう</strong>をタップすると、お会計をリンクまたは QR コードで共有できます。友達はそれを Web ブラウザで開き、自分が頼んだ品目をタップするだけです。アプリ、アカウント、サインインは必要ありません。これは上記のレシートスキャンとは別の機能で、Gemini API には何も送信されません。</p>
+  <p>リンクを機能させるため、当社のサーバーはお会計のコピーを保存します：</p>
+  <ul>
+    <li>品目とその価格・数量、税金とチップ、通貨、支出のメモ</li>
+    <li>名前だけで追加された人を含む、グループ全員の名前と識別子</li>
+    <li>支払った人の名前と支払いハンドル</li>
+    <li>各自の選択内容（支払った人が追加したものかどうかを含む）と、支出の保存後に確定する各自の金額</li>
+  </ul>
+  <p><strong>リンクを知っている人は誰でも、これらすべてを見られます</strong>。お会計に含まれる人にだけ共有してください。</p>
+  <p>リストに名前がない友達は、自分の名前を入力できます。その名前はゲストとしてリンクとアプリ内のお会計に追加されます。ブラウザは友達がそのリンクで選んだ名前を記憶するため、再読み込みしても改めて尋ねられません。このページは分析ツールを使用せず、独自の Cookie も設定しません。Web サイトの他の部分と同様に、不正利用を防ぐため Google reCAPTCHA Enterprise（Firebase App Check 経由）を使用します（第 2 条をご参照ください）。</p>
+  <p>最終的な決定はお客様のアプリで行われます。<strong>分割</strong>をタップして保存するまで、友達の選択は提案にすぎません。<strong>分割</strong>をタップすると、<strong>アイテムを選択</strong>を再び開くまで全員の選択が固定されます。リンクは、使われたかどうかにかかわらず、作成から 7 日後に自動的に削除されます。<strong>共有を停止</strong>をタップするか、保存せずに Pick &amp; Pay を離れると、リンクは終了し、それ以上誰も選べなくなります。ただし、そのデータが削除されるのは 7 日が経過した時点です。不正利用を防ぐため、お客様のアカウントが 1 日に作成したリンクの数を記録しています。</p>
 
     <h2><span class="section-number">5</span>台湾統一発票くじ</h2>
   <p>台湾の電子発票には、政府が2か月ごとに実施する統一発票くじの対象となる番号が記載されています。Node Expense には、スキャンした発票番号を公式の当選番号と照合し、当選の可能性をお知らせする任意の<strong>初期設定で無効</strong>の機能があります。</p>
@@ -1221,6 +1279,7 @@
     <li>プッシュ通知トークン（FCM）と、通知の設定（受け取る通知の種類、通知をオフにしたグループ）、および未読バッジの数。Web 版では、Web クライアントが使用されていることとブラウザの言語の記録、および通知をオンにした場合はそのブラウザの通知トークン</li>
     <li>精算用ディープリンクのための任意の支払いハンドル（Venmo、Cash App、PayPal.me のユーザー名、Apple Cash の電話番号（決済アプリではなくメッセージを開きます）、および Zelle の電話番号またはメールアドレス、LINE ID、WeChat ID。後者の 3 つは何も開かず、グループメンバーがコピーできるよう表示されるだけです）</li>
     <li><strong>Pick &amp; Pay スキャン追跡</strong>——今月実行したスキャン数と、トライアルの無料利用が消費されたかどうかを記録する、アカウントごとの小さな記録です。アカウントごとの月次上限を適用し、「設定」画面で残りのスキャン数を表示するために使用されます。レシートの内容に関する情報は含まれていません。</li>
+    <li><strong>「友達に選んでもらう」リンク</strong>——1 件のお会計のコピー（品目、価格、税金、チップ、通貨、メモ）、グループの人の名前と識別子、支払った人の名前と支払いハンドル、各自の選択内容、保存後の確定金額です。リンクを知っている人は誰でも読み取ることができ、作成から 7 日後に自動的に削除されます（第 4 条をご参照ください）。あわせて、アカウントごとに 1 日に作成したリンクの数も記録します。</li>
     <li><strong>グループアクティビティ履歴</strong>——グループ内で行われたすべての操作の記録（支出の追加・編集・返金・削除、メンバーの参加・退出・除名）。このデータは Firebase Firestore に保存され、<strong>90日後に自動的かつ永続的に削除</strong>されます。90日以上前のアクティビティは復元できません。</li>
     <li>グループ支出へのコメント（本文、表示名、日時。グループのすべてのメンバーが閲覧できます）</li>
     <li>リマインダータイマー（どのメンバーが、どのグループで、いつ、誰にリマインドしたか。リマインダーが頻繁に送られすぎないようにするためのものです）</li>
@@ -1250,6 +1309,7 @@
     <li>編集画面からグループ支出のレシート写真を削除すると、Firebase Storage 上の元ファイルも削除されます。</li>
     <li>アイテム別（Pick &amp; Pay）支出を削除すると、その支出とともに項目明細も削除されます。</li>
     <li>編集画面から自動添付された Pick &amp; Pay のレシート写真を削除すると、ローカルのコピーと、他のグループメンバーが閲覧できる Firebase Storage 上のコピーの両方が削除されます。</li>
+    <li>「友達に選んでもらう」リンクは、お会計のコピーと全員の選択内容とともに、作成から 7 日後に自動的に削除されます。<strong>共有を停止</strong>で選択の受け付けを早めに終了できますが、データはそれまで残ります。</li>
     <li>プロフィール写真を更新すると、Firebase Storage 内の以前の写真が上書きされます。「写真を削除」を選択すると、Firebase Storage から削除されます。削除後は他のメンバーにあなたの写真は表示されなくなりますが、既存のデバイスでは次回の同期までキャッシュが残る場合があります。</li>
     <li>グループ写真の更新・削除も同様の動作となります。更新すると Firebase Storage 内の既存の写真が上書きされ、「写真を削除」を選択するとファイルが削除されます。この操作はグループ管理者のみが行えます。グループ自体が削除された場合、どの削除オプションを選択したかにかかわらず、グループ写真も Firebase Storage から削除されます。</li>
     <li>グループ管理者は「設定 → データとプライバシー → 非アクティブなグループ」から非アクティブなグループを直接整理できます。対象グループは、6ヶ月以上活動がなく、すべての債務が精算済みである必要があります。管理者が削除を開始すると、影響を受けるすべてのグループメンバーに、グループを削除した管理者名を含むプッシュ通知が送信されます。管理者はグループを Firebase から削除する前に、グループ支出をエクスポート、ローカルに保持、または全削除を選択できます。</li>
@@ -1286,7 +1346,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-de">
-  <div class="meta"><strong>Zuletzt aktualisiert:</strong> 2026-12-09 &nbsp;·&nbsp; <strong>Plattform:</strong> iOS, iPadOS, macOS, Web</div>
+  <div class="meta"><strong>Zuletzt aktualisiert:</strong> 2026-12-14 &nbsp;·&nbsp; <strong>Plattform:</strong> iOS, iPadOS, macOS, Web</div>
 
   <h2><span class="section-number">1</span>Übersicht</h2>
   <p>Node Expense: Track Together („wir", „uns") respektiert Ihre Privatsphäre. Diese Datenschutzerklärung erläutert, welche Daten Node Expense erfasst, wie sie verwendet werden und welche Möglichkeiten Sie bei der Nutzung von Node Expense haben. Diese Datenschutzerklärung gilt auch für die Node Expense-Website für Gruppenmitglieder (die Web-Version unter expense-tracker-70311.web.app), mit der Personen ohne iPhone, iPad oder Mac in einem Webbrowser einer Gruppe beitreten und deren Ausgaben und Salden ansehen können.</p>
@@ -1356,11 +1416,11 @@
       <tr><td><strong>RevenueCat</strong></td><td>Verwaltung von Abonnements und In-App-Käufen, Verfolgung kostenloser Testzeiträume; teilt unseren Servern mit, wenn ein Abonnement verlängert wird, endet oder erstattet wird, damit der Gruppenzugang stimmt</td></tr>
       <tr><td><strong>Mit Apple anmelden</strong></td><td>Optionale geräteübergreifende Synchronisierung Ihrer PRO-Lizenz (nur wenn Sie sie aktivieren); stellt eine stabile, app-spezifische Kennung bereit – ohne Name oder E-Mail-Adresse</td></tr>
       <tr><td><strong>Firebase Analytics</strong></td><td>Nutzungsanalysen, verknüpft mit einer zufälligen, von der App erzeugten Kennung (kein Name, keine E-Mail-Adresse); in der Web-Version nur, wenn Sie es erlauben, verknüpft mit der Kennung Ihrer Web-Anmeldung</td></tr>
-      <tr><td><strong>Firebase Firestore</strong></td><td>Synchronisierung von Gruppendaten (Ausgaben, Mitglieder, Abrechnungen, Löschanfragen); öffentliche Gewinnzahlen der taiwanesischen Lotterie der einheitlichen Rechnung</td></tr>
+      <tr><td><strong>Firebase Firestore</strong></td><td>Synchronisierung von Gruppendaten (Ausgaben, Mitglieder, Abrechnungen, Löschanfragen); „Freunde wählen lassen“-Links; öffentliche Gewinnzahlen der taiwanesischen Lotterie der einheitlichen Rechnung</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>Speicherung von Belegfotos für Gruppenausgaben, Profilfotos der Nutzer und Gruppenfotos (komprimiertes JPEG; wer welches Foto sehen kann, steht in Abschnitt 9.2)</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>Anonyme Nutzererkennung in der App, damit Abonnements ohne Anmeldung oder Konto fortbestehen und ein neues Gerät, das aus Ihrem Backup eingerichtet wurde, als dasselbe Mitglied weitermacht; in der Web-Version Anmeldung mit einem Google-Konto oder einem E-Mail-Link</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Optionale Anmeldung bei der Web-Version mit Ihrem Google-Konto (E-Mail-Adresse, Name und Profilfoto)</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Hintergrundaufgaben einschließlich Gruppenlöschung, Push-Benachrichtigungsversand, Hinzufügen und Übernehmen per Name hinzugefügter Personen, Prüfung von App-Store-Käufen für den Gruppenzugang sowie Verknüpfung von Geräten, die mit Apple angemeldet sind</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Hintergrundaufgaben einschließlich Gruppenlöschung, Push-Benachrichtigungsversand, Hinzufügen und Übernehmen per Name hinzugefügter Personen, Erstellen und Beenden von „Freunde wählen lassen“-Links und Speichern der Auswahl der Freunde, Prüfung von App-Store-Käufen für den Gruppenzugang sowie Verknüpfung von Geräten, die mit Apple angemeldet sind</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Push-Benachrichtigungen für Gruppenaktivitäten, in der App und – wenn Sie sie einschalten – in Ihrem Webbrowser</td></tr>
       <tr><td><strong>Google Gemini API (über Firebase AI Logic)</strong></td><td>KI-gestützte OCR und Positionsextraktion aus Belegfotos, die über Pick &amp; Pay gescannt werden (PRO-Abonnementfunktion)</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>Remote-Konfiguration von Funktionsparametern (z. B. monatliche Scan-Limits pro Konto) ohne App-Update</td></tr>
@@ -1371,7 +1431,7 @@
       <tr><td><strong>Unternehmensregister des taiwanischen Finanzministeriums (eip.fia.gov.tw)</strong></td><td>Ermittelt bei eingeschalteten Ortungsdiensten und eingeschalteter Standortverfolgung die eingetragene Adresse des Geschäfts, von dem eine gescannte taiwanische Rechnung (eine E-Rechnung oder eine Kassen-Einheitsrechnung) stammt, anhand der darauf gedruckten Steuernummer des Verkäufers; gesendet wird nur diese Steuernummer, und nur bei Belegen von Geschäften in Taiwan (siehe Abschnitt 7)</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>Wechselkurse für die Währungsumrechnung; es wird nur ein Währungscode gesendet</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>Hostet unsere Website, einschließlich der Seite, die ein Gruppen-Einladungslink öffnet; der Link enthält den Freigabecode der Gruppe, und die Seite verwendet keine Cookies, keine Analyse und keine Skripte von Drittanbietern; sie verlinkt außerdem auf die Web-Version für Personen ohne Apple-Gerät</td></tr>
-      <tr><td><strong>Firebase Hosting</strong></td><td>Hostet die Web-Version; ein dort geöffneter Einladungslink enthält den Freigabecode der Gruppe in dem Teil der Adresse, der nie an einen Server gesendet wird</td></tr>
+      <tr><td><strong>Firebase Hosting</strong></td><td>Hostet die Web-Version; ein dort geöffneter Einladungslink enthält den Freigabecode der Gruppe in dem Teil der Adresse, der nie an einen Server gesendet wird, ebenso die Kennung eines „Freunde wählen lassen“-Links</td></tr>
     </tbody>
   </table>
   <div class="highlight-box">Firebase wird ausschließlich als Synchronisierungsschicht für gruppenspezifische Funktionen verwendet. Persönliche (nicht gruppen­bezogene) Ausgabendaten werden <strong>niemals</strong> in Cloud-Dienste hochgeladen. Die einzige Ausnahme sind die in Abschnitt 7 beschriebenen Ortsabfragen.</div>
@@ -1403,6 +1463,19 @@
 
   <h3>Verzicht auf die Funktion</h3>
   <p>Pick &amp; Pay ist vollständig optional. Sie können Gruppenausgaben mit jedem anderen Aufteilungsmodus (Gleich, Nach %, Nach $) teilen, ohne Daten an die Gemini API zu senden. Wenn Sie Pick &amp; Pay nie verwenden, werden keine Belegbilder an Google gesendet.</p>
+
+  <h3>Freunde ihre Artikel selbst auswählen lassen (Freunde wählen lassen)</h3>
+  <p>Auf dem Bildschirm <strong>Artikel auswählen</strong> können PRO-Abonnenten auf <strong>Freunde wählen lassen</strong> tippen, um die Rechnung als Link oder QR-Code zu teilen. Freunde öffnen ihn in einem Webbrowser und tippen die Artikel an, die sie hatten – ohne App, Konto oder Anmeldung. Dies ist unabhängig vom oben beschriebenen Belegscan: Dabei wird nichts an die Gemini API gesendet.</p>
+  <p>Damit der Link funktioniert, speichert unser Server eine Kopie der Rechnung:</p>
+  <ul>
+    <li>die Artikel mit Preisen und Mengen, Steuer und Trinkgeld, die Währung und die Notiz der Ausgabe</li>
+    <li>die Namen und Kennungen aller Personen in der Gruppe, einschließlich per Name hinzugefügter Personen</li>
+    <li>den Namen und die Zahlungshandles der zahlenden Person</li>
+    <li>die Auswahl jeder Person (auch welche die zahlende Person hinzugefügt hat) und, sobald die Ausgabe gespeichert ist, den endgültigen Betrag jeder Person</li>
+  </ul>
+  <p><strong>Wer den Link hat, kann all dies sehen</strong> – teilen Sie ihn daher nur mit den Personen, die an der Rechnung beteiligt sind.</p>
+  <p>Wer nicht auf der Liste steht, kann seinen Namen eingeben; er wird dem Link und der Rechnung in Ihrer App als Gast hinzugefügt. Der Browser merkt sich, welchen Namen jemand für diesen Link gewählt hat, sodass nach einem Neuladen nicht erneut gefragt wird. Die Seite verwendet keine Analysedienste und setzt keine eigenen Cookies; wie der Rest der Website nutzt sie Google reCAPTCHA Enterprise (über Firebase App Check) zum Schutz vor Missbrauch (siehe Abschnitt 2).</p>
+  <p>Ihre App hat das letzte Wort: Die Auswahl Ihrer Freunde ist nur ein Vorschlag, bis Sie auf die Schaltfläche zum Aufteilen tippen und speichern. Das Tippen auf die Schaltfläche zum Aufteilen friert die Auswahl aller ein, bis Sie <strong>Artikel auswählen</strong> wieder öffnen. Der Link wird 7 Tage nach dem Erstellen automatisch gelöscht, ob er genutzt wurde oder nicht. Wenn Sie auf <strong>Nicht mehr teilen</strong> tippen oder Pick &amp; Pay ohne Speichern verlassen, endet der Link, und niemand kann mehr auswählen; seine Daten werden trotzdem erst nach Ablauf der 7 Tage gelöscht. Zum Schutz vor Missbrauch zählen wir, wie viele Links Ihr Konto pro Tag erstellt.</p>
 
     <h2><span class="section-number">5</span>Taiwanesische Lotterie der einheitlichen Rechnung</h2>
   <p>Taiwanesische elektronische Rechnungen (電子發票) tragen eine Nummer, die zur Teilnahme an der alle zwei Monate stattfindenden staatlichen Lotterie der einheitlichen Rechnung (統一發票) berechtigt. Node Expense bietet eine optionale, <strong>standardmäßig deaktivierte</strong> Funktion, die Ihre gescannten Rechnungsnummern mit den offiziellen Gewinnzahlen abgleicht und Sie über einen möglichen Gewinn benachrichtigt.</p>
@@ -1459,6 +1532,7 @@
     <li>Push-Benachrichtigungs-Token (FCM) sowie Ihre Benachrichtigungseinstellungen (welche Arten von Benachrichtigungen Sie erhalten möchten und für welche Gruppen Sie sie ausgeschaltet haben) und die Anzahl ungelesener Mitteilungen am App-Symbol; für die Web-Version ein Vermerk, dass ein Web-Client genutzt wird, die Sprache Ihres Browsers und, wenn Sie Benachrichtigungen eingeschaltet haben, das Benachrichtigungs-Token dieses Browsers</li>
     <li>Optionale Zahlungshandles für Abrechnungs-Deeplinks (Venmo-, Cash App- und PayPal.me-Benutzernamen; eine Apple Cash-Telefonnummer, die Nachrichten statt einer Zahlungs-App öffnet; sowie eine Zelle-Telefonnummer oder -E-Mail, eine LINE-ID und eine WeChat-ID, die gar nichts öffnen und Gruppenmitgliedern nur zum Kopieren angezeigt werden)</li>
     <li><strong>Pick &amp; Pay-Scan-Erfassung</strong> — ein kleiner kontobezogener Datensatz, der protokolliert, wie viele Scans Sie in diesem Monat durchgeführt haben und ob Ihre Testversion-Gratisnutzung verwendet wurde. Wird verwendet, um die monatlichen Limits pro Konto durchzusetzen und Ihnen die verbleibenden Scans in den Einstellungen anzuzeigen. Enthält keine Informationen über den Inhalt eines Belegs.</li>
+    <li><strong>„Freunde wählen lassen“-Links</strong> — eine Kopie einer Rechnung (Artikel, Preise, Steuer, Trinkgeld, Währung und Notiz), die Namen und Kennungen der Personen der Gruppe, Name und Zahlungshandles der zahlenden Person, die Auswahl jeder Person und nach dem Speichern die endgültigen Beträge; lesbar für alle, die den Link haben, und 7 Tage nach dem Erstellen automatisch gelöscht (siehe Abschnitt 4). Außerdem ein Zähler pro Konto, wie viele Links täglich erstellt werden.</li>
     <li><strong>Gruppenaktivitätsverlauf</strong> — eine Aufzeichnung aller in der Gruppe durchgeführten Aktionen (Ausgaben hinzugefügt, bearbeitet, erstattet oder gelöscht; Mitglieder beigetreten, ausgetreten oder entfernt). Diese Daten werden in Firebase Firestore gespeichert und nach <strong>90 Tagen automatisch und dauerhaft gelöscht</strong>. Aktivitäten, die älter als 90 Tage sind, können nicht wiederhergestellt werden.</li>
     <li>Kommentare zu Gruppenausgaben (Text, Ihr Anzeigename und Zeitpunkt; für alle Mitglieder der Gruppe sichtbar)</li>
     <li>Erinnerungs-Timer für Zahlungen (welches Mitglied wen in welcher Gruppe wann erinnert hat, damit Erinnerungen nicht zu oft gesendet werden)</li>
@@ -1488,6 +1562,7 @@
     <li>Das Entfernen eines Belegfotos aus einer Gruppenausgabe (über den Bearbeitungsbildschirm) löscht die zugrunde liegende Datei aus Firebase Storage.</li>
     <li>Das Löschen einer positionsweise aufgeteilten Ausgabe (Pick &amp; Pay) entfernt zusammen mit der Ausgabe auch die Positionsdetails.</li>
     <li>Das Löschen des automatisch angehängten Pick &amp; Pay-Belegfotos (über den Bearbeitungsbildschirm) entfernt sowohl die lokale Kopie als auch die für andere Gruppenmitglieder sichtbare Kopie in Firebase Storage.</li>
+    <li>Ein „Freunde wählen lassen“-Link wird mitsamt der Kopie der Rechnung und der Auswahl aller 7 Tage nach dem Erstellen automatisch gelöscht. <strong>Nicht mehr teilen</strong> beendet die Auswahl früher, die Daten bleiben aber bis dahin erhalten.</li>
     <li>Beim Aktualisieren Ihres Profilfotos wird das vorherige Foto in Firebase Storage überschrieben. Bei „Foto entfernen" wird es aus Firebase Storage gelöscht. Nach dem Entfernen ist Ihr Foto für andere Mitglieder nicht mehr sichtbar; bestehende Geräte können jedoch eine zwischengespeicherte Kopie behalten, bis sie das nächste Mal synchronisieren.</li>
     <li>Das Aktualisieren oder Entfernen eines Gruppenfotos funktioniert auf dieselbe Weise: Beim Aktualisieren wird das vorhandene Foto in Firebase Storage überschrieben, bei „Foto entfernen" wird es gelöscht. Nur der Gruppen-Administrator kann diese Aktionen ausführen. Das Gruppenfoto wird auch dann aus Firebase Storage gelöscht, wenn die Gruppe selbst gelöscht wird – unabhängig davon, welche Löschoption gewählt wurde.</li>
     <li>Gruppen-Administratoren können inaktive Gruppen direkt unter Einstellungen → Daten &amp; Datenschutz → Inaktive Gruppen bereinigen. Eine Gruppe kommt für die Bereinigung in Frage, wenn sie seit über 6 Monaten inaktiv ist und alle Schulden beglichen wurden. Wenn ein Administrator die Löschung einleitet, erhalten alle betroffenen Gruppenmitglieder eine Push-Benachrichtigung mit dem Namen des Administrators. Der Administrator kann wählen, ob er die Gruppenausgaben exportieren, lokal behalten oder vollständig löschen möchte, bevor die Gruppe aus Firebase entfernt wird.</li>
@@ -1524,7 +1599,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-es">
-  <div class="meta"><strong>Última actualización:</strong> 2026-12-09 &nbsp;·&nbsp; <strong>Plataforma:</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Última actualización:</strong> 2026-12-14 &nbsp;·&nbsp; <strong>Plataforma:</strong> iOS, iPadOS, macOS, web</div>
 
   <h2><span class="section-number">1</span>Descripción general</h2>
   <p>Node Expense: Track Together ("nosotros", "nuestro") respeta su privacidad. Esta Política de Privacidad explica qué datos recopila Node Expense, cómo se utilizan y qué opciones tiene al usar Node Expense. Esta política también cubre el sitio web de Node Expense para miembros de grupos (la versión web, en expense-tracker-70311.web.app), que permite a quienes no tienen iPhone, iPad ni Mac unirse a un grupo y ver sus gastos y saldos en un navegador web.</p>
@@ -1594,11 +1669,11 @@
       <tr><td><strong>RevenueCat</strong></td><td>Gestión de suscripciones y compras dentro de la app, seguimiento de período de prueba gratuito; avisa a nuestros servidores cuando una suscripción se renueva, termina o se reembolsa, para que el acceso al grupo sea correcto</td></tr>
       <tr><td><strong>Iniciar sesión con Apple</strong></td><td>Sincronización opcional de su licencia PRO entre dispositivos (solo si la activa); proporciona un identificador estable y específico de la app, sin nombre ni correo electrónico</td></tr>
       <tr><td><strong>Firebase Analytics</strong></td><td>Análisis de uso, vinculado a un identificador aleatorio generado por la app (sin nombre ni correo electrónico); en la versión web, solo si lo permite, vinculado al identificador de su inicio de sesión web</td></tr>
-      <tr><td><strong>Firebase Firestore</strong></td><td>Sincronización de datos de grupo (gastos, miembros, liquidaciones, solicitudes de eliminación); números premiados públicos de la lotería de la factura unificada de Taiwán</td></tr>
+      <tr><td><strong>Firebase Firestore</strong></td><td>Sincronización de datos de grupo (gastos, miembros, liquidaciones, solicitudes de eliminación); enlaces de «Que elijan tus amigos»; números premiados públicos de la lotería de la factura unificada de Taiwán</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>Almacenamiento de fotos de recibos para gastos de grupo, fotos de perfil de usuario y fotos de grupo (JPEG comprimido; quién puede ver cada una se indica en la sección 9.2)</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>Identificación anónima de usuario en la app, para que la suscripción continúe sin inicio de sesión ni cuenta y para que un dispositivo nuevo configurado a partir de su copia de seguridad continúe como el mismo miembro; en la versión web, inicio de sesión con una cuenta de Google o un enlace por correo electrónico</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Inicio de sesión opcional en la versión web con su cuenta de Google (dirección de correo electrónico, nombre y foto de perfil)</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Tareas en segundo plano, incluida la eliminación de grupos, el envío de notificaciones push, añadir y reclamar personas añadidas por nombre, la comprobación de compras del App Store para el acceso al grupo y la vinculación de dispositivos con Iniciar sesión con Apple</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Tareas en segundo plano, incluida la eliminación de grupos, el envío de notificaciones push, añadir y reclamar personas añadidas por nombre, la creación y el cierre de los enlaces de «Que elijan tus amigos» y el guardado de lo que eligen los amigos, la comprobación de compras del App Store para el acceso al grupo y la vinculación de dispositivos con Iniciar sesión con Apple</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Notificaciones push para actividad de grupo, en la app y, si las activa, en su navegador web</td></tr>
       <tr><td><strong>Google Gemini API (a través de Firebase AI Logic)</strong></td><td>OCR con IA y extracción de líneas de artículos a partir de fotos de recibos escaneadas con Pick &amp; Pay (función de suscripción PRO)</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>Configuración remota de parámetros de funciones (por ejemplo, límites mensuales de escaneo por cuenta) sin necesidad de actualizar la app</td></tr>
@@ -1609,7 +1684,7 @@
       <tr><td><strong>Registro de empresas del Ministerio de Finanzas de Taiwán (eip.fia.gov.tw)</strong></td><td>Encuentra la dirección registrada de la tienda que emitió una factura taiwanesa escaneada (una factura electrónica o una factura uniforme de caja registradora), a partir del número de identificación fiscal del vendedor impreso en ella, cuando Localización y Seguimiento de ubicación están activados; solo se envía ese número fiscal, y solo para recibos de tiendas en Taiwán (consulte la sección 7)</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>Tipos de cambio para la conversión de divisas; solo se envía un código de divisa</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>Aloja nuestro sitio web, incluida la página que abre un enlace de invitación a un grupo; el enlace lleva el código de invitación del grupo, y la página no usa cookies, analítica ni scripts de terceros; también enlaza con la versión web para quienes no tienen un dispositivo Apple</td></tr>
-      <tr><td><strong>Firebase Hosting</strong></td><td>Aloja la versión web; un enlace de invitación abierto allí lleva el código de invitación del grupo en la parte de la dirección que nunca se envía a un servidor</td></tr>
+      <tr><td><strong>Firebase Hosting</strong></td><td>Aloja la versión web; un enlace de invitación abierto allí lleva el código de invitación del grupo en la parte de la dirección que nunca se envía a un servidor, igual que el identificador de un enlace de «Que elijan tus amigos»</td></tr>
     </tbody>
   </table>
   <div class="highlight-box">Firebase se utiliza únicamente como capa de sincronización para las funciones relacionadas con grupos. Los datos de gastos personales (no de grupo) <strong>nunca</strong> se cargan en servicios en la nube. La única excepción son las búsquedas de ubicación descritas en la sección 7.</div>
@@ -1641,6 +1716,19 @@
 
   <h3>Excluirse</h3>
   <p>Pick &amp; Pay es totalmente opcional. Puede dividir los gastos de grupo utilizando cualquiera de los otros modos de división (Igual, Por %, Por $) sin enviar ningún dato a la API de Gemini. Si nunca utiliza Pick &amp; Pay, no se envían imágenes de recibos a Google.</p>
+
+  <h3>Dejar que los amigos elijan sus artículos (Que elijan tus amigos)</h3>
+  <p>En la pantalla <strong>Seleccionar artículos</strong>, un suscriptor PRO puede tocar <strong>Que elijan tus amigos</strong> para compartir la cuenta como enlace o código QR. Los amigos lo abren en un navegador web y tocan los artículos que consumieron, sin la app, sin cuenta y sin iniciar sesión. Esto es independiente del escaneo de recibos descrito arriba: no se envía nada a la API de Gemini.</p>
+  <p>Para que el enlace funcione, nuestro servidor guarda una copia de la cuenta:</p>
+  <ul>
+    <li>los artículos, sus precios y cantidades, los impuestos y la propina, la moneda y la nota del gasto</li>
+    <li>los nombres e identificadores de todas las personas del grupo, incluidas las añadidas por nombre</li>
+    <li>el nombre y los identificadores de pago de quien pagó</li>
+    <li>lo que eligió cada persona (y qué añadió quien pagó) y, una vez guardado el gasto, el importe final de cada una</li>
+  </ul>
+  <p><strong>Cualquiera que tenga el enlace puede ver todo esto</strong>, así que compártalo solo con las personas de la cuenta.</p>
+  <p>Un amigo que no está en la lista puede escribir su nombre; se añade al enlace y a la cuenta en su app como invitado. El navegador recuerda qué nombre eligió un amigo para ese enlace, así que al recargar no se le vuelve a preguntar. La página no usa analíticas ni coloca cookies propias; como el resto del sitio web, usa Google reCAPTCHA Enterprise (a través de Firebase App Check) para proteger contra el abuso (consulte la sección 2).</p>
+  <p>Su app tiene la última palabra: lo que eligen los amigos son solo sugerencias hasta que usted toque <strong>Dividir</strong> y guarde. Tocar <strong>Dividir</strong> congela lo que eligió cada persona hasta que vuelva a abrir <strong>Seleccionar artículos</strong>. El enlace se elimina automáticamente 7 días después de crearlo, se haya usado o no. Tocar <strong>Dejar de compartir</strong>, o salir de Pick &amp; Pay sin guardar, cierra el enlace para que nadie pueda elegir más; aun así, sus datos se eliminan al cumplirse los 7 días. Para evitar abusos, llevamos un recuento de cuántos enlaces crea su cuenta cada día.</p>
 
     <h2><span class="section-number">5</span>Lotería de la factura unificada de Taiwán</h2>
   <p>Las facturas electrónicas de Taiwán (電子發票) llevan un número que participa en la lotería de la factura unificada (統一發票) que el gobierno celebra cada dos meses. Node Expense incluye una función opcional y <strong>desactivada de forma predeterminada</strong> que compara los números de sus facturas escaneadas con los números premiados oficiales y le avisa de un posible premio.</p>
@@ -1697,6 +1785,7 @@
     <li>Tokens de notificaciones push (FCM), junto con su configuración de notificaciones (qué tipos de notificaciones desea recibir y qué grupos ha desactivado) y el número de la insignia de no leídos; para la versión web, un registro de que se usa un cliente web, el idioma de su navegador y, si activó las notificaciones, el token de notificaciones de ese navegador</li>
     <li>Identificadores de pago opcionales para enlaces directos de liquidación (nombres de usuario de Venmo, Cash App y PayPal.me; un número de teléfono de Apple Cash, que abre Mensajes en lugar de una app de pago; y un teléfono o correo de Zelle, un ID de LINE y un ID de WeChat, que no abren nada y solo se muestran a los miembros del grupo para copiarlos)</li>
     <li><strong>Seguimiento de escaneos de Pick &amp; Pay</strong> — un pequeño registro por cuenta del número de escaneos que ha realizado este mes y si se ha utilizado su prueba gratuita. Se usa para aplicar los límites mensuales por cuenta y para mostrarle los escaneos restantes en Ajustes. No contiene ninguna información sobre el contenido de ningún recibo.</li>
+    <li><strong>Enlaces de «Que elijan tus amigos»</strong> — una copia de una cuenta (artículos, precios, impuestos, propina, moneda y nota), los nombres e identificadores de las personas del grupo, el nombre y los identificadores de pago de quien pagó, lo que eligió cada persona y, una vez guardado, los importes finales; los puede leer cualquiera que tenga el enlace y se eliminan automáticamente 7 días después de crearse (consulte la sección 4). También un recuento por cuenta de los enlaces creados cada día.</li>
     <li><strong>Historial de actividad del grupo</strong> — un registro de todas las acciones realizadas en el grupo (gastos añadidos, editados, reembolsados o eliminados; miembros que se unieron, abandonaron o fueron eliminados). Estos datos se almacenan en Firebase Firestore y se <strong>eliminan automática y permanentemente después de 90 días</strong>. La actividad anterior a 90 días no puede recuperarse.</li>
     <li>Comentarios en gastos de grupo (el texto, su nombre para mostrar y la hora; visibles para todos los miembros del grupo)</li>
     <li>Temporizadores de recordatorio de pago (qué miembro recordó a quién, en qué grupo y cuándo, para que los recordatorios no se envíen con demasiada frecuencia)</li>
@@ -1726,6 +1815,7 @@
     <li>Eliminar una foto de recibo de un gasto de grupo (a través de la pantalla de Editar) borra el archivo subyacente de Firebase Storage.</li>
     <li>Eliminar un gasto dividido por artículos (Pick &amp; Pay) borra los detalles de los artículos junto con el gasto.</li>
     <li>Eliminar la foto de recibo adjuntada automáticamente por Pick &amp; Pay (a través de la pantalla de Editar) borra tanto la copia local como la copia en Firebase Storage que pueden ver los demás miembros del grupo.</li>
+    <li>Un enlace de «Que elijan tus amigos», con la copia de la cuenta y lo que eligió cada persona, se elimina automáticamente 7 días después de crearse. <strong>Dejar de compartir</strong> pone fin antes a la elección, pero sus datos se conservan hasta entonces.</li>
     <li>Actualizar su foto de perfil sobrescribe la foto anterior en Firebase Storage. Al elegir «Eliminar foto», esta se borra de Firebase Storage. Una vez eliminada, su foto deja de ser visible para los demás miembros, aunque los dispositivos existentes pueden conservar una copia en caché hasta la próxima sincronización.</li>
     <li>Actualizar o eliminar la foto de grupo funciona de la misma manera: actualizar sobrescribe la foto existente en Firebase Storage, y elegir «Eliminar foto» la borra. Solo el administrador del grupo puede realizar estas acciones. La foto de grupo también se elimina de Firebase Storage cuando el propio grupo se elimina, independientemente de la opción de eliminación elegida.</li>
     <li>Los administradores de grupo pueden depurar grupos inactivos directamente desde Ajustes → Datos y privacidad → Grupos inactivos. Un grupo es elegible para su depuración tras 6 meses de inactividad con todas las deudas saldadas. Cuando un administrador inicia la eliminación, todos los miembros afectados del grupo reciben una notificación push con el nombre de quien eliminó el grupo. El administrador puede elegir exportar los gastos del grupo, conservarlos localmente o eliminarlos por completo antes de que el grupo se retire de Firebase.</li>
@@ -1762,7 +1852,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-fr">
-  <div class="meta"><strong>Dernière mise à jour :</strong> 2026-12-09 &nbsp;·&nbsp; <strong>Plateforme :</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Dernière mise à jour :</strong> 2026-12-14 &nbsp;·&nbsp; <strong>Plateforme :</strong> iOS, iPadOS, macOS, web</div>
 
   <h2><span class="section-number">1</span>Aperçu</h2>
   <p>Node Expense : Track Together (« nous », « notre ») respecte votre vie privée. Cette Politique de Confidentialité explique quelles données Node Expense collecte, comment elles sont utilisées et quels choix vous avez lors de l'utilisation de Node Expense. Cette politique couvre aussi le site web de Node Expense destiné aux membres des groupes (la version web, à l'adresse expense-tracker-70311.web.app), qui permet aux personnes sans iPhone, iPad ni Mac de rejoindre un groupe et d'en voir les dépenses et les soldes dans un navigateur web.</p>
@@ -1832,11 +1922,11 @@
       <tr><td><strong>RevenueCat</strong></td><td>Gestion des abonnements et achats intégrés, suivi de la période d'essai gratuite ; informe nos serveurs lorsqu'un abonnement est renouvelé, prend fin ou est remboursé, afin que l'accès aux groupes reste exact</td></tr>
       <tr><td><strong>Se connecter avec Apple</strong></td><td>Synchronisation optionnelle de votre licence PRO entre appareils (uniquement si vous l'activez) ; fournit un identifiant stable et propre à l'app — sans nom ni e-mail</td></tr>
       <tr><td><strong>Firebase Analytics</strong></td><td>Analyses d'utilisation, liées à un identifiant aléatoire généré par l'app (sans nom ni adresse e-mail) ; sur la version web, uniquement si vous l'autorisez, liées à l'identifiant de votre connexion web</td></tr>
-      <tr><td><strong>Firebase Firestore</strong></td><td>Synchronisation des données de groupe (dépenses, membres, remboursements, demandes de suppression) ; numéros gagnants publics de la loterie de la facture unifiée de Taïwan</td></tr>
+      <tr><td><strong>Firebase Firestore</strong></td><td>Synchronisation des données de groupe (dépenses, membres, remboursements, demandes de suppression) ; liens « Laisser vos amis choisir » ; numéros gagnants publics de la loterie de la facture unifiée de Taïwan</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>Stockage des photos de reçus pour les dépenses de groupe, des photos de profil utilisateur et des photos de groupe (JPEG compressé ; qui peut voir chacune est précisé à la section 9.2)</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>Identification anonyme de l'utilisateur dans l'app, pour que l'abonnement continue sans connexion ni compte, et pour qu'un nouvel appareil configuré à partir de votre sauvegarde continue comme le même membre ; sur la version web, connexion avec un compte Google ou un lien envoyé par e-mail</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Connexion facultative à la version web avec votre compte Google (adresse e-mail, nom et photo de profil)</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Tâches en arrière-plan incluant la suppression de groupe, la livraison de notifications push, l'ajout et la revendication des personnes ajoutées par leur nom, la vérification des achats App Store pour l'accès aux groupes et l'association des appareils connectés avec Apple</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Tâches en arrière-plan incluant la suppression de groupe, la livraison de notifications push, l'ajout et la revendication des personnes ajoutées par leur nom, la création et la fin des liens « Laisser vos amis choisir » et l'enregistrement des choix des amis, la vérification des achats App Store pour l'accès aux groupes et l'association des appareils connectés avec Apple</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Notifications push pour l'activité de groupe, dans l'app et, si vous les activez, dans votre navigateur web</td></tr>
       <tr><td><strong>API Google Gemini (via Firebase AI Logic)</strong></td><td>OCR alimenté par IA et extraction de lignes d'articles à partir de photos de reçus scannées via Pick &amp; Pay (fonctionnalité d'abonnement PRO)</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>Configuration à distance de paramètres de fonctionnalités (par ex. plafonds mensuels de scans par compte) sans nécessiter de mise à jour de l'app</td></tr>
@@ -1847,7 +1937,7 @@
       <tr><td><strong>Registre des entreprises du ministère des Finances de Taïwan (eip.fia.gov.tw)</strong></td><td>Retrouve l'adresse enregistrée du magasin qui a émis une facture taïwanaise numérisée (une facture électronique ou une facture uniforme de caisse enregistreuse), à partir du numéro d'identification fiscale du vendeur imprimé dessus, lorsque le Service de localisation et le Suivi de localisation sont activés ; seul ce numéro fiscal est envoyé, et uniquement pour les reçus de magasins situés à Taïwan (voir la section 7)</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>Taux de change pour la conversion des devises ; seul un code de devise est envoyé</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>Héberge notre site web, y compris la page qu'ouvre un lien d'invitation à un groupe ; le lien contient le code de partage du groupe, et la page n'utilise ni cookies, ni outils d'analyse, ni scripts tiers ; elle renvoie aussi vers la version web pour les personnes sans appareil Apple</td></tr>
-      <tr><td><strong>Firebase Hosting</strong></td><td>Héberge la version web ; un lien d'invitation ouvert sur celle-ci contient le code de partage du groupe dans la partie de l'adresse qui n'est jamais envoyée à un serveur</td></tr>
+      <tr><td><strong>Firebase Hosting</strong></td><td>Héberge la version web ; un lien d'invitation ouvert sur celle-ci contient le code de partage du groupe dans la partie de l'adresse qui n'est jamais envoyée à un serveur, tout comme l'identifiant d'un lien « Laisser vos amis choisir »</td></tr>
     </tbody>
   </table>
   <div class="highlight-box">Firebase est utilisé uniquement comme couche de synchronisation pour les fonctionnalités liées aux groupes. Les données de dépenses personnelles (hors groupe) ne sont <strong>jamais</strong> téléversées vers des services cloud. La seule exception concerne les recherches de lieux décrites à la section 7.</div>
@@ -1879,6 +1969,19 @@
 
   <h3>Refuser</h3>
   <p>Pick &amp; Pay est entièrement optionnel. Vous pouvez répartir les dépenses de groupe en utilisant n'importe quel autre mode de partage (Égal, Par %, Par $) sans envoyer aucune donnée à l'API Gemini. Si vous n'utilisez jamais Pick &amp; Pay, aucune image de reçu n'est envoyée à Google.</p>
+
+  <h3>Laisser vos amis choisir leurs propres articles</h3>
+  <p>Sur l'écran <strong>Sélectionner les articles</strong>, un abonné PRO peut appuyer sur <strong>Laisser vos amis choisir</strong> pour partager l'addition sous forme de lien ou de code QR. Vos amis l'ouvrent dans un navigateur web et touchent les articles qu'ils ont pris, sans l'app, sans compte et sans connexion. Cette fonctionnalité est distincte du scan de reçu décrit ci-dessus : rien n'est envoyé à l'API Gemini.</p>
+  <p>Pour que le lien fonctionne, notre serveur conserve une copie de l'addition :</p>
+  <ul>
+    <li>les articles, leurs prix et quantités, la taxe et le pourboire, la devise et la note de la dépense</li>
+    <li>les noms et identifiants de toutes les personnes du groupe, y compris les personnes ajoutées par leur nom</li>
+    <li>le nom et les identifiants de paiement de la personne qui a payé</li>
+    <li>les choix de chacun (et ceux ajoutés par la personne qui a payé) et, une fois la dépense enregistrée, le montant final de chacun</li>
+  </ul>
+  <p><strong>Toute personne ayant le lien peut voir tout cela</strong> : ne le partagez donc qu'avec les personnes concernées par l'addition.</p>
+  <p>Un ami qui ne figure pas dans la liste peut saisir son nom ; celui-ci est ajouté au lien et à l'addition dans votre app en tant qu'invité. Le navigateur retient le nom choisi par un ami pour ce lien, afin qu'il ne lui soit pas redemandé après un rechargement. La page n'utilise aucun outil d'analyse et ne dépose aucun cookie propre ; comme le reste du site web, elle utilise Google reCAPTCHA Enterprise (via Firebase App Check) pour se protéger contre les abus (voir la section 2).</p>
+  <p>Votre app a le dernier mot : les choix de vos amis ne sont que des suggestions tant que vous n'avez pas appuyé sur <strong>Diviser</strong> et enregistré. Appuyer sur <strong>Diviser</strong> fige les choix de chacun jusqu'à ce que vous rouviez <strong>Sélectionner les articles</strong>. Le lien est supprimé automatiquement 7 jours après sa création, qu'il ait servi ou non. Appuyer sur <strong>Arrêter le partage</strong>, ou quitter Pick &amp; Pay sans enregistrer, met fin au lien : plus personne ne peut choisir ; ses données ne sont toutefois supprimées qu'au bout des 7 jours. Pour éviter les abus, nous comptons le nombre de liens que votre compte crée chaque jour.</p>
 
     <h2><span class="section-number">5</span>Loterie de la facture unifiée de Taïwan</h2>
   <p>Les factures électroniques taïwanaises (電子發票) portent un numéro éligible à la loterie de la facture unifiée (統一發票) organisée tous les deux mois par le gouvernement. Node Expense propose une fonctionnalité facultative et <strong>désactivée par défaut</strong> qui compare les numéros de vos factures scannées aux numéros gagnants officiels et vous avertit d'un gain possible.</p>
@@ -1935,6 +2038,7 @@
     <li>Jetons de notification push (FCM), avec vos réglages de notification (les types de notifications que vous souhaitez recevoir et les groupes que vous avez désactivés) et le nombre affiché sur la pastille de non-lus ; pour la version web, un enregistrement indiquant qu'un client web est utilisé, la langue de votre navigateur et, si vous avez activé les notifications, le jeton de notification de ce navigateur</li>
     <li>Identifiants de paiement optionnels pour les liens profonds de remboursement (noms d'utilisateur Venmo, Cash App et PayPal.me ; un numéro de téléphone Apple Cash, qui ouvre Messages et non une application de paiement ; ainsi qu'un numéro de téléphone ou e-mail Zelle, un identifiant LINE et un identifiant WeChat, qui n'ouvrent rien du tout et sont simplement affichés aux membres du groupe pour être copiés)</li>
     <li><strong>Suivi des scans Pick &amp; Pay</strong> — un petit enregistrement par compte du nombre de scans que vous avez effectués ce mois-ci et si votre essai gratuit a été utilisé. Sert à appliquer les plafonds mensuels par compte et à vous montrer vos scans restants dans les Réglages. Ne contient aucune information sur le contenu d'un reçu.</li>
+    <li><strong>Liens « Laisser vos amis choisir »</strong> — une copie d'une addition (articles, prix, taxe, pourboire, devise et note), les noms et identifiants des personnes du groupe, le nom et les identifiants de paiement de la personne qui a payé, les choix de chacun et, une fois enregistrés, les montants finaux ; lisibles par toute personne ayant le lien et supprimés automatiquement 7 jours après leur création (voir la section 4). Ainsi qu'un compteur par compte du nombre de liens créés chaque jour.</li>
     <li><strong>Historique des activités du groupe</strong> — un enregistrement de toutes les actions effectuées dans le groupe (dépenses ajoutées, modifiées, remboursées ou supprimées ; membres ayant rejoint, quitté ou été retirés). Ces données sont stockées dans Firebase Firestore et sont <strong>automatiquement et définitivement supprimées après 90 jours</strong>. Les activités antérieures à 90 jours ne peuvent pas être récupérées.</li>
     <li>Commentaires sur les dépenses de groupe (le texte, votre nom d'affichage et l'heure ; visibles par tous les membres du groupe)</li>
     <li>Minuteurs de rappel de paiement (quel membre a relancé qui, dans quel groupe et quand, afin que les rappels ne soient pas envoyés trop souvent)</li>
@@ -1964,6 +2068,7 @@
     <li>Supprimer une photo de reçu d'une dépense de groupe (via l'écran d'édition) supprime le fichier sous-jacent de Firebase Storage.</li>
     <li>Supprimer une dépense partagée par article (Pick &amp; Pay) supprime le détail des articles avec la dépense.</li>
     <li>Supprimer la photo de reçu Pick &amp; Pay attachée automatiquement (via l'écran d'édition) supprime à la fois la copie locale et la copie dans Firebase Storage que les autres membres du groupe peuvent voir.</li>
+    <li>Un lien « Laisser vos amis choisir », avec la copie de l'addition et les choix de chacun, est supprimé automatiquement 7 jours après sa création. <strong>Arrêter le partage</strong> met fin plus tôt aux choix, mais ses données sont conservées jusque-là.</li>
     <li>La mise à jour de votre photo de profil écrase la photo précédente dans Firebase Storage. Choisir « Supprimer la photo » l'efface de Firebase Storage. Une fois supprimée, votre photo n'est plus visible par les autres membres, bien que les appareil existants puissent conserver une copie en cache jusqu'à la prochaine synchronisation.</li>
     <li>La mise à jour ou la suppression d'une photo de groupe fonctionne de la même façon : la mise à jour écrase la photo existante dans Firebase Storage, et choisir « Supprimer la photo » la supprime. Seul l'admin du groupe peut effectuer ces actions. La photo de groupe est également supprimée de Firebase Storage lorsque le groupe lui-même est supprimé, quelle que soit l'option de suppression choisie.</li>
     <li>Les administrateurs de groupe peuvent supprimer les groupes inactifs directement depuis Réglages → Données et confidentialité → Groupes inactifs. Un groupe est éligible à la suppression après 6 mois d'inactivité avec toutes les dettes réglées. Lorsqu'un administrateur initie la suppression, tous les membres concernés reçoivent une notification push indiquant qui a supprimé le groupe. L'administrateur peut choisir d'exporter les dépenses du groupe, de les conserver localement ou de les supprimer entièrement avant que le groupe ne soit retiré de Firebase.</li>
@@ -2001,7 +2106,7 @@
 </div>
 <!-- ========== KOREAN ========== -->
 <div class="lang-content" hidden id="lang-ko">
-  <div class="meta"><strong>최종 업데이트:</strong> 2026-12-09 &nbsp;·&nbsp; <strong>플랫폼:</strong> iOS, iPadOS, macOS, 웹</div>
+  <div class="meta"><strong>최종 업데이트:</strong> 2026-12-14 &nbsp;·&nbsp; <strong>플랫폼:</strong> iOS, iPadOS, macOS, 웹</div>
 
   <h2><span class="section-number">1</span>개요</h2>
   <p>Node Expense: Track Together(이하 "당사")는 귀하의 개인정보를 소중히 여깁니다. 본 개인정보처리방침은 Node Expense가 수집하는 데이터, 사용 방법, 그리고 귀하의 선택권에 대해 설명합니다. 본 방침은 그룹 멤버를 위한 Node Expense 웹사이트(웹 버전, expense-tracker-70311.web.app)에도 적용됩니다. 웹 버전에서는 iPhone, iPad, Mac이 없는 사람도 웹 브라우저에서 그룹에 참가하고 그룹의 지출과 잔액을 확인할 수 있습니다.</p>
@@ -2071,11 +2176,11 @@
       <tr><td><strong>RevenueCat</strong></td><td>구독 및 인앱 구매 관리, 무료 체험 기간 추적; 구독이 갱신, 종료 또는 환불되면 당사 서버에 알려 그룹 이용 권한을 정확하게 유지</td></tr>
       <tr><td><strong>Apple로 로그인</strong></td><td>선택적 PRO 라이선스 기기 간 동기화(활성화한 경우에만); 안정적이고 앱에 한정된 식별자 제공 — 이름이나 이메일 없음</td></tr>
       <tr><td><strong>Firebase Analytics</strong></td><td>사용 분석, 앱이 생성한 무작위 식별자와 연결 (이름이나 이메일 없음); 웹 버전에서는 귀하가 허용한 경우에만 웹 로그인 식별자와 연결</td></tr>
-      <tr><td><strong>Firebase Firestore</strong></td><td>그룹 데이터 동기화 (지출, 멤버, 정산, 삭제 요청); 공개된 대만 통일발표 복권 당첨 번호</td></tr>
+      <tr><td><strong>Firebase Firestore</strong></td><td>그룹 데이터 동기화 (지출, 멤버, 정산, 삭제 요청); 친구가 직접 고르기 링크; 공개된 대만 통일발표 복권 당첨 번호</td></tr>
       <tr><td><strong>Firebase Storage</strong></td><td>그룹 지출의 영수증 사진, 사용자 프로필 사진 및 그룹 사진 저장 (압축 JPEG, 각각을 볼 수 있는 사람은 제9.2조 참조)</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>앱에서는 로그인이나 계정 없이 구독을 유지하고 백업으로 설정한 새 기기를 같은 멤버로 이어 가기 위한 익명 사용자 식별, 웹 버전에서는 Google 계정 또는 이메일 링크를 통한 로그인</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Google 계정을 통한 웹 버전 선택적 로그인 (이메일 주소, 이름, 프로필 사진)</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>그룹 삭제, 푸시 알림 발송, 이름으로 추가된 사람의 추가 및 본인 확인, 그룹 이용 권한을 위한 App Store 구매 확인, Apple로 로그인한 기기 연결 등 백그라운드 작업</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>그룹 삭제, 푸시 알림 발송, 이름으로 추가된 사람의 추가 및 본인 확인, 친구가 직접 고르기 링크 생성·종료 및 친구가 고른 항목 저장, 그룹 이용 권한을 위한 App Store 구매 확인, Apple로 로그인한 기기 연결 등 백그라운드 작업</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>그룹 활동에 대한 푸시 알림 (앱 및 알림을 켠 경우 웹 브라우저)</td></tr>
       <tr><td><strong>Google Gemini API (Firebase AI Logic 경유)</strong></td><td>Pick &amp; Pay 로 스캔한 영수증 사진의 AI 기반 OCR 및 항목 추출 (PRO 구독 기능)</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>앱 업데이트 없이 기능 매개변수를 원격으로 구성 (예: 계정당 월간 스캔 한도)</td></tr>
@@ -2086,7 +2191,7 @@
       <tr><td><strong>대만 재정부 사업자 등록 정보 (eip.fia.gov.tw)</strong></td><td>위치 서비스와 위치 추적이 켜져 있을 때, 스캔한 대만 영수증(전자 영수증 또는 금전등록기 통일 영수증)에 인쇄된 판매자의 사업자 등록 번호로 해당 매장의 등록 주소를 찾음. 전송되는 것은 그 사업자 등록 번호뿐이며, 대만 매장의 영수증에만 사용됨(제7조 참조)</td></tr>
       <tr><td><strong>open.er-api.com</strong></td><td>통화 환산을 위한 환율 (통화 코드만 전송)</td></tr>
       <tr><td><strong>GitHub Pages</strong></td><td>그룹 초대 링크가 여는 페이지를 포함한 당사 웹사이트 호스팅 (링크에는 그룹의 공유 코드가 포함되며, 이 페이지는 쿠키, 분석 도구, 타사 스크립트를 사용하지 않음, Apple 기기가 없는 사람을 위한 웹 버전 링크도 제공)</td></tr>
-      <tr><td><strong>Firebase Hosting</strong></td><td>웹 버전 호스팅 (웹 버전에서 여는 초대 링크는 그룹의 공유 코드를 서버로 절대 전송되지 않는 주소 부분에 담음)</td></tr>
+      <tr><td><strong>Firebase Hosting</strong></td><td>웹 버전 호스팅 (웹 버전에서 여는 초대 링크는 그룹의 공유 코드를 서버로 절대 전송되지 않는 주소 부분에 담음; 친구가 직접 고르기 링크의 ID도 마찬가지)</td></tr>
     </tbody>
   </table>
   <div class="highlight-box">Firebase는 그룹 관련 기능의 동기화 레이어로만 사용됩니다. 개인(비그룹) 지출 데이터는 클라우드 서비스에 <strong>절대</strong> 업로드되지 않습니다. 유일한 예외는 제7조에 설명된 장소 검색입니다.</div>
@@ -2118,6 +2223,19 @@
 
   <h3>거부</h3>
   <p>Pick &amp; Pay 는 전적으로 선택 사항입니다. 다른 분할 모드(균등, % 별, $ 별) 중 어떤 것을 사용해서도 Gemini API 에 데이터를 전송하지 않고 그룹 지출을 분할할 수 있습니다. Pick &amp; Pay 를 한 번도 사용하지 않으면, 영수증 이미지가 Google 로 전송되지 않습니다.</p>
+
+  <h3>친구가 자기 항목을 직접 고르기 (친구가 직접 고르기)</h3>
+  <p>PRO 구독자는 <strong>항목 선택</strong> 화면에서 <strong>친구가 직접 고르기</strong>를 탭해 계산서를 링크나 QR 코드로 공유할 수 있습니다. 친구는 웹 브라우저에서 링크를 열고 자기가 먹은 항목을 탭하면 되며, 앱, 계정, 로그인이 필요 없습니다. 이 기능은 위의 영수증 스캔과는 별개이며, Gemini API로 아무것도 전송하지 않습니다.</p>
+  <p>링크가 작동하도록, 저희 서버는 계산서의 사본을 저장합니다:</p>
+  <ul>
+    <li>항목과 가격 및 수량, 세금과 팁, 통화, 지출 메모</li>
+    <li>이름으로 추가된 사람을 포함한 그룹 전원의 이름과 식별자</li>
+    <li>결제한 사람의 이름과 결제 식별자</li>
+    <li>각 사람이 고른 항목(결제한 사람이 추가한 항목인지 포함)과, 지출이 저장된 뒤 각 사람의 최종 금액</li>
+  </ul>
+  <p><strong>링크가 있는 사람은 누구나 이 모든 내용을 볼 수 있으므로</strong>, 계산서에 해당하는 사람에게만 공유하세요.</p>
+  <p>목록에 없는 친구는 자기 이름을 입력할 수 있으며, 그 이름은 게스트로 링크와 앱의 계산서에 추가됩니다. 브라우저는 친구가 그 링크에서 고른 이름을 기억하므로, 새로 고쳐도 다시 묻지 않습니다. 이 페이지는 분석 도구를 사용하지 않으며 자체 쿠키를 설정하지 않습니다. 웹사이트의 다른 부분과 마찬가지로 악용을 막기 위해 Google reCAPTCHA Enterprise(Firebase App Check를 통해)를 사용합니다(제2조 참조).</p>
+  <p>최종 결정은 귀하의 앱에서 이루어집니다. <strong>분할</strong>을 탭하고 저장하기 전까지 친구의 선택은 제안일 뿐입니다. <strong>분할</strong>을 탭하면 <strong>항목 선택</strong>을 다시 열 때까지 모든 사람의 선택이 고정됩니다. 링크는 사용 여부와 관계없이 만든 지 7일 후 자동으로 삭제됩니다. <strong>공유 중지</strong>를 탭하거나 저장하지 않고 Pick &amp; Pay를 나가면 링크가 종료되어 더 이상 아무도 고를 수 없지만, 데이터는 7일이 지난 시점에 삭제됩니다. 악용을 막기 위해 귀하의 계정이 하루에 만든 링크 수를 기록합니다.</p>
 
     <h2><span class="section-number">5</span>대만 통일발표 복권</h2>
   <p>대만 전자영수증(電子發票)에는 정부가 2개월마다 시행하는 통일발표 복권(統一發票)의 대상이 되는 번호가 기재되어 있습니다. Node Expense는 스캔한 영수증 번호를 공식 당첨 번호와 대조하여 당첨 가능성을 알려주는 선택적이고 <strong>기본적으로 꺼져 있는</strong> 기능을 제공합니다.</p>
@@ -2174,6 +2292,7 @@
     <li>푸시 알림 토큰 (FCM)과 알림 설정(받을 알림 유형, 알림을 끈 그룹) 및 읽지 않은 배지 수, 웹 버전의 경우 웹 클라이언트 사용 기록, 브라우저 언어 및 알림을 켠 경우 해당 브라우저의 알림 토큰</li>
     <li>정산 딥링크를 위한 선택적 결제 식별자 (Venmo, Cash App, PayPal.me 사용자명, 결제 앱이 아닌 메시지를 여는 Apple Cash 전화번호, 그리고 아무것도 열지 않고 그룹 멤버가 복사할 수 있도록 표시되기만 하는 Zelle 전화번호 또는 이메일, LINE ID, WeChat ID)</li>
     <li><strong>Pick &amp; Pay 스캔 추적</strong> — 이번 달 수행한 스캔 횟수와 체험 무료 사용 여부를 기록하는 계정별 소규모 기록입니다. 계정당 월간 한도를 적용하고 설정에 남은 스캔 횟수를 표시하는 데 사용됩니다. 영수증 내용에 관한 어떤 정보도 포함하지 않습니다.</li>
+    <li><strong>친구가 직접 고르기 링크</strong> — 계산서 하나의 사본(항목, 가격, 세금, 팁, 통화, 메모), 그룹 사람들의 이름과 식별자, 결제한 사람의 이름과 결제 식별자, 각 사람이 고른 항목, 저장 후 최종 금액. 링크가 있는 사람은 누구나 읽을 수 있으며 만든 지 7일 후 자동으로 삭제됩니다(제4조 참조). 또한 계정별로 하루에 만든 링크 수를 기록합니다.</li>
     <li><strong>그룹 활동 기록</strong> — 그룹에서 수행된 모든 작업의 기록 (지출 추가, 수정, 환불 또는 삭제; 멤버 가입, 탈퇴 또는 제거). 이 데이터는 Firebase Firestore에 저장되며 <strong>90일 후 자동으로 영구 삭제</strong>됩니다. 90일이 지난 활동은 복구할 수 없습니다.</li>
     <li>그룹 지출에 대한 댓글 (내용, 표시 이름 및 시간; 그룹의 모든 멤버에게 표시됨)</li>
     <li>알림 타이머 (어느 멤버가 어느 그룹에서 언제 누구에게 알림을 보냈는지; 알림이 너무 자주 전송되지 않도록 하기 위함)</li>
@@ -2203,6 +2322,7 @@
     <li>편집 화면에서 그룹 지출의 영수증 사진을 제거하면 Firebase Storage에 있는 원본 파일도 삭제됩니다.</li>
     <li>항목별(Pick &amp; Pay) 지출을 삭제하면 지출과 함께 항목별 세부 내역도 삭제됩니다.</li>
     <li>편집 화면에서 자동 첨부된 Pick &amp; Pay 영수증 사진을 삭제하면, 로컬 사본과 다른 그룹 멤버가 볼 수 있는 Firebase Storage 의 사본이 모두 삭제됩니다.</li>
+    <li>친구가 직접 고르기 링크는 계산서 사본 및 모든 사람이 고른 항목과 함께 만든 지 7일 후 자동으로 삭제됩니다. <strong>공유 중지</strong>로 고르기를 더 일찍 끝낼 수 있지만, 데이터는 그때까지 남아 있습니다.</li>
     <li>프로필 사진을 업데이트하면 Firebase Storage의 이전 사진이 덮어쓰기됩니다. "사진 제거"를 선택하면 Firebase Storage에서 삭제됩니다. 제거 후에는 다른 멤버에게 사진이 더 이상 표시되지 않지만, 기존 기기는 다음 동기화 전까지 캐시 사본을 유지할 수 있습니다.</li>
     <li>그룹 사진의 업데이트 또는 제거도 동일한 방식으로 작동합니다. 업데이트하면 Firebase Storage의 기존 사진이 덮어쓰기되고, "사진 제거"를 선택하면 삭제됩니다. 이 작업은 그룹 관리자만 수행할 수 있습니다. 그룹 자체가 삭제될 때에도 선택한 삭제 옵션에 관계없이 그룹 사진이 Firebase Storage에서 삭제됩니다.</li>
     <li>그룹 관리자는 설정 → 데이터 및 개인정보 → 비활성 그룹에서 비활성 그룹을 직접 정리할 수 있습니다. 6개월 이상 활동이 없고 모든 채무가 정산된 그룹이 정리 대상입니다. 관리자가 삭제를 시작하면 영향을 받는 모든 그룹 멤버에게 그룹을 삭제한 관리자 이름이 포함된 푸시 알림이 전송됩니다. 관리자는 그룹을 Firebase에서 제거하기 전에 그룹 지출을 내보내거나, 로컬에 보관하거나, 전체 삭제 중에서 선택할 수 있습니다.</li>
