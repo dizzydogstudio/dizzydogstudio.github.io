@@ -319,7 +319,7 @@
 
 <!-- ========== ENGLISH ========== -->
 <div class="lang-content active" id="lang-en">
-  <div class="meta"><strong>Last Updated:</strong> 2026-12-14 &nbsp;·&nbsp; <strong>Platform:</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Last Updated:</strong> 2026-12-15 &nbsp;·&nbsp; <strong>Platform:</strong> iOS, iPadOS, macOS, web</div>
 
   <div class="contact-card">
     <div class="contact-icon">✉️</div>
@@ -459,6 +459,16 @@
       <div class="faq-answer">
         Yes. The group admin can turn on auto reminders: open the group <span class="arrow">→</span> tap the <strong>Settings</strong> tab <span class="arrow">→</span> <strong>Auto Reminders</strong> <span class="arrow">→</span> choose <strong>Weekly</strong>, <strong>Every 2 Weeks</strong> or <strong>Monthly</strong>. It's <strong>Off</strong> by default. At 10 AM in the admin's time zone, each member who still owes gets a notification saying how much they owe in that group.
         <ul style="margin:8px 0 8px 18px; padding:0;"><li>A member is reminded only if they owe more than 1 (in any currency) on expenses at least 3 days old, and only if they don't have a payment still waiting to be confirmed.</li><li>Reminders go only to the person who owes, and nothing is added to the group's activity.</li><li>Members on the web get them in their browser if they turned on notifications there. Members on an older version of the app get them once they update.</li><li>To stop getting them, turn off <strong>Payment reminders</strong> in <strong>Settings</strong> <span class="arrow">→</span> <strong>Notifications</strong>, or switch off that group under <strong>Notifications by group</strong>.</li></ul>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Can a group have a budget?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        Yes. The group admin can set one: open the group <span class="arrow">→</span> tap the <strong>Settings</strong> tab <span class="arrow">→</span> <strong>Budget</strong> <span class="arrow">→</span> enter an amount, choose a currency, and pick <strong>For the whole group</strong> (good for a trip) or <strong>Each month</strong> (good for a shared home). Everyone in the group sees a bar under <strong>Total spent</strong> showing how much has been spent, their own share, and what's left. Members on the web see it on the <strong>Balances</strong> tab.
+        <ul style="margin:8px 0 8px 18px; padding:0;"><li>Refunds count against the budget; payments between members don't.</li><li>Expenses in other currencies are converted at the rates saved when the admin last tapped <strong>Save</strong>. To update the rates, the admin opens <strong>Budget</strong> and taps <strong>Save</strong> again.</li><li><strong>Each month</strong> counts the expenses dated in the current month, using your own device's calendar. Alerts follow the admin's time zone, so near midnight at the end of a month they can differ by a few hours.</li><li>When the group has spent 80% of the budget, and again at 100%, every member gets a notification once per period. To stop getting them, turn off <strong>Group budget alerts</strong> in <strong>Settings</strong> <span class="arrow">→</span> <strong>Notifications</strong>, or switch off that group under <strong>Notifications by group</strong>.</li><li>Only the admin can change or remove the budget, and each change is added to the group's activity.</li></ul>
       </div>
     </div>
     <div class="faq-item">
@@ -873,7 +883,7 @@
 </div>
 </div>
 <div class="lang-content" id="lang-zh-hant">
-  <div class="meta"><strong>最後更新：</strong>2026-12-14 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、網頁</div>
+  <div class="meta"><strong>最後更新：</strong>2026-12-15 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、網頁</div>
 
   <div class="contact-card">
     <div class="contact-icon">✉️</div>
@@ -1013,6 +1023,16 @@
       <div class="faq-answer">
         可以。群組管理員可以開啟自動提醒：開啟群組 <span class="arrow">→</span> 點選<strong>設定</strong>分頁 <span class="arrow">→</span> <strong>自動提醒</strong> <span class="arrow">→</span> 選擇<strong>每週</strong>、<strong>每 2 週</strong>或<strong>每月</strong>。預設為<strong>關閉</strong>。每到管理員所在時區的上午 10 點，仍有欠款的成員會收到通知，告訴他們在該群組中還欠多少。
         <ul style="margin:8px 0 8px 18px; padding:0;"><li>只有在新增已滿 3 天的費用上欠款超過 1（任何幣別），而且沒有仍在等待確認的付款時，才會提醒該成員。</li><li>提醒只會傳送給欠款的人，也不會加入群組的活動記錄。</li><li>使用網頁版的成員，若已在瀏覽器中開啟通知，就會在瀏覽器中收到。使用舊版 App 的成員更新後即可收到。</li><li>若不想再收到，請在<strong>設定</strong> <span class="arrow">→</span> <strong>通知</strong>中關閉<strong>付款提醒</strong>，或在<strong>依群組設定通知</strong>中關閉該群組。</li></ul>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        群組可以設定預算嗎？
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        可以。群組管理員可以設定預算：開啟群組 <span class="arrow">→</span> 點選<strong>設定</strong>分頁 <span class="arrow">→</span> <strong>預算</strong> <span class="arrow">→</span> 輸入金額、選擇幣別，再選擇<strong>整個群組</strong>（適合旅行）或<strong>每月</strong>（適合同住的家）。群組中的每個人都會在<strong>總消費</strong>下方看到一條進度列，顯示已花了多少、自己的分攤，以及還剩多少。使用網頁版的成員可以在<strong>餘額</strong>分頁看到。
+        <ul style="margin:8px 0 8px 18px; padding:0;"><li>退款會從預算中扣除；成員之間的付款不計入。</li><li>其他幣別的費用，會按管理員上次點選<strong>儲存</strong>時保存的匯率換算。若要更新匯率，管理員可開啟<strong>預算</strong>再點選一次<strong>儲存</strong>。</li><li><strong>每月</strong>計算的是日期在本月的費用，依您自己裝置的行事曆。提醒則依管理員的時區，所以在月底午夜前後，兩者可能相差幾個小時。</li><li>群組支出達到預算的 80% 時，以及達到 100% 時，每位成員在每個期間各會收到一次通知。若不想再收到，請在<strong>設定</strong> <span class="arrow">→</span> <strong>通知</strong>中關閉<strong>群組預算提醒</strong>，或在<strong>依群組設定通知</strong>中關閉該群組。</li><li>只有管理員可以變更或移除預算，每次變更都會加入群組的活動記錄。</li></ul>
       </div>
     </div>
     <div class="faq-item">
@@ -1414,7 +1434,7 @@
 </div>
 </div>
 <div class="lang-content" id="lang-zh-hans">
-  <div class="meta"><strong>最后更新日期：</strong>2026-12-14 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、网页</div>
+  <div class="meta"><strong>最后更新日期：</strong>2026-12-15 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、网页</div>
 
   <div class="contact-card">
     <div class="contact-icon">✉️</div>
@@ -1554,6 +1574,16 @@
       <div class="faq-answer">
         可以。群组管理员可以开启自动提醒：打开群组 <span class="arrow">→</span> 轻点<strong>设置</strong>标签页 <span class="arrow">→</span> <strong>自动提醒</strong> <span class="arrow">→</span> 选择<strong>每周</strong>、<strong>每 2 周</strong>或<strong>每月</strong>。默认为<strong>关闭</strong>。每到管理员所在时区的上午 10 点，仍有欠款的成员会收到通知，告诉他们在该群组中还欠多少。
         <ul style="margin:8px 0 8px 18px; padding:0;"><li>只有在添加已满 3 天的支出上欠款超过 1（任何币种），并且没有仍在等待确认的付款时，才会提醒该成员。</li><li>提醒只会发送给欠款的人，也不会添加到群组的活动记录中。</li><li>使用网页版的成员，如果已在浏览器中开启通知，就会在浏览器中收到。使用旧版 App 的成员更新后即可收到。</li><li>如果不想再收到，请在<strong>设置</strong> <span class="arrow">→</span> <strong>通知</strong>中关闭<strong>付款提醒</strong>，或在<strong>按群组设置通知</strong>中关闭该群组。</li></ul>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        群组可以设置预算吗？
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        可以。群组管理员可以设置预算：打开群组 <span class="arrow">→</span> 轻点<strong>设置</strong>标签页 <span class="arrow">→</span> <strong>预算</strong> <span class="arrow">→</span> 输入金额、选择币种，再选择<strong>整个群组</strong>（适合旅行）或<strong>每月</strong>（适合合住的家）。群组中的每个人都会在<strong>总消费</strong>下方看到一条进度条，显示已花了多少、自己的分摊，以及还剩多少。使用网页版的成员可以在<strong>余额</strong>标签页看到。
+        <ul style="margin:8px 0 8px 18px; padding:0;"><li>退款会从预算中扣除；成员之间的付款不计入。</li><li>其他币种的支出，会按管理员上次轻点<strong>保存</strong>时保存的汇率换算。如需更新汇率，管理员可打开<strong>预算</strong>再轻点一次<strong>保存</strong>。</li><li><strong>每月</strong>统计的是日期在本月的支出，按您自己设备的日历计算。提醒则按管理员的时区，所以在月底午夜前后，两者可能相差几个小时。</li><li>群组支出达到预算的 80% 时，以及达到 100% 时，每位成员在每个周期各会收到一次通知。如果不想再收到，请在<strong>设置</strong> <span class="arrow">→</span> <strong>通知</strong>中关闭<strong>群组预算提醒</strong>，或在<strong>按群组设置通知</strong>中关闭该群组。</li><li>只有管理员可以更改或移除预算，每次更改都会添加到群组的活动记录中。</li></ul>
       </div>
     </div>
     <div class="faq-item">
@@ -1955,7 +1985,7 @@
 </div>
 </div>
 <div class="lang-content" id="lang-ja">
-  <div class="meta"><strong>最終更新日：</strong>2026-12-14 &nbsp;·&nbsp; <strong>プラットフォーム：</strong>iOS、iPadOS、macOS、Web</div>
+  <div class="meta"><strong>最終更新日：</strong>2026-12-15 &nbsp;·&nbsp; <strong>プラットフォーム：</strong>iOS、iPadOS、macOS、Web</div>
 
   <div class="contact-card">
     <div class="contact-icon">✉️</div>
@@ -2095,6 +2125,16 @@
       <div class="faq-answer">
         はい。グループ管理者は自動リマインダーをオンにできます：グループを開く <span class="arrow">→</span> <strong>設定</strong>タブをタップ <span class="arrow">→</span> <strong>自動リマインダー</strong> <span class="arrow">→</span> <strong>毎週</strong>、<strong>2 週ごと</strong>、<strong>毎月</strong>のいずれかを選びます。最初は<strong>オフ</strong>です。管理者のタイムゾーンで午前 10 時に、まだ支払いが残っているメンバーに、そのグループでいくら残っているかを知らせる通知が届きます。
         <ul style="margin:8px 0 8px 18px; padding:0;"><li>リマインドされるのは、追加から 3 日以上たった支出について（どの通貨でも）1 を超える支払いが残っていて、確認待ちの支払いがないメンバーだけです。</li><li>リマインダーは支払いが残っている本人にだけ届き、グループのアクティビティには何も追加されません。</li><li>Web 版のメンバーは、ブラウザで通知をオンにしていればブラウザで受け取れます。古いバージョンのアプリを使っているメンバーは、アップデート後に受け取れるようになります。</li><li>受け取りたくない場合は、<strong>設定</strong> <span class="arrow">→</span> <strong>通知</strong>で<strong>支払いリマインダー</strong>をオフにするか、<strong>グループ別の通知</strong>でそのグループをオフにします。</li></ul>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        グループに予算を設定できますか？
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        はい。グループ管理者が設定できます：グループを開く <span class="arrow">→</span> <strong>設定</strong>タブをタップ <span class="arrow">→</span> <strong>予算</strong> <span class="arrow">→</span> 金額を入力して通貨を選び、<strong>グループ全体</strong>（旅行向け）か<strong>毎月</strong>（同居する家向け）を選びます。グループの全員が<strong>合計支出</strong>の下にバーを見られ、使った金額、自分の分担額、残りの金額がわかります。Web 版のメンバーは<strong>残高</strong>タブで見られます。
+        <ul style="margin:8px 0 8px 18px; padding:0;"><li>返金は予算から差し引かれ、メンバー間の支払いは含まれません。</li><li>ほかの通貨の支出は、管理者が最後に<strong>保存</strong>をタップしたときに保存されたレートで換算されます。レートを更新するには、管理者が<strong>予算</strong>を開いてもう一度<strong>保存</strong>をタップします。</li><li><strong>毎月</strong>は、今月の日付の支出を、お使いの端末のカレンダーで数えます。通知は管理者のタイムゾーンに従うため、月末の深夜前後には数時間ずれることがあります。</li><li>グループの支出が予算の 80% に達したときと 100% に達したとき、各メンバーに期間ごとに 1 回ずつ通知が届きます。受け取りたくない場合は、<strong>設定</strong> <span class="arrow">→</span> <strong>通知</strong>で<strong>グループ予算の通知</strong>をオフにするか、<strong>グループ別の通知</strong>でそのグループをオフにします。</li><li>予算を変更・削除できるのは管理者だけで、変更するたびにグループのアクティビティに追加されます。</li></ul>
       </div>
     </div>
     <div class="faq-item">
@@ -2496,7 +2536,7 @@
 </div>
 </div>
 <div class="lang-content" id="lang-de">
-  <div class="meta"><strong>Zuletzt aktualisiert:</strong> 2026-12-14 &nbsp;·&nbsp; <strong>Plattform:</strong> iOS, iPadOS, macOS, Web</div>
+  <div class="meta"><strong>Zuletzt aktualisiert:</strong> 2026-12-15 &nbsp;·&nbsp; <strong>Plattform:</strong> iOS, iPadOS, macOS, Web</div>
 
   <div class="contact-card">
     <div class="contact-icon">✉️</div>
@@ -2636,6 +2676,16 @@
       <div class="faq-answer">
         Ja. Der Gruppenadmin kann automatische Erinnerungen einschalten: Öffnen Sie die Gruppe <span class="arrow">→</span> tippen Sie auf den Tab <strong>Einstellungen</strong> <span class="arrow">→</span> <strong>Automatische Erinnerungen</strong> <span class="arrow">→</span> wählen Sie <strong>Jede Woche</strong>, <strong>Alle 2 Wochen</strong> oder <strong>Jeden Monat</strong>. Standardmäßig steht die Einstellung auf <strong>Aus</strong>. Um 10 Uhr in der Zeitzone des Admins erhält jedes Mitglied, das noch etwas schuldet, eine Benachrichtigung darüber, wie viel es in dieser Gruppe noch schuldet.
         <ul style="margin:8px 0 8px 18px; padding:0;"><li>Ein Mitglied wird nur erinnert, wenn es aus Ausgaben, die mindestens 3 Tage alt sind, mehr als 1 (in einer beliebigen Währung) schuldet und keine Zahlung hat, die noch auf Bestätigung wartet.</li><li>Erinnerungen gehen nur an die Person, die schuldet, und im Aktivitätsverlauf der Gruppe wird nichts eingetragen.</li><li>Mitglieder im Web erhalten sie in ihrem Browser, wenn sie dort Benachrichtigungen eingeschaltet haben. Mitglieder mit einer älteren App-Version erhalten sie, sobald sie aktualisieren.</li><li>Wenn Sie keine mehr erhalten möchten, schalten Sie <strong>Zahlungserinnerungen</strong> unter <strong>Einstellungen</strong> <span class="arrow">→</span> <strong>Benachrichtigungen</strong> aus, oder schalten Sie die Gruppe unter <strong>Benachrichtigungen nach Gruppe</strong> aus.</li></ul>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Kann eine Gruppe ein Budget haben?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        Ja. Der Gruppenadmin kann eines festlegen: Öffnen Sie die Gruppe <span class="arrow">→</span> tippen Sie auf den Tab <strong>Einstellungen</strong> <span class="arrow">→</span> <strong>Budget</strong> <span class="arrow">→</span> geben Sie einen Betrag ein, wählen Sie eine Währung und dann <strong>Für die ganze Gruppe</strong> (ideal für eine Reise) oder <strong>Jeden Monat</strong> (ideal für einen gemeinsamen Haushalt). Alle in der Gruppe sehen unter <strong>Insgesamt ausgegeben</strong> einen Balken mit dem bisher ausgegebenen Betrag, ihrem eigenen Anteil und dem Rest. Mitglieder im Web sehen ihn auf dem Tab <strong>Salden</strong>.
+        <ul style="margin:8px 0 8px 18px; padding:0;"><li>Rückerstattungen werden vom Budget abgezogen; Zahlungen zwischen Mitgliedern zählen nicht.</li><li>Ausgaben in anderen Währungen werden zu den Kursen umgerechnet, die gespeichert wurden, als der Admin zuletzt auf <strong>Speichern</strong> getippt hat. Um die Kurse zu aktualisieren, öffnet der Admin <strong>Budget</strong> und tippt erneut auf <strong>Speichern</strong>.</li><li><strong>Jeden Monat</strong> zählt die Ausgaben mit einem Datum im aktuellen Monat, nach dem Kalender Ihres eigenen Geräts. Die Warnungen richten sich nach der Zeitzone des Admins, daher können sie um Mitternacht am Monatsende um einige Stunden abweichen.</li><li>Wenn die Gruppe 80 % des Budgets ausgegeben hat und noch einmal bei 100 %, erhält jedes Mitglied pro Zeitraum jeweils eine Benachrichtigung. Wenn Sie keine mehr erhalten möchten, schalten Sie <strong>Gruppenbudget-Warnungen</strong> unter <strong>Einstellungen</strong> <span class="arrow">→</span> <strong>Benachrichtigungen</strong> aus, oder schalten Sie die Gruppe unter <strong>Benachrichtigungen nach Gruppe</strong> aus.</li><li>Nur der Admin kann das Budget ändern oder entfernen, und jede Änderung wird im Aktivitätsverlauf der Gruppe vermerkt.</li></ul>
       </div>
     </div>
     <div class="faq-item">
@@ -3050,7 +3100,7 @@
 </div>
 </div>
 <div class="lang-content" id="lang-es">
-  <div class="meta"><strong>Última actualización:</strong> 2026-12-14 &nbsp;·&nbsp; <strong>Plataforma:</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Última actualización:</strong> 2026-12-15 &nbsp;·&nbsp; <strong>Plataforma:</strong> iOS, iPadOS, macOS, web</div>
 
   <div class="contact-card">
     <div class="contact-icon">✉️</div>
@@ -3190,6 +3240,16 @@
       <div class="faq-answer">
         Sí. El administrador del grupo puede activar los recordatorios automáticos: abra el grupo <span class="arrow">→</span> toque la pestaña <strong>Ajustes</strong> <span class="arrow">→</span> <strong>Recordatorios automáticos</strong> <span class="arrow">→</span> elija <strong>Cada semana</strong>, <strong>Cada 2 semanas</strong> o <strong>Cada mes</strong>. De forma predeterminada está <strong>Desactivado</strong>. A las 10:00 en la zona horaria del administrador, cada miembro que todavía debe recibe una notificación con lo que debe en ese grupo.
         <ul style="margin:8px 0 8px 18px; padding:0;"><li>Solo se recuerda a un miembro si debe más de 1 (en cualquier moneda) en gastos añadidos hace al menos 3 días y no tiene un pago pendiente de confirmar.</li><li>Los recordatorios solo llegan a quien debe, y no se añade nada al historial de actividad del grupo.</li><li>Los miembros que usan la web los reciben en su navegador si activaron allí las notificaciones. Los miembros con una versión anterior de la app los recibirán cuando la actualicen.</li><li>Para dejar de recibirlos, desactive <strong>Recordatorios de pago</strong> en <strong>Ajustes</strong> <span class="arrow">→</span> <strong>Notificaciones</strong>, o desactive ese grupo en <strong>Notificaciones por grupo</strong>.</li></ul>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Puede un grupo tener un presupuesto?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        Sí. El administrador del grupo puede establecer uno: abra el grupo <span class="arrow">→</span> toque la pestaña <strong>Ajustes</strong> <span class="arrow">→</span> <strong>Presupuesto</strong> <span class="arrow">→</span> introduzca un importe, elija una moneda y escoja <strong>Para todo el grupo</strong> (ideal para un viaje) o <strong>Cada mes</strong> (ideal para un hogar compartido). Todos en el grupo ven una barra bajo <strong>Total gastado</strong> con lo que se ha gastado, su propia parte y lo que queda. Los miembros que usan la web la ven en la pestaña <strong>Saldos</strong>.
+        <ul style="margin:8px 0 8px 18px; padding:0;"><li>Los reembolsos se descuentan del presupuesto; los pagos entre miembros no cuentan.</li><li>Los gastos en otras monedas se convierten con los tipos guardados la última vez que el administrador tocó <strong>Guardar</strong>. Para actualizar los tipos, el administrador abre <strong>Presupuesto</strong> y vuelve a tocar <strong>Guardar</strong>.</li><li><strong>Cada mes</strong> cuenta los gastos con fecha del mes en curso, según el calendario de su propio dispositivo. Las alertas siguen la zona horaria del administrador, por lo que cerca de la medianoche de fin de mes pueden diferir unas horas.</li><li>Cuando el grupo ha gastado el 80 % del presupuesto, y otra vez al 100 %, cada miembro recibe una notificación una vez por periodo. Para dejar de recibirlas, desactive <strong>Alertas del presupuesto del grupo</strong> en <strong>Ajustes</strong> <span class="arrow">→</span> <strong>Notificaciones</strong>, o desactive ese grupo en <strong>Notificaciones por grupo</strong>.</li><li>Solo el administrador puede cambiar o quitar el presupuesto, y cada cambio se añade a la actividad del grupo.</li></ul>
       </div>
     </div>
     <div class="faq-item">
@@ -3604,7 +3664,7 @@
 </div>
 </div>
 <div class="lang-content" id="lang-fr">
-  <div class="meta"><strong>Dernière mise à jour :</strong> 2026-12-14 &nbsp;·&nbsp; <strong>Plateforme :</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Dernière mise à jour :</strong> 2026-12-15 &nbsp;·&nbsp; <strong>Plateforme :</strong> iOS, iPadOS, macOS, web</div>
 
   <div class="contact-card">
     <div class="contact-icon">✉️</div>
@@ -3744,6 +3804,16 @@
       <div class="faq-answer">
         Oui. L'administrateur du groupe peut activer les rappels automatiques : ouvrez le groupe <span class="arrow">→</span> appuyez sur l'onglet <strong>Réglages</strong> <span class="arrow">→</span> <strong>Rappels automatiques</strong> <span class="arrow">→</span> choisissez <strong>Toutes les semaines</strong>, <strong>Toutes les 2 semaines</strong> ou <strong>Tous les mois</strong>. Par défaut, le réglage est sur <strong>Désactivé</strong>. À 10 h dans le fuseau horaire de l'administrateur, chaque membre qui doit encore de l'argent reçoit une notification indiquant combien il doit dans ce groupe.
         <ul style="margin:8px 0 8px 18px; padding:0;"><li>Un membre n'est relancé que s'il doit plus de 1 (dans n'importe quelle devise) sur des dépenses ajoutées depuis au moins 3 jours, et s'il n'a pas de paiement encore en attente de confirmation.</li><li>Les rappels ne sont envoyés qu'à la personne qui doit, et rien n'est ajouté à l'historique d'activité du groupe.</li><li>Les membres qui utilisent le web les reçoivent dans leur navigateur s'ils y ont activé les notifications. Les membres qui ont une ancienne version de l'app les recevront après la mise à jour.</li><li>Pour ne plus les recevoir, désactivez <strong>Rappels de paiement</strong> dans <strong>Réglages</strong> <span class="arrow">→</span> <strong>Notifications</strong>, ou désactivez ce groupe sous <strong>Notifications par groupe</strong>.</li></ul>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Un groupe peut-il avoir un budget ?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        Oui. L'administrateur du groupe peut en définir un : ouvrez le groupe <span class="arrow">→</span> appuyez sur l'onglet <strong>Réglages</strong> <span class="arrow">→</span> <strong>Budget</strong> <span class="arrow">→</span> saisissez un montant, choisissez une devise, puis <strong>Pour tout le groupe</strong> (idéal pour un voyage) ou <strong>Chaque mois</strong> (idéal pour un logement partagé). Tous les membres du groupe voient sous <strong>Total dépensé</strong> une barre indiquant ce qui a été dépensé, leur propre part et ce qui reste. Les membres sur le web la voient dans l'onglet <strong>Soldes</strong>.
+        <ul style="margin:8px 0 8px 18px; padding:0;"><li>Les remboursements sont déduits du budget ; les paiements entre membres ne comptent pas.</li><li>Les dépenses dans d'autres devises sont converties aux taux enregistrés la dernière fois que l'administrateur a appuyé sur <strong>Enregistrer</strong>. Pour mettre à jour les taux, l'administrateur ouvre <strong>Budget</strong> et appuie de nouveau sur <strong>Enregistrer</strong>.</li><li><strong>Chaque mois</strong> compte les dépenses datées du mois en cours, selon le calendrier de votre propre appareil. Les alertes suivent le fuseau horaire de l'administrateur : autour de minuit en fin de mois, elles peuvent donc différer de quelques heures.</li><li>Lorsque le groupe a dépensé 80 % du budget, puis à 100 %, chaque membre reçoit une notification une fois par période. Pour ne plus les recevoir, désactivez <strong>Alertes de budget du groupe</strong> dans <strong>Réglages</strong> <span class="arrow">→</span> <strong>Notifications</strong>, ou désactivez ce groupe sous <strong>Notifications par groupe</strong>.</li><li>Seul l'administrateur peut modifier ou retirer le budget, et chaque modification est ajoutée à l'activité du groupe.</li></ul>
       </div>
     </div>
     <div class="faq-item">
@@ -4159,7 +4229,7 @@
 </div>
 <!-- ========== KOREAN ========== -->
 <div class="lang-content" id="lang-ko">
-  <div class="meta"><strong>최종 업데이트:</strong> 2026-12-14 &nbsp;·&nbsp; <strong>플랫폼:</strong> iOS, iPadOS, macOS, 웹</div>
+  <div class="meta"><strong>최종 업데이트:</strong> 2026-12-15 &nbsp;·&nbsp; <strong>플랫폼:</strong> iOS, iPadOS, macOS, 웹</div>
 
   <div class="contact-card">
     <div class="contact-icon">✉️</div>
@@ -4221,6 +4291,16 @@
       <div class="faq-answer">
         네. 그룹 관리자가 자동 알림을 켤 수 있습니다: 그룹을 열어주세요 <span class="arrow">→</span> <strong>설정</strong> 탭 <span class="arrow">→</span> <strong>자동 알림</strong> <span class="arrow">→</span> <strong>매주</strong>, <strong>2주마다</strong>, <strong>매월</strong> 중에서 고르세요. 기본값은 <strong>꺼짐</strong>입니다. 관리자 시간대 기준 오전 10시에, 아직 갚을 돈이 남은 멤버는 그 그룹에서 얼마를 갚아야 하는지 알려 주는 알림을 받습니다.
         <ul style="margin:8px 0 8px 18px; padding:0;"><li>추가된 지 3일 이상 지난 지출에 대해 (어느 통화든) 1을 넘게 갚아야 하고, 확인을 기다리는 결제가 없는 멤버에게만 알림이 갑니다.</li><li>알림은 갚아야 하는 사람에게만 가며, 그룹 활동 기록에는 아무것도 추가되지 않습니다.</li><li>웹에서 사용하는 멤버는 브라우저에서 알림을 켰다면 브라우저로 받습니다. 이전 버전의 앱을 쓰는 멤버는 업데이트하면 받을 수 있습니다.</li><li>더 이상 받고 싶지 않다면 <strong>설정</strong> <span class="arrow">→</span> <strong>알림</strong>에서 <strong>결제 알림</strong>을 끄거나, <strong>그룹별 알림</strong>에서 해당 그룹을 끄세요.</li></ul>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        그룹에 예산을 정할 수 있나요?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        네. 그룹 관리자가 정할 수 있습니다: 그룹을 열어주세요 <span class="arrow">→</span> <strong>설정</strong> 탭 <span class="arrow">→</span> <strong>예산</strong> <span class="arrow">→</span> 금액을 입력하고 통화를 고른 뒤, <strong>그룹 전체</strong>(여행에 적합) 또는 <strong>매월</strong>(함께 사는 집에 적합)을 고르세요. 그룹의 모든 사람이 <strong>총 지출</strong> 아래에서 지금까지 쓴 금액, 자신의 분담액, 남은 금액을 보여 주는 막대를 볼 수 있습니다. 웹에서 사용하는 멤버는 <strong>잔액</strong> 탭에서 볼 수 있습니다.
+        <ul style="margin:8px 0 8px 18px; padding:0;"><li>환불은 예산에서 차감되고, 멤버 간 결제는 포함되지 않습니다.</li><li>다른 통화로 된 지출은 관리자가 마지막으로 <strong>저장</strong>을 탭했을 때 저장된 환율로 환산됩니다. 환율을 업데이트하려면 관리자가 <strong>예산</strong>을 열고 <strong>저장</strong>을 다시 탭하면 됩니다.</li><li><strong>매월</strong>은 이번 달 날짜의 지출을 내 기기의 달력 기준으로 셉니다. 알림은 관리자의 시간대를 따르므로, 월말 자정 무렵에는 몇 시간 차이가 날 수 있습니다.</li><li>그룹이 예산의 80%를 썼을 때, 그리고 100%에 도달했을 때, 각 멤버는 기간마다 한 번씩 알림을 받습니다. 더 이상 받고 싶지 않다면 <strong>설정</strong> <span class="arrow">→</span> <strong>알림</strong>에서 <strong>그룹 예산 알림</strong>을 끄거나, <strong>그룹별 알림</strong>에서 해당 그룹을 끄세요.</li><li>예산은 관리자만 변경하거나 삭제할 수 있으며, 변경할 때마다 그룹 활동 기록에 추가됩니다.</li></ul>
       </div>
     </div>
     <div class="faq-item">
