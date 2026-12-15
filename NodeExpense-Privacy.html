@@ -408,7 +408,7 @@
       <tr><td><strong>Firebase Storage</strong></td><td>Receipt photos for group expenses, profile photos and group photos (compressed JPEG; who can see each is described in section 9.2)</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>Anonymous user identification in the app, so subscriptions continue without a sign-in or account, and so a new device set up from your backup continues as the same member; on the web companion, sign-in with a Google account or an email link</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Optional sign-in to the web companion with your Google account (email address, name and profile picture)</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Background tasks including group deletion, push notification delivery, adding and claiming people added by name, creating and ending Let Friends Pick links and saving friends' picks, checking App Store purchases for group access, and linking devices signed in with Apple</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Background tasks including group deletion, push notification delivery, sending the automatic payment reminders a group admin turns on, adding and claiming people added by name, creating and ending Let Friends Pick links and saving friends' picks, checking App Store purchases for group access, and linking devices signed in with Apple</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Push notifications for group activity, in the app and, if you turn them on, in your web browser</td></tr>
       <tr><td><strong>Google Gemini API (via Firebase AI Logic)</strong></td><td>AI-powered OCR and line-item extraction from receipt photos scanned via Pick &amp; Pay (PRO subscription feature)</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>Remote feature configuration (e.g., per-account monthly scan caps) without requiring an app update</td></tr>
@@ -524,6 +524,7 @@
     <li><strong>Group activity history</strong> — a record of every action performed in the group (expenses added, edited, refunded, or deleted; members who joined, left, or were removed). This data is stored in Firebase Firestore and is <strong>automatically and permanently deleted after 90 days</strong>. Activity older than 90 days cannot be recovered.</li>
     <li>Comments on group expenses (the text, your display name and the time; visible to all members of the group)</li>
     <li>Payment reminder timers (which member reminded whom, in which group, and when, so reminders can't be sent too often)</li>
+    <li><strong>Auto reminders</strong> — if a group admin turns them on: how often they go out, and who changed the setting and when (members of the group can see these). Kept on our servers only and never shown to anyone: the admin's time zone (so reminders go out at 10 AM their time), when the next check is due, and the last check's result (which members owed how much), so the group's expenses don't have to be read every day. For each member, when they last got an auto reminder. The setting, the time zone and the stored result are deleted when the admin turns auto reminders off; everything is deleted with the group.</li>
   </ul>
   <div class="highlight-box">Payment handles are <strong>public identifiers only</strong> (e.g., your <code>@venmo</code> or <code>$cashtag</code>, the phone number you choose to use for Apple Cash or Zelle, an email address you use for Zelle, or your LINE or WeChat ID), provided by you so group members can tap to open the Venmo, Cash App, or PayPal app — or Messages, for Apple Cash — and pay you directly. Zelle, LINE and WeChat open nothing: those details are shown to group members to copy, and the payment happens in an app you both already use. These handles are <strong>not</strong> payment credentials, bank details, or account numbers, and no money flows through Node Expense — all payments happen inside the third-party app you choose to open.</div>
 
@@ -543,7 +544,7 @@
   <ul>
     <li>Delete individual or all personal expenses from within Node Expense</li>
     <li>Delete individual income entries from within Node Expense; deleting a recurring income stops it repeating, and income already logged stays until you delete it</li>
-    <li>Leave or request deletion of a group — group data is removed from Firebase when all members agree. The group's expenses, settlements, activity history, comments and reminder timers are deleted from our servers immediately (except expenses you chose to keep, described below). For 90 days afterwards we retain only a small deletion record, so that devices which were offline at the time can learn the group was deleted and clean up their local copy; it holds the group name, the member list (display names, identifiers, any payment handles and profile photo links), and who deleted it and when. That record is automatically and permanently deleted after 90 days.</li>
+    <li>Leave or request deletion of a group — group data is removed from Firebase when all members agree. The group's expenses, settlements, activity history, comments, reminder timers and auto-reminder settings are deleted from our servers immediately (except expenses you chose to keep, described below). For 90 days afterwards we retain only a small deletion record, so that devices which were offline at the time can learn the group was deleted and clean up their local copy; it holds the group name, the member list (display names, identifiers, any payment handles and profile photo links), and who deleted it and when. That record is automatically and permanently deleted after 90 days.</li>
     <li>Any member can rename or remove a person added by name, as long as no expense, share or payment names them. When someone claims a person added by name, their own account takes that person's place in the group's expenses and payments, and the name-only entry is removed.</li>
     <li>Group expenses marked as 'keep on deletion' remain on your device locally; they are not re-uploaded</li>
     <li>When a group is deleted with 'remove records' selected, every receipt photo for that group is also deleted from Firebase Storage. When 'keep records' is chosen, the photos remain in Firebase Storage so original members can still view them on their own devices.</li>
@@ -661,7 +662,7 @@
       <tr><td><strong>Firebase Storage</strong></td><td>群組費用的收據照片、使用者個人頭像與群組頭像的儲存（壓縮 JPEG；各自的可見對象請參閱第 9.2 節）</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>App 中的匿名用戶識別，讓訂閱無需登入或帳戶即可延續，並讓以您的備份設定的新裝置以同一位成員的身分繼續使用；網頁版則以 Google 帳戶或電子郵件連結登入</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>以 Google 帳戶選擇性登入網頁版（電子郵件地址、姓名與頭像）</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>背景工作，包括群組刪除、推播通知傳送、新增與認領以名字新增的成員、建立與結束「讓朋友自己選」連結並儲存朋友的選擇、驗證 App Store 購買以判斷群組權限，以及連結透過 Apple 登入的裝置</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>背景工作，包括群組刪除、推播通知傳送、傳送群組管理員開啟的自動付款提醒、新增與認領以名字新增的成員、建立與結束「讓朋友自己選」連結並儲存朋友的選擇、驗證 App Store 購買以判斷群組權限，以及連結透過 Apple 登入的裝置</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>群組活動的推播通知：在 App 中，以及在您開啟通知的網頁瀏覽器中</td></tr>
       <tr><td><strong>Google Gemini API（透過 Firebase AI Logic）</strong></td><td>透過 Pick &amp; Pay 掃描收據照片進行 AI 驅動的 OCR 與逐項提取（PRO 訂閱功能）</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>無需更新應用程式即可遠端配置功能參數（例如每帳戶每月掃描上限）</td></tr>
@@ -777,6 +778,7 @@
     <li><strong>群組活動記錄</strong>——群組內所有操作的記錄（費用的新增、編輯、退款或刪除；成員的加入、離開或移除）。此資料儲存於 Firebase Firestore，並於 <strong>90 天後自動永久刪除</strong>。超過 90 天的活動記錄無法復原。</li>
     <li>群組費用的留言（內容、您的顯示名稱及時間；群組內所有成員皆可看到）</li>
     <li>付款提醒計時器（哪位成員在哪個群組、於何時提醒了誰，用以避免過於頻繁地發送提醒）</li>
+    <li><strong>自動提醒</strong>——若群組管理員開啟此功能：提醒的頻率，以及由誰、於何時變更設定（群組成員可以看到）。僅保存在我們的伺服器上、不會向任何人顯示的資料：管理員的時區（讓提醒在其當地時間上午 10 點送出）、下次檢查的時間，以及上次檢查的結果（哪些成員欠多少），如此就不必每天重新讀取群組的費用。另外還有每位成員上次收到自動提醒的時間。管理員關閉自動提醒時，設定、時區與保存的結果會被刪除；群組刪除時，所有相關資料一併刪除。</li>
   </ul>
   <div class="highlight-box">付款帳號僅為<strong>公開識別資訊</strong>（例如您的 <code>@venmo</code>、<code>$cashtag</code>，您選擇用於 Apple Cash 或 Zelle 的電話號碼，用於 Zelle 的電子郵件，或您的 LINE ID 與微信號），由您提供，讓群組成員可點擊直接開啟 Venmo、Cash App 或 PayPal 應用程式（Apple Cash 則開啟「訊息」）向您付款。Zelle、LINE 與微信不會開啟任何程式：這些資訊僅顯示給群組成員複製，付款在雙方原本就使用的 App 中完成。這些帳號<strong>並非</strong>付款憑證、銀行資訊或帳號密碼，也沒有任何款項透過 Node Expense 轉移——所有付款皆在您所選擇開啟的第三方應用程式中完成。</div>
 
@@ -796,7 +798,7 @@
   <ul>
     <li>在 Node Expense 中刪除個別或全部個人費用</li>
     <li>在 Node Expense 中刪除個別收入；刪除週期性收入會停止重複，已記錄的收入會保留，直到您刪除為止</li>
-    <li>離開或請求刪除群組 — 當所有成員同意後，群組資料將從 Firebase 移除。群組的費用、結算、活動記錄、留言與提醒計時器會立即從我們的伺服器刪除（您選擇保留的費用除外，詳見下方）。之後我們僅保留一筆小型的刪除記錄 90 天，讓當時離線的裝置得知該群組已被刪除並清理本機副本；該記錄包含群組名稱、成員清單（顯示名稱、識別碼、任何付款帳號與個人頭像連結），以及由誰在何時刪除。該記錄會在 90 天後自動且永久刪除。</li>
+    <li>離開或請求刪除群組 — 當所有成員同意後，群組資料將從 Firebase 移除。群組的費用、結算、活動記錄、留言、提醒計時器與自動提醒設定會立即從我們的伺服器刪除（您選擇保留的費用除外，詳見下方）。之後我們僅保留一筆小型的刪除記錄 90 天，讓當時離線的裝置得知該群組已被刪除並清理本機副本；該記錄包含群組名稱、成員清單（顯示名稱、識別碼、任何付款帳號與個人頭像連結），以及由誰在何時刪除。該記錄會在 90 天後自動且永久刪除。</li>
     <li>任何成員都可以重新命名或移除以名字新增的人員，前提是沒有任何費用、分攤或付款涉及該人員。當有人認領以名字新增的人員時，其本人的帳號會取代該人員在群組費用與付款中的位置，該僅有名字的項目也會被移除。</li>
     <li>標示為「刪除時保留」的群組費用將保留於您的裝置裡；這些資料不會被重新上傳</li>
     <li>當刪除群組時若選擇「移除記錄」，該群組的所有收據照片也會從 Firebase Storage 中刪除。若選擇「保留記錄」，照片將保留於 Firebase Storage 中，原群組成員仍可在自己的裝置上檢視。</li>
@@ -914,7 +916,7 @@
       <tr><td><strong>Firebase Storage</strong></td><td>群组支出的收据照片、用户个人头像与群组头像的存储（压缩 JPEG；各自的可见范围请参阅第 9.2 节）</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>App 中的匿名用户识别，使订阅无需登录或账户即可延续，并让用您的备份设置的新设备以同一位成员的身份继续使用；网页版则使用 Google 账户或电子邮件链接登录</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>使用 Google 账户选择性登录网页版（电子邮件地址、姓名和头像）</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>后台任务，包括群组删除、推送通知发送、添加和认领按名字添加的成员、创建和结束“让朋友自己选”链接并保存朋友的选择、验证 App Store 购买以判断群组权限，以及关联通过 Apple 登录的设备</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>后台任务，包括群组删除、推送通知发送、发送群组管理员开启的自动付款提醒、添加和认领按名字添加的成员、创建和结束“让朋友自己选”链接并保存朋友的选择、验证 App Store 购买以判断群组权限，以及关联通过 Apple 登录的设备</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>群组活动的推送通知：在 App 中，以及在您开启通知的网页浏览器中</td></tr>
       <tr><td><strong>Google Gemini API（通过 Firebase AI Logic）</strong></td><td>通过 Pick &amp; Pay 扫描收据照片进行 AI 驱动的 OCR 和逐项提取（PRO 订阅功能）</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>无需更新应用即可远程配置功能参数（例如每账户每月扫描上限）</td></tr>
@@ -1030,6 +1032,7 @@
     <li><strong>群组活动记录</strong>——群组内所有操作的记录（支出的添加、编辑、退款或删除；成员的加入、离开或移除）。此数据存储于 Firebase Firestore，并于 <strong>90 天后自动永久删除</strong>。超过 90 天的活动记录无法恢复。</li>
     <li>群组支出的留言（内容、您的显示名称及时间；群组内所有成员均可看到）</li>
     <li>付款提醒计时器（哪位成员在哪个群组、于何时提醒了谁，用于避免过于频繁地发送提醒）</li>
+    <li><strong>自动提醒</strong>——若群组管理员开启此功能：提醒的频率，以及由谁、于何时更改设置（群组成员可以看到）。仅保存在我们的服务器上、不会向任何人显示的数据：管理员的时区（让提醒在其当地时间上午 10 点发出）、下次检查的时间，以及上次检查的结果（哪些成员欠多少），这样就不必每天重新读取群组的支出。另外还有每位成员上次收到自动提醒的时间。管理员关闭自动提醒时，设置、时区和保存的结果会被删除；群组删除时，所有相关数据一并删除。</li>
   </ul>
   <div class="highlight-box">付款账号<strong>仅为公开识别信息</strong>（例如您的 <code>@venmo</code>、<code>$cashtag</code>，您选择用于 Apple Cash 或 Zelle 的电话号码，用于 Zelle 的邮箱，或您的 LINE ID 与微信号），由您提供，以便群组成员可点击直接打开 Venmo、Cash App 或 PayPal 应用（Apple Cash 则打开「信息」）向您付款。Zelle、LINE 与微信不会打开任何应用：这些信息仅显示给群组成员复制，付款在双方原本就使用的 App 中完成。这些账号<strong>不是</strong>支付凭证、银行信息或账号密码，也没有任何资金通过 Node Expense 流转——所有付款均在您所选择打开的第三方应用中完成。</div>
 
@@ -1049,7 +1052,7 @@
   <ul>
     <li>在 Node Expense 内删除单个或所有个人支出</li>
     <li>在 Node Expense 内删除单笔收入；删除周期性收入会停止重复，已记录的收入会保留，直到您将其删除</li>
-    <li>退出或申请删除群组——当所有成员同意时，群组数据将从 Firebase 中移除。群组的支出、结算、活动记录、留言和提醒计时器会立即从我们的服务器删除（您选择保留的支出除外，详见下方）。之后我们仅保留一条小型删除记录 90 天，让当时离线的设备得知该群组已被删除并清理本机副本；该记录包含群组名称、成员列表（显示名称、标识符、任何付款账号和头像链接），以及由谁在何时删除。该记录将在 90 天后自动且永久删除。</li>
+    <li>退出或申请删除群组——当所有成员同意时，群组数据将从 Firebase 中移除。群组的支出、结算、活动记录、留言、提醒计时器和自动提醒设置会立即从我们的服务器删除（您选择保留的支出除外，详见下方）。之后我们仅保留一条小型删除记录 90 天，让当时离线的设备得知该群组已被删除并清理本机副本；该记录包含群组名称、成员列表（显示名称、标识符、任何付款账号和头像链接），以及由谁在何时删除。该记录将在 90 天后自动且永久删除。</li>
     <li>任何成员都可以重命名或移除按名字添加的人员，前提是没有任何支出、分摊或付款涉及该人员。当有人认领按名字添加的人员时，其本人的账户会取代该人员在群组支出和付款中的位置，该仅有名字的条目也会被移除。</li>
     <li>标记为"删除时保留"的群组支出将保留在您的设备里；它们不会被重新上传</li>
     <li>当删除群组时若选择"移除记录"，该群组的所有收据照片也会从 Firebase Storage 中删除。若选择"保留记录"，照片将保留在 Firebase Storage 中，原群组成员仍可在自己的设备上查看。</li>
@@ -1167,7 +1170,7 @@
       <tr><td><strong>Firebase Storage</strong></td><td>グループ支出のレシート写真、ユーザープロフィール写真、グループ写真の保存（圧縮 JPEG。それぞれを閲覧できる人は第 9.2 条をご参照ください）</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>アプリでは、サインインやアカウントなしでサブスクリプションを継続し、バックアップから設定した新しいデバイスを同じメンバーとして引き継ぐための匿名ユーザー識別。Web 版では、Google アカウントまたはメールのリンクによるサインイン</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Google アカウントによる Web 版への任意のサインイン（メールアドレス、氏名、プロフィール写真）</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>グループ削除、プッシュ通知配信、名前だけで追加された人の追加と引き継ぎ、「友達に選んでもらう」リンクの作成・終了と友達の選択の保存、グループの利用権限のための App Store 購入の確認、Apple でサインインしたデバイスの連携を含むバックグラウンドタスク</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>グループ削除、プッシュ通知配信、グループ管理者がオンにした自動の支払いリマインダーの送信、名前だけで追加された人の追加と引き継ぎ、「友達に選んでもらう」リンクの作成・終了と友達の選択の保存、グループの利用権限のための App Store 購入の確認、Apple でサインインしたデバイスの連携を含むバックグラウンドタスク</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>グループアクティビティのプッシュ通知（アプリ内、および通知をオンにした Web ブラウザ）</td></tr>
       <tr><td><strong>Google Gemini API（Firebase AI Logic 経由）</strong></td><td>Pick &amp; Pay でスキャンしたレシート写真の AI による OCR とアイテム抽出（PRO サブスクリプション機能）</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>アプリの更新を必要としない機能設定のリモート構成（例: アカウントごとの月間スキャン上限）</td></tr>
@@ -1283,6 +1286,7 @@
     <li><strong>グループアクティビティ履歴</strong>——グループ内で行われたすべての操作の記録（支出の追加・編集・返金・削除、メンバーの参加・退出・除名）。このデータは Firebase Firestore に保存され、<strong>90日後に自動的かつ永続的に削除</strong>されます。90日以上前のアクティビティは復元できません。</li>
     <li>グループ支出へのコメント（本文、表示名、日時。グループのすべてのメンバーが閲覧できます）</li>
     <li>リマインダータイマー（どのメンバーが、どのグループで、いつ、誰にリマインドしたか。リマインダーが頻繁に送られすぎないようにするためのものです）</li>
+    <li><strong>自動リマインダー</strong>——グループ管理者がオンにした場合：送信の頻度と、設定を変更した人と日時（グループのメンバーが見られます）。当社のサーバーにのみ保存され、誰にも表示されないもの：管理者のタイムゾーン（管理者の現地時間の午前 10 時に送るため）、次回のチェック時刻、前回のチェック結果（どのメンバーにいくら支払いが残っていたか）。これにより、グループの支出を毎日読み直す必要がなくなります。また、各メンバーが最後に自動リマインダーを受け取った日時。管理者が自動リマインダーをオフにすると、設定・タイムゾーン・保存された結果は削除され、グループを削除するとすべて削除されます。</li>
   </ul>
   <div class="highlight-box">支払いハンドルは<strong>公開されている識別情報のみ</strong>（例：<code>@venmo</code>、<code>$cashtag</code>、Apple Cash や Zelle に使用する電話番号、Zelle に使用するメールアドレス、LINE ID、WeChat ID）で、グループメンバーがタップして Venmo、Cash App、PayPal アプリ（Apple Cash の場合はメッセージ）を直接開いてお客様へ送金できるようにするためにお客様自身が提供する情報です。Zelle、LINE、WeChat は何も開きません。これらの情報はグループメンバーがコピーできるよう表示されるだけで、送金はお互いが既に使っているアプリ内で行われます。これらのハンドルは支払い認証情報、銀行情報、口座番号<strong>ではありません</strong>。また、Node Expense を経由して送金が行われることはなく、すべての支払いはお客様が選択して開いた第三者アプリ内で完結します。</div>
 
@@ -1302,7 +1306,7 @@
   <ul>
     <li>Node Expense 内で個別または全ての個人支出を削除</li>
     <li>Node Expense 内で個別の収入を削除。定期収入を削除すると繰り返しが止まり、記録済みの収入は削除するまで残ります</li>
-    <li>グループを退出または削除リクエスト — 全メンバーが同意した場合、グループデータは Firebase から削除されます。グループの支出、精算、アクティビティ履歴、コメント、リマインダータイマーは、当社のサーバーから直ちに削除されます（お客様が保持を選択した支出を除きます。詳細は下記）。その後 90 日間は、削除時にオフラインだった端末がグループの削除を認識してローカルのコピーを整理できるよう、小さな削除記録のみを保持します。この記録には、グループ名、メンバー一覧（表示名、識別子、登録された送金アカウント、プロフィール写真のリンク）、および削除者と削除日時が含まれます。この記録は 90 日後に自動的かつ完全に削除されます。</li>
+    <li>グループを退出または削除リクエスト — 全メンバーが同意した場合、グループデータは Firebase から削除されます。グループの支出、精算、アクティビティ履歴、コメント、リマインダータイマー、自動リマインダーの設定は、当社のサーバーから直ちに削除されます（お客様が保持を選択した支出を除きます。詳細は下記）。その後 90 日間は、削除時にオフラインだった端末がグループの削除を認識してローカルのコピーを整理できるよう、小さな削除記録のみを保持します。この記録には、グループ名、メンバー一覧（表示名、識別子、登録された送金アカウント、プロフィール写真のリンク）、および削除者と削除日時が含まれます。この記録は 90 日後に自動的かつ完全に削除されます。</li>
     <li>名前だけで追加された人は、その人が関わる支出、分担、支払いがない限り、どのメンバーでも名前の変更や削除ができます。名前だけで追加された人を誰かが引き継ぐと、その人自身のアカウントがグループの支出と支払いでその人の位置を引き継ぎ、名前だけの項目は削除されます。</li>
     <li>「削除時に保持」としてマークされたグループ支出はデバイスのローカルに残ります。再アップロードされることはありません</li>
     <li>グループ削除時に「記録を削除」を選択した場合、そのグループのすべてのレシート写真も Firebase Storage から削除されます。「記録を保持」を選択した場合、写真は Firebase Storage に残り、元のメンバーは引き続き自分のデバイスで閲覧できます。</li>
@@ -1420,7 +1424,7 @@
       <tr><td><strong>Firebase Storage</strong></td><td>Speicherung von Belegfotos für Gruppenausgaben, Profilfotos der Nutzer und Gruppenfotos (komprimiertes JPEG; wer welches Foto sehen kann, steht in Abschnitt 9.2)</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>Anonyme Nutzererkennung in der App, damit Abonnements ohne Anmeldung oder Konto fortbestehen und ein neues Gerät, das aus Ihrem Backup eingerichtet wurde, als dasselbe Mitglied weitermacht; in der Web-Version Anmeldung mit einem Google-Konto oder einem E-Mail-Link</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Optionale Anmeldung bei der Web-Version mit Ihrem Google-Konto (E-Mail-Adresse, Name und Profilfoto)</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Hintergrundaufgaben einschließlich Gruppenlöschung, Push-Benachrichtigungsversand, Hinzufügen und Übernehmen per Name hinzugefügter Personen, Erstellen und Beenden von „Freunde wählen lassen“-Links und Speichern der Auswahl der Freunde, Prüfung von App-Store-Käufen für den Gruppenzugang sowie Verknüpfung von Geräten, die mit Apple angemeldet sind</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Hintergrundaufgaben einschließlich Gruppenlöschung, Push-Benachrichtigungsversand, Versand der automatischen Zahlungserinnerungen, die ein Gruppenadmin einschaltet, Hinzufügen und Übernehmen per Name hinzugefügter Personen, Erstellen und Beenden von „Freunde wählen lassen“-Links und Speichern der Auswahl der Freunde, Prüfung von App-Store-Käufen für den Gruppenzugang sowie Verknüpfung von Geräten, die mit Apple angemeldet sind</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Push-Benachrichtigungen für Gruppenaktivitäten, in der App und – wenn Sie sie einschalten – in Ihrem Webbrowser</td></tr>
       <tr><td><strong>Google Gemini API (über Firebase AI Logic)</strong></td><td>KI-gestützte OCR und Positionsextraktion aus Belegfotos, die über Pick &amp; Pay gescannt werden (PRO-Abonnementfunktion)</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>Remote-Konfiguration von Funktionsparametern (z. B. monatliche Scan-Limits pro Konto) ohne App-Update</td></tr>
@@ -1536,6 +1540,7 @@
     <li><strong>Gruppenaktivitätsverlauf</strong> — eine Aufzeichnung aller in der Gruppe durchgeführten Aktionen (Ausgaben hinzugefügt, bearbeitet, erstattet oder gelöscht; Mitglieder beigetreten, ausgetreten oder entfernt). Diese Daten werden in Firebase Firestore gespeichert und nach <strong>90 Tagen automatisch und dauerhaft gelöscht</strong>. Aktivitäten, die älter als 90 Tage sind, können nicht wiederhergestellt werden.</li>
     <li>Kommentare zu Gruppenausgaben (Text, Ihr Anzeigename und Zeitpunkt; für alle Mitglieder der Gruppe sichtbar)</li>
     <li>Erinnerungs-Timer für Zahlungen (welches Mitglied wen in welcher Gruppe wann erinnert hat, damit Erinnerungen nicht zu oft gesendet werden)</li>
+    <li><strong>Automatische Erinnerungen</strong> — wenn ein Gruppenadmin sie einschaltet: wie oft sie gesendet werden sowie wer die Einstellung wann geändert hat (für die Mitglieder der Gruppe sichtbar). Nur auf unseren Servern gespeichert und niemandem angezeigt: die Zeitzone des Admins (damit Erinnerungen um 10 Uhr seiner Ortszeit gesendet werden), wann die nächste Prüfung fällig ist und das Ergebnis der letzten Prüfung (welche Mitglieder wie viel schuldeten), damit die Ausgaben der Gruppe nicht jeden Tag gelesen werden müssen. Für jedes Mitglied, wann es zuletzt eine automatische Erinnerung erhalten hat. Die Einstellung, die Zeitzone und das gespeicherte Ergebnis werden gelöscht, wenn der Admin die automatischen Erinnerungen ausschaltet; alles wird mit der Gruppe gelöscht.</li>
   </ul>
   <div class="highlight-box">Zahlungshandles sind <strong>ausschließlich öffentliche Kennungen</strong> (z. B. Ihr <code>@venmo</code> oder <code>$cashtag</code>, die Telefonnummer, die Sie für Apple Cash oder Zelle verwenden, eine E-Mail-Adresse für Zelle oder Ihre LINE- bzw. WeChat-ID), die Sie bereitstellen, damit Gruppenmitglieder tippen können, um die Venmo-, Cash App- oder PayPal-App — bei Apple Cash die App Nachrichten — zu öffnen und Sie direkt zu bezahlen. Zelle, LINE und WeChat öffnen nichts: Diese Angaben werden Gruppenmitgliedern nur zum Kopieren angezeigt, und die Zahlung erfolgt in einer App, die Sie beide ohnehin nutzen. Diese Handles sind <strong>keine</strong> Zahlungsdaten, Bankdaten oder Kontonummern, und kein Geld fließt über Node Expense — alle Zahlungen erfolgen innerhalb der Drittanbieter-App, die Sie öffnen.</div>
 
@@ -1555,7 +1560,7 @@
   <ul>
     <li>Einzelne oder alle persönlichen Ausgaben innerhalb von Node Expense löschen</li>
     <li>Einzelne Einnahmen innerhalb von Node Expense löschen; wenn Sie eine wiederkehrende Einnahme löschen, endet die Wiederholung, und bereits erfasste Einnahmen bleiben erhalten, bis Sie sie löschen</li>
-    <li>Eine Gruppe verlassen oder deren Löschung beantragen — Gruppendaten werden aus Firebase entfernt, wenn alle Mitglieder zustimmen. Ausgaben, Abrechnungen, Aktivitätsverlauf, Kommentare und Erinnerungs-Timer der Gruppe werden sofort von unseren Servern gelöscht (ausgenommen Ausgaben, die Sie behalten möchten, siehe unten). Danach bewahren wir 90 Tage lang lediglich einen kleinen Löschvermerk auf, damit Geräte, die zu diesem Zeitpunkt offline waren, die Löschung erkennen und ihre lokale Kopie bereinigen können; er enthält den Gruppennamen, die Mitgliederliste (Anzeigenamen, Kennungen, etwaige Zahlungs-Handles und Links zu Profilfotos) sowie wer die Gruppe wann gelöscht hat. Dieser Vermerk wird nach 90 Tagen automatisch und dauerhaft gelöscht.</li>
+    <li>Eine Gruppe verlassen oder deren Löschung beantragen — Gruppendaten werden aus Firebase entfernt, wenn alle Mitglieder zustimmen. Ausgaben, Abrechnungen, Aktivitätsverlauf, Kommentare, Erinnerungs-Timer und Einstellungen für automatische Erinnerungen der Gruppe werden sofort von unseren Servern gelöscht (ausgenommen Ausgaben, die Sie behalten möchten, siehe unten). Danach bewahren wir 90 Tage lang lediglich einen kleinen Löschvermerk auf, damit Geräte, die zu diesem Zeitpunkt offline waren, die Löschung erkennen und ihre lokale Kopie bereinigen können; er enthält den Gruppennamen, die Mitgliederliste (Anzeigenamen, Kennungen, etwaige Zahlungs-Handles und Links zu Profilfotos) sowie wer die Gruppe wann gelöscht hat. Dieser Vermerk wird nach 90 Tagen automatisch und dauerhaft gelöscht.</li>
     <li>Jedes Mitglied kann eine per Name hinzugefügte Person umbenennen oder entfernen, solange keine Ausgabe, kein Anteil und keine Zahlung sie nennt. Übernimmt jemand eine per Name hinzugefügte Person, tritt sein eigenes Konto in den Ausgaben und Zahlungen der Gruppe an ihre Stelle, und der reine Namenseintrag wird entfernt.</li>
     <li>Gruppenausgaben, die als „Bei Löschung behalten" markiert sind, verbleiben lokal auf Ihrem Gerät und werden nicht erneut hochgeladen</li>
     <li>Wenn beim Löschen einer Gruppe „Datensätze entfernen" gewählt wird, werden auch alle Belegfotos dieser Gruppe aus Firebase Storage gelöscht. Bei „Datensätze behalten" verbleiben die Fotos in Firebase Storage, sodass die ursprünglichen Mitglieder sie weiterhin auf ihren eigenen Geräte anzeigen können.</li>
@@ -1673,7 +1678,7 @@
       <tr><td><strong>Firebase Storage</strong></td><td>Almacenamiento de fotos de recibos para gastos de grupo, fotos de perfil de usuario y fotos de grupo (JPEG comprimido; quién puede ver cada una se indica en la sección 9.2)</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>Identificación anónima de usuario en la app, para que la suscripción continúe sin inicio de sesión ni cuenta y para que un dispositivo nuevo configurado a partir de su copia de seguridad continúe como el mismo miembro; en la versión web, inicio de sesión con una cuenta de Google o un enlace por correo electrónico</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Inicio de sesión opcional en la versión web con su cuenta de Google (dirección de correo electrónico, nombre y foto de perfil)</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Tareas en segundo plano, incluida la eliminación de grupos, el envío de notificaciones push, añadir y reclamar personas añadidas por nombre, la creación y el cierre de los enlaces de «Que elijan tus amigos» y el guardado de lo que eligen los amigos, la comprobación de compras del App Store para el acceso al grupo y la vinculación de dispositivos con Iniciar sesión con Apple</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Tareas en segundo plano, incluida la eliminación de grupos, el envío de notificaciones push, el envío de los recordatorios de pago automáticos que activa un administrador del grupo, añadir y reclamar personas añadidas por nombre, la creación y el cierre de los enlaces de «Que elijan tus amigos» y el guardado de lo que eligen los amigos, la comprobación de compras del App Store para el acceso al grupo y la vinculación de dispositivos con Iniciar sesión con Apple</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Notificaciones push para actividad de grupo, en la app y, si las activa, en su navegador web</td></tr>
       <tr><td><strong>Google Gemini API (a través de Firebase AI Logic)</strong></td><td>OCR con IA y extracción de líneas de artículos a partir de fotos de recibos escaneadas con Pick &amp; Pay (función de suscripción PRO)</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>Configuración remota de parámetros de funciones (por ejemplo, límites mensuales de escaneo por cuenta) sin necesidad de actualizar la app</td></tr>
@@ -1755,7 +1760,7 @@
 
   <h2><span class="section-number">9</span>Almacenamiento, retención y cifrado de datos</h2>
   <h3>9.1 Almacenamiento en el dispositivo</h3>
-  <p>Los siguientes datos están guardados en tu dispositivo:</p>
+  <p>Los siguientes datos están guardados en su dispositivo:</p>
   <ul>
     <li>Registros de gastos personales (no de grupo)</li>
     <li>Registros de ingresos (los ingresos son siempre personales: nunca se añaden a un grupo ni se suben a la nube)</li>
@@ -1789,6 +1794,7 @@
     <li><strong>Historial de actividad del grupo</strong> — un registro de todas las acciones realizadas en el grupo (gastos añadidos, editados, reembolsados o eliminados; miembros que se unieron, abandonaron o fueron eliminados). Estos datos se almacenan en Firebase Firestore y se <strong>eliminan automática y permanentemente después de 90 días</strong>. La actividad anterior a 90 días no puede recuperarse.</li>
     <li>Comentarios en gastos de grupo (el texto, su nombre para mostrar y la hora; visibles para todos los miembros del grupo)</li>
     <li>Temporizadores de recordatorio de pago (qué miembro recordó a quién, en qué grupo y cuándo, para que los recordatorios no se envíen con demasiada frecuencia)</li>
+    <li><strong>Recordatorios automáticos</strong> — si un administrador del grupo los activa: con qué frecuencia se envían, y quién cambió el ajuste y cuándo (visible para los miembros del grupo). Se guarda solo en nuestros servidores y no se muestra a nadie: la zona horaria del administrador (para enviar los recordatorios a las 10:00 de su hora local), cuándo toca la próxima comprobación y el resultado de la última comprobación (qué miembros debían cuánto), para no tener que leer los gastos del grupo cada día. Para cada miembro, cuándo recibió su último recordatorio automático. El ajuste, la zona horaria y el resultado guardado se eliminan cuando el administrador desactiva los recordatorios automáticos; todo se elimina junto con el grupo.</li>
   </ul>
   <div class="highlight-box">Los identificadores de pago son <strong>únicamente identificadores públicos</strong> (p. ej., su <code>@venmo</code> o <code>$cashtag</code>, el número de teléfono que elija usar para Apple Cash o Zelle, un correo electrónico que use para Zelle, o su ID de LINE o de WeChat), proporcionados por usted para que los miembros del grupo puedan pulsar para abrir la app de Venmo, Cash App o PayPal —o Mensajes, en el caso de Apple Cash— y pagarle directamente. Zelle, LINE y WeChat no abren nada: esos datos se muestran a los miembros del grupo para que los copien, y el pago se realiza en una app que ambos ya usan. Estos identificadores <strong>no</strong> son credenciales de pago, datos bancarios ni números de cuenta, y ningún dinero fluye a través de Node Expense; todos los pagos se realizan dentro de la app de terceros que elija abrir.</div>
 
@@ -1808,7 +1814,7 @@
   <ul>
     <li>Eliminar gastos personales individuales o todos desde Node Expense</li>
     <li>Eliminar ingresos individuales desde Node Expense; al eliminar un ingreso recurrente deja de repetirse, y los ingresos ya registrados se conservan hasta que usted los elimine</li>
-    <li>Abandonar o solicitar la eliminación de un grupo — los datos del grupo se eliminan de Firebase cuando todos los miembros están de acuerdo. Los gastos, liquidaciones, historial de actividad, comentarios y temporizadores de recordatorio del grupo se eliminan de nuestros servidores de inmediato (salvo los gastos que hayas elegido conservar, descritos más abajo). Después conservamos únicamente un pequeño registro de eliminación durante 90 días, para que los dispositivos que estaban sin conexión en ese momento puedan detectar la eliminación y limpiar su copia local; contiene el nombre del grupo, la lista de miembros (nombres visibles, identificadores, cualquier alias de pago y enlaces a fotos de perfil), y quién lo eliminó y cuándo. Ese registro se elimina automática y permanentemente a los 90 días.</li>
+    <li>Abandonar o solicitar la eliminación de un grupo — los datos del grupo se eliminan de Firebase cuando todos los miembros están de acuerdo. Los gastos, liquidaciones, historial de actividad, comentarios, temporizadores de recordatorio y ajustes de recordatorios automáticos del grupo se eliminan de nuestros servidores de inmediato (salvo los gastos que haya elegido conservar, descritos más abajo). Después conservamos únicamente un pequeño registro de eliminación durante 90 días, para que los dispositivos que estaban sin conexión en ese momento puedan detectar la eliminación y limpiar su copia local; contiene el nombre del grupo, la lista de miembros (nombres visibles, identificadores, cualquier alias de pago y enlaces a fotos de perfil), y quién lo eliminó y cuándo. Ese registro se elimina automática y permanentemente a los 90 días.</li>
     <li>Cualquier miembro puede cambiar el nombre de una persona añadida por nombre o eliminarla, siempre que ningún gasto, parte o pago la mencione. Cuando alguien reclama a una persona añadida por nombre, su propia cuenta ocupa el lugar de esa persona en los gastos y pagos del grupo, y la entrada con solo el nombre se elimina.</li>
     <li>Los gastos de grupo marcados como "conservar al eliminar" permanecen localmente en su dispositivo; no se vuelven a cargar</li>
     <li>Cuando se elimina un grupo eligiendo "eliminar registros", todas las fotos de recibos de ese grupo también se eliminan de Firebase Storage. Cuando se elige "conservar registros", las fotos permanecen en Firebase Storage para que los miembros originales puedan seguir viéndolas en sus propios dispositivos.</li>
@@ -1926,7 +1932,7 @@
       <tr><td><strong>Firebase Storage</strong></td><td>Stockage des photos de reçus pour les dépenses de groupe, des photos de profil utilisateur et des photos de groupe (JPEG compressé ; qui peut voir chacune est précisé à la section 9.2)</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>Identification anonyme de l'utilisateur dans l'app, pour que l'abonnement continue sans connexion ni compte, et pour qu'un nouvel appareil configuré à partir de votre sauvegarde continue comme le même membre ; sur la version web, connexion avec un compte Google ou un lien envoyé par e-mail</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Connexion facultative à la version web avec votre compte Google (adresse e-mail, nom et photo de profil)</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Tâches en arrière-plan incluant la suppression de groupe, la livraison de notifications push, l'ajout et la revendication des personnes ajoutées par leur nom, la création et la fin des liens « Laisser vos amis choisir » et l'enregistrement des choix des amis, la vérification des achats App Store pour l'accès aux groupes et l'association des appareils connectés avec Apple</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>Tâches en arrière-plan incluant la suppression de groupe, la livraison de notifications push, l'envoi des rappels de paiement automatiques activés par un administrateur du groupe, l'ajout et la revendication des personnes ajoutées par leur nom, la création et la fin des liens « Laisser vos amis choisir » et l'enregistrement des choix des amis, la vérification des achats App Store pour l'accès aux groupes et l'association des appareils connectés avec Apple</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Notifications push pour l'activité de groupe, dans l'app et, si vous les activez, dans votre navigateur web</td></tr>
       <tr><td><strong>API Google Gemini (via Firebase AI Logic)</strong></td><td>OCR alimenté par IA et extraction de lignes d'articles à partir de photos de reçus scannées via Pick &amp; Pay (fonctionnalité d'abonnement PRO)</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>Configuration à distance de paramètres de fonctionnalités (par ex. plafonds mensuels de scans par compte) sans nécessiter de mise à jour de l'app</td></tr>
@@ -2042,6 +2048,7 @@
     <li><strong>Historique des activités du groupe</strong> — un enregistrement de toutes les actions effectuées dans le groupe (dépenses ajoutées, modifiées, remboursées ou supprimées ; membres ayant rejoint, quitté ou été retirés). Ces données sont stockées dans Firebase Firestore et sont <strong>automatiquement et définitivement supprimées après 90 jours</strong>. Les activités antérieures à 90 jours ne peuvent pas être récupérées.</li>
     <li>Commentaires sur les dépenses de groupe (le texte, votre nom d'affichage et l'heure ; visibles par tous les membres du groupe)</li>
     <li>Minuteurs de rappel de paiement (quel membre a relancé qui, dans quel groupe et quand, afin que les rappels ne soient pas envoyés trop souvent)</li>
+    <li><strong>Rappels automatiques</strong> — si un administrateur du groupe les active : leur fréquence, ainsi que qui a modifié le réglage et quand (visible par les membres du groupe). Conservés uniquement sur nos serveurs et jamais montrés à personne : le fuseau horaire de l'administrateur (pour envoyer les rappels à 10 h, heure locale), la date de la prochaine vérification et le résultat de la dernière vérification (quels membres devaient combien), afin de ne pas devoir relire chaque jour les dépenses du groupe. Pour chaque membre, la date de son dernier rappel automatique. Le réglage, le fuseau horaire et le résultat conservé sont supprimés lorsque l'administrateur désactive les rappels automatiques ; tout est supprimé avec le groupe.</li>
   </ul>
   <div class="highlight-box">Les identifiants de paiement sont <strong>uniquement des identifiants publics</strong> (par ex. votre <code>@venmo</code> ou <code>$cashtag</code>, le numéro de téléphone que vous choisissez d'utiliser pour Apple Cash ou Zelle, une adresse e-mail que vous utilisez pour Zelle, ou votre identifiant LINE ou WeChat), fournis par vous pour que les membres du groupe puissent appuyer pour ouvrir l'application Venmo, Cash App ou PayPal — ou Messages, pour Apple Cash — et vous payer directement. Zelle, LINE et WeChat n'ouvrent rien : ces informations sont affichées aux membres du groupe pour être copiées, et le paiement s'effectue dans une application que vous utilisez déjà tous les deux. Ces identifiants ne sont <strong>pas</strong> des identifiants de paiement, des coordonnées bancaires ou des numéros de compte, et aucun argent ne transite par Node Expense — tous les paiements s'effectuent dans l'application tierce que vous choisissez d'ouvrir.</div>
 
@@ -2061,7 +2068,7 @@
   <ul>
     <li>Supprimer des dépenses personnelles individuelles ou toutes depuis Node Expense</li>
     <li>Supprimer des revenus individuels depuis Node Expense ; supprimer un revenu récurrent arrête sa répétition, et les revenus déjà enregistrés sont conservés jusqu'à ce que vous les supprimiez</li>
-    <li>Quitter ou demander la suppression d'un groupe — les données du groupe sont supprimées de Firebase lorsque tous les membres sont d'accord. Les dépenses, règlements, historique d'activité, commentaires et minuteurs de rappel du groupe sont supprimés de nos serveurs immédiatement (à l'exception des dépenses que vous avez choisi de conserver, décrites ci-dessous). Nous conservons ensuite uniquement un petit enregistrement de suppression pendant 90 jours, afin que les appareils hors ligne à ce moment-là puissent constater la suppression et nettoyer leur copie locale ; il contient le nom du groupe, la liste des membres (noms affichés, identifiants, éventuels identifiants de paiement et liens vers les photos de profil), ainsi que l'auteur et la date de la suppression. Cet enregistrement est supprimé automatiquement et définitivement au bout de 90 jours.</li>
+    <li>Quitter ou demander la suppression d'un groupe — les données du groupe sont supprimées de Firebase lorsque tous les membres sont d'accord. Les dépenses, règlements, historique d'activité, commentaires, minuteurs de rappel et réglages de rappels automatiques du groupe sont supprimés de nos serveurs immédiatement (à l'exception des dépenses que vous avez choisi de conserver, décrites ci-dessous). Nous conservons ensuite uniquement un petit enregistrement de suppression pendant 90 jours, afin que les appareils hors ligne à ce moment-là puissent constater la suppression et nettoyer leur copie locale ; il contient le nom du groupe, la liste des membres (noms affichés, identifiants, éventuels identifiants de paiement et liens vers les photos de profil), ainsi que l'auteur et la date de la suppression. Cet enregistrement est supprimé automatiquement et définitivement au bout de 90 jours.</li>
     <li>Tout membre peut renommer ou retirer une personne ajoutée par son nom, tant qu'aucune dépense, part ou paiement ne la mentionne. Lorsque quelqu'un revendique une personne ajoutée par son nom, son propre compte prend la place de cette personne dans les dépenses et paiements du groupe, et l'entrée composée du seul nom est supprimée.</li>
     <li>Les dépenses de groupe marquées comme « conserver lors de la suppression » restent localement sur votre appareil ; elles ne sont pas retéléversées</li>
     <li>Lorsqu'un groupe est supprimé en choisissant « supprimer les enregistrements », toutes les photos de reçus de ce groupe sont également supprimées de Firebase Storage. Lorsque « conserver les enregistrements » est choisi, les photos restent dans Firebase Storage afin que les membres d'origine puissent continuer à les consulter sur leurs propres appareil.</li>
@@ -2180,7 +2187,7 @@
       <tr><td><strong>Firebase Storage</strong></td><td>그룹 지출의 영수증 사진, 사용자 프로필 사진 및 그룹 사진 저장 (압축 JPEG, 각각을 볼 수 있는 사람은 제9.2조 참조)</td></tr>
       <tr><td><strong>Firebase Authentication</strong></td><td>앱에서는 로그인이나 계정 없이 구독을 유지하고 백업으로 설정한 새 기기를 같은 멤버로 이어 가기 위한 익명 사용자 식별, 웹 버전에서는 Google 계정 또는 이메일 링크를 통한 로그인</td></tr>
       <tr><td><strong>Google Sign-In</strong></td><td>Google 계정을 통한 웹 버전 선택적 로그인 (이메일 주소, 이름, 프로필 사진)</td></tr>
-      <tr><td><strong>Firebase Cloud Functions</strong></td><td>그룹 삭제, 푸시 알림 발송, 이름으로 추가된 사람의 추가 및 본인 확인, 친구가 직접 고르기 링크 생성·종료 및 친구가 고른 항목 저장, 그룹 이용 권한을 위한 App Store 구매 확인, Apple로 로그인한 기기 연결 등 백그라운드 작업</td></tr>
+      <tr><td><strong>Firebase Cloud Functions</strong></td><td>그룹 삭제, 푸시 알림 발송, 그룹 관리자가 켠 자동 결제 알림 발송, 이름으로 추가된 사람의 추가 및 본인 확인, 친구가 직접 고르기 링크 생성·종료 및 친구가 고른 항목 저장, 그룹 이용 권한을 위한 App Store 구매 확인, Apple로 로그인한 기기 연결 등 백그라운드 작업</td></tr>
       <tr><td><strong>Firebase Cloud Messaging</strong></td><td>그룹 활동에 대한 푸시 알림 (앱 및 알림을 켠 경우 웹 브라우저)</td></tr>
       <tr><td><strong>Google Gemini API (Firebase AI Logic 경유)</strong></td><td>Pick &amp; Pay 로 스캔한 영수증 사진의 AI 기반 OCR 및 항목 추출 (PRO 구독 기능)</td></tr>
       <tr><td><strong>Firebase Remote Config</strong></td><td>앱 업데이트 없이 기능 매개변수를 원격으로 구성 (예: 계정당 월간 스캔 한도)</td></tr>
@@ -2296,6 +2303,7 @@
     <li><strong>그룹 활동 기록</strong> — 그룹에서 수행된 모든 작업의 기록 (지출 추가, 수정, 환불 또는 삭제; 멤버 가입, 탈퇴 또는 제거). 이 데이터는 Firebase Firestore에 저장되며 <strong>90일 후 자동으로 영구 삭제</strong>됩니다. 90일이 지난 활동은 복구할 수 없습니다.</li>
     <li>그룹 지출에 대한 댓글 (내용, 표시 이름 및 시간; 그룹의 모든 멤버에게 표시됨)</li>
     <li>알림 타이머 (어느 멤버가 어느 그룹에서 언제 누구에게 알림을 보냈는지; 알림이 너무 자주 전송되지 않도록 하기 위함)</li>
+    <li><strong>자동 알림</strong> — 그룹 관리자가 켠 경우: 보내는 빈도, 그리고 설정을 바꾼 사람과 시각(그룹 멤버가 볼 수 있음). 당사 서버에만 저장되며 누구에게도 표시되지 않는 정보: 관리자의 시간대(관리자 현지 시간 오전 10시에 알림을 보내기 위함), 다음 확인 예정 시각, 마지막 확인 결과(어느 멤버가 얼마를 갚아야 했는지). 이를 통해 그룹의 지출을 매일 다시 읽지 않아도 됩니다. 또한 멤버별로 마지막으로 자동 알림을 받은 시각. 관리자가 자동 알림을 끄면 설정, 시간대, 저장된 결과가 삭제되며, 그룹이 삭제되면 모든 정보가 함께 삭제됩니다.</li>
   </ul>
   <div class="highlight-box">결제 식별자는 <strong>공개 식별자에 불과합니다</strong>(예: 귀하의 <code>@venmo</code>, <code>$cashtag</code>, Apple Cash 또는 Zelle에 사용하는 전화번호, Zelle에 사용하는 이메일 주소, LINE ID 또는 WeChat ID. Apple Cash는 결제 앱이 아닌 메시지를 열며, Zelle · LINE · WeChat은 아무것도 열지 않고 그룹 멤버가 복사하도록 표시되기만 합니다). 이 식별자는 결제 자격증명, 은행 세부정보 또는 계좌 번호가 <strong>아니며</strong>, Node Expense를 통해 어떠한 금액도 이동하지 않습니다. 모든 결제는 귀하가 선택하여 연 제3자 앱 내에서 이루어집니다.</div>
 
@@ -2315,7 +2323,7 @@
   <ul>
     <li>Node Expense에서 개별 개인 지출 또는 모든 지출 삭제</li>
     <li>Node Expense에서 개별 수입 삭제. 정기 수입을 삭제하면 반복이 멈추며, 이미 기록된 수입은 직접 삭제할 때까지 남아 있습니다</li>
-    <li>그룹 탈퇴 또는 삭제 요청 — 모든 멤버가 동의하면 그룹 데이터가 Firebase에서 삭제됩니다. 그룹의 지출, 정산, 활동 기록, 댓글 및 알림 타이머는 당사 서버에서 즉시 삭제됩니다(보관을 선택한 지출은 제외하며, 아래에서 설명합니다). 이후 90일 동안은 당시 오프라인 상태였던 기기가 삭제 사실을 확인하고 로컬 사본을 정리할 수 있도록 작은 삭제 기록만 보관합니다. 이 기록에는 그룹 이름, 멤버 목록(표시 이름, 식별자, 등록된 결제 계정, 프로필 사진 링크), 삭제한 사람과 삭제 시각이 포함됩니다. 이 기록은 90일 후 자동으로 영구 삭제됩니다.</li>
+    <li>그룹 탈퇴 또는 삭제 요청 — 모든 멤버가 동의하면 그룹 데이터가 Firebase에서 삭제됩니다. 그룹의 지출, 정산, 활동 기록, 댓글, 알림 타이머 및 자동 알림 설정은 당사 서버에서 즉시 삭제됩니다(보관을 선택한 지출은 제외하며, 아래에서 설명합니다). 이후 90일 동안은 당시 오프라인 상태였던 기기가 삭제 사실을 확인하고 로컬 사본을 정리할 수 있도록 작은 삭제 기록만 보관합니다. 이 기록에는 그룹 이름, 멤버 목록(표시 이름, 식별자, 등록된 결제 계정, 프로필 사진 링크), 삭제한 사람과 삭제 시각이 포함됩니다. 이 기록은 90일 후 자동으로 영구 삭제됩니다.</li>
     <li>이름으로 추가된 사람은 그 사람이 포함된 지출, 분담 또는 송금이 없는 한 어떤 멤버든 이름을 바꾸거나 제거할 수 있습니다. 누군가 이름으로 추가된 사람을 본인으로 확인하면, 그 사람의 계정이 그룹의 지출과 송금에서 해당 이름의 자리를 대신하고, 이름만 있던 항목은 제거됩니다.</li>
     <li>'삭제 시 보관'으로 표시된 그룹 지출은 기기에 로컬로 남으며, 재업로드되지 않음</li>
     <li>그룹을 삭제할 때 '기록 제거'를 선택하면 해당 그룹의 모든 영수증 사진도 Firebase Storage에서 삭제됩니다. '기록 보관'을 선택하면 사진은 Firebase Storage에 그대로 남아 원래 멤버들이 자신의 기기에서 계속 볼 수 있습니다.</li>
