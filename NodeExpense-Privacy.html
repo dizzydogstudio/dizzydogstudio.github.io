@@ -334,7 +334,7 @@
 
 <!-- ========== ENGLISH ========== -->
 <div class="lang-content active" id="lang-en">
-  <div class="meta"><strong>Last Updated:</strong> 2026-12-15 &nbsp;·&nbsp; <strong>Platform:</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Last Updated:</strong> 2026-12-16 &nbsp;·&nbsp; <strong>Platform:</strong> iOS, iPadOS, macOS, web</div>
 
   <h2><span class="section-number">1</span>Overview</h2>
   <p>Node Expense: Track Together ("we", "our") respects your privacy. This Privacy Policy explains what data Node Expense collects, how it is used, and what choices you have when using Node Expense. This policy also covers the Node Expense website for group members (the "web companion", at expense-tracker-70311.web.app), which lets people without an iPhone, iPad or Mac join a group and view its expenses and balances in a web browser.</p>
@@ -357,7 +357,7 @@
         <li>Receipt images scanned for itemised splitting via Pick &amp; Pay (sent to Google's Gemini API for AI processing; PRO subscription feature)</li>
         <li>Optional profile photo, visible to all members of any group you join (PRO subscription feature)</li>
         <li>Optional group photo, set by the group admin and visible to all members of that group (PRO subscription feature)</li>
-        <li>Taiwan electronic invoice numbers (captured when you scan a Taiwan e-invoice; stored locally on your device for the optional uniform-invoice lottery check)</li>
+        <li>Taiwan electronic invoice numbers (captured when you scan a Taiwan e-invoice, for the uniform-invoice lottery check; a personal expense's number stays on your device, and a group expense's number is shared with that group's members — see "Taiwan Uniform Invoice Lottery")</li>
         <li>Optional location data</li>
         <li>Selected calendar access</li>
         <li>Optional Apple sign-in identifier (only if you turn on Cross-Device License Sync; a stable, app-specific identifier used solely to match your PRO license across your devices — no name or email is requested)</li>
@@ -449,6 +449,9 @@
   <h3>Photo persistence after scanning</h3>
   <p>After a successful Pick &amp; Pay scan, the receipt photo is automatically attached to the group expense for PRO subscribers; trial users receive the scan's extracted details but no photo is stored or uploaded. When attached, it is uploaded and visible to other members of the same group, consistent with the receipt-photo behaviour described elsewhere in this policy.</p>
 
+  <h3>Items shared with your group</h3>
+  <p>When you split a group expense with Pick &amp; Pay, the items from the receipt — each item's name, price and quantity, who had it, tax, tip, the store name and the names of any guests you added on the receipt — are saved with the expense in our database (Google Firebase). Everyone in the group can see them when they open the expense, in the app and in the web companion. Expenses you split with Pick &amp; Pay before this was added are shared the same way the next time you open the app. Deleting the expense deletes its items.</p>
+
   <h3>Opting out</h3>
   <p>Pick &amp; Pay is entirely optional. You can split group expenses using any of the other split modes (Equal, By %, By $) without sending any data to the Gemini API. If you never use Pick &amp; Pay, no receipt images are sent to Google.</p>
 
@@ -466,11 +469,11 @@
   <p>Your app has the final say: friends' picks are only suggestions until you tap <strong>Split</strong> and save. Tapping <strong>Split</strong> freezes everyone's picks until you open <strong>Pick Items</strong> again. The link is deleted automatically 7 days after you create it, whether or not it was used. Tapping <strong>Stop Sharing</strong>, or leaving Pick &amp; Pay without saving, ends the link so no one can pick any more; its data is still deleted at the 7-day mark. To prevent abuse, we keep a count of how many links your account has made each day.</p>
 
     <h2><span class="section-number">5</span>Taiwan Uniform Invoice Lottery</h2>
-  <p>Taiwan electronic invoices (電子發票) carry a number eligible for the government's bi-monthly uniform-invoice lottery (統一發票). Node Expense includes an optional, <strong>off-by-default</strong> feature that checks your scanned invoice numbers against the official winning numbers and notifies you of a possible win.</p>
-  <p><strong>On-device only.</strong> When you scan a Taiwan electronic invoice, the invoice number is stored locally on your device with the expense, exactly like your other personal expense data — it is <strong>never uploaded</strong> to our servers.</p>
-  <p><strong>How the check works.</strong> If you turn the feature on (Settings → Notifications → Taiwan Uniform Invoice Lottery), the app downloads the official winning numbers — which are <strong>public information</strong> — from our Firebase Firestore and compares them to your invoice numbers <strong>entirely on your device</strong>. Your invoice numbers never leave your device; nothing about your invoices, purchases, or identity is sent to us or any third party for this feature.</p>
-  <p><strong>Notifications.</strong> If an invoice number matches, the app shows a local notification on your device. A possible win is unofficial until you verify it with Taiwan's Ministry of Finance, and you must keep the printed invoice to claim any prize.</p>
-  <p><strong>Your choice.</strong> The feature is off by default and requires you to opt in. You can turn it off at any time in Settings, after which no winning numbers are downloaded and no checks are performed.</p>
+  <p>Taiwan electronic invoices (電子發票) carry a number eligible for the government's bi-monthly uniform-invoice lottery (統一發票). Node Expense includes an optional feature, <strong>on by default</strong>, that checks your scanned invoice numbers against the official winning numbers and notifies you of a possible win.</p>
+  <p><strong>Where the number is kept.</strong> When you scan a Taiwan electronic invoice for a <strong>personal</strong> expense, the invoice number is stored only on your device with the expense, like your other personal expense data — it is <strong>never uploaded</strong> to our servers. For a <strong>group</strong> expense, the number — and which member scanned it, since that member holds the printed invoice — is stored with the group expense in our Firebase Firestore, like the rest of the group's data, so every member's device can check it. Only that group's members can read it. The invoice number is never written into the expense's note.</p>
+  <p><strong>How the check works.</strong> The feature is on unless you turn it off (in Node Expense: Settings tab → Notifications → Taiwan Uniform Invoice Lottery). The app downloads the official winning numbers — which are <strong>public information</strong> — from our Firebase Firestore and compares them to the invoice numbers on your device <strong>entirely on your device</strong>. Nothing about the check — which numbers were checked, or whether any won — is sent to us or any third party.</p>
+  <p><strong>Notifications.</strong> If an invoice number matches, the app shows a local notification on your device, and a full-screen notice the next time you open the app. A possible win is unofficial until you verify it with Taiwan's Ministry of Finance, and you must keep the printed invoice to claim any prize.</p>
+  <p><strong>Your choice.</strong> The feature is on by default, and it does nothing until you have scanned a Taiwan invoice. You can turn it off at any time in Node Expense's Settings tab, after which no winning numbers are downloaded and no checks are performed.</p>
 
 <h2><span class="section-number">6</span>No Advertising or Cross-App Tracking</h2>
   <p>Node Expense shows <strong>no advertisements</strong> — neither on the free tier nor with a PRO subscription. The app does <strong>not</strong> track you across other apps or websites, does not use Apple's App Tracking Transparency framework, and does not share your data with advertising networks or data brokers. There is no advertising SDK in the app.</p>
@@ -494,7 +497,7 @@
   <ul>
     <li>Personal (non-group) expense records</li>
     <li>Income records (income is always personal: it is never added to a group or uploaded)</li>
-    <li>Taiwan electronic invoice numbers attached to expenses (used only for the optional uniform-invoice lottery check)</li>
+    <li>Taiwan electronic invoice numbers attached to expenses, and for group expenses which member scanned them (used only for the uniform-invoice lottery check)</li>
     <li>Personal expense receipt photos (PRO subscription feature; never uploaded to any cloud service)</li>
     <li>App settings and preferences</li>
     <li>Local copies of group data for offline access</li>
@@ -589,7 +592,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-zh-hant">
-  <div class="meta"><strong>最後更新：</strong>2026-12-15 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、網頁</div>
+  <div class="meta"><strong>最後更新：</strong>2026-12-16 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、網頁</div>
 
   <h2><span class="section-number">1</span>概覽</h2>
   <p>Node Expense: Track Together（以下簡稱「我們」）尊重您的隱私。本隱私權政策說明 Node Expense 所收集的資料、其使用方式，以及您在使用 Node Expense 時所擁有的選擇。本政策也適用於供群組成員使用的 Node Expense 網站（網頁版，網址為 expense-tracker-70311.web.app），讓沒有 iPhone、iPad 或 Mac 的人也能在網頁瀏覽器中加入群組，並查看群組的費用與餘額。</p>
@@ -612,7 +615,7 @@
         <li>透過 Pick &amp; Pay 進行逐項分帳所掃描的收據圖片（將傳送至 Google Gemini API 進行 AI 處理；PRO 訂閱功能）</li>
         <li>選填的個人頭像，您加入的所有群組的成員皆可見（PRO 訂閱功能）</li>
         <li>選填的群組頭像，由群組管理員設定，僅該群組的所有成員可見（PRO 訂閱功能）</li>
-        <li>台灣電子發票號碼（掃描台灣電子發票時擷取；儲存在您的裝置裡，供選用的統一發票對獎功能使用）</li>
+        <li>台灣電子發票號碼（掃描台灣電子發票時擷取，供統一發票對獎功能使用；個人費用的號碼只留在您的裝置裡，群組費用的號碼會分享給該群組的成員，詳見「台灣統一發票對獎」）</li>
         <li>選填的位置資料</li>
         <li>所選行事曆存取</li>
         <li>選填的 Apple 登入識別碼（僅在您開啟「跨裝置授權同步」時；這是一組穩定、僅限本應用程式的識別碼，只用於在您的裝置間比對您的 PRO 授權——我們不會索取您的姓名或電子郵件）</li>
@@ -704,6 +707,9 @@
   <h3>掃描後的照片保留</h3>
   <p>Pick &amp; Pay 掃描成功後,PRO 訂閱者的收據照片將自動附加至群組費用作為收據照片；試用期使用者可取得掃描擷取的資訊,但不會儲存或上傳任何照片。附加後,該照片會上傳並對同群組的其他成員可見,與本政策其他部分所述的收據照片行為一致。</p>
 
+  <h3>與群組共享的項目</h3>
+  <p>當您用 Pick &amp; Pay 分攤群組支出時，收據上的項目——每個項目的名稱、價格和數量、由誰點的、稅金、小費、店名，以及您在收據上加入的訪客名稱——會隨這筆支出儲存在我們的資料庫（Google Firebase）中。群組中的每個人打開這筆支出時都能看到，無論是在 App 還是網頁版。在此功能推出前用 Pick &amp; Pay 分攤的支出，會在您下次打開 App 時以相同方式共享。刪除這筆支出，也會刪除它的項目。</p>
+
   <h3>選擇不使用</h3>
   <p>Pick &amp; Pay 完全為選用功能。您可使用其他任何分攤模式(平均、按 %、按 $)分攤群組費用,無需傳送任何資料給 Gemini API。若您從未使用 Pick &amp; Pay,則不會有任何收據圖片傳送至 Google。</p>
 
@@ -721,11 +727,11 @@
   <p>最終以您的 App 為準：在您點選<strong>分攤</strong>並儲存之前，朋友的選擇都只是建議。點選<strong>分攤</strong>會凍結所有人的選擇，直到您再次打開<strong>選擇項目</strong>。連結會在您建立後 7 天自動刪除，無論是否使用過。點選<strong>停止分享</strong>，或未儲存就離開 Pick &amp; Pay，都會結束連結，之後任何人都無法再選擇；但其資料仍會在滿 7 天時才刪除。為防止濫用，我們會記錄您的帳號每天建立了多少個連結。</p>
 
     <h2><span class="section-number">5</span>台灣統一發票對獎</h2>
-  <p>台灣的電子發票載有可參加政府每兩個月一次之統一發票對獎的號碼。Node Expense 提供一項選用且<strong>預設關閉</strong>的功能，會將您掃描的發票號碼與官方中獎號碼比對，並在您可能中獎時通知您。</p>
-  <p><strong>僅在裝置上進行。</strong>當您掃描台灣電子發票時，發票號碼會與該筆費用一同儲存在您的裝置裡，與您其他個人費用資料完全相同——<strong>絕不會上傳</strong>至我們的伺服器。</p>
-  <p><strong>對獎方式。</strong>若您開啟此功能（設定 → 通知 → 台灣統一發票對獎），應用程式會從我們的 Firebase Firestore 下載官方中獎號碼（屬<strong>公開資訊</strong>），並<strong>完全在您的裝置上</strong>與您的發票號碼比對。您的發票號碼絕不會離開您的裝置；此功能不會將您的發票、消費或身分等任何資訊傳送給我們或任何第三方。</p>
-  <p><strong>通知。</strong>若發票號碼相符，應用程式會在您的裝置上顯示本機通知。在向財政部核對之前，可能中獎均非正式結果，且您必須保留紙本發票才能兌獎。</p>
-  <p><strong>您的選擇。</strong>此功能預設關閉，需由您主動開啟。您可隨時在「設定」中關閉，關閉後將不再下載任何中獎號碼，也不會進行任何比對。</p>
+  <p>台灣的電子發票載有可參加政府每兩個月一次之統一發票對獎的號碼。Node Expense 提供一項選用、<strong>預設開啟</strong>的功能，會將您掃描的發票號碼與官方中獎號碼比對，並在您可能中獎時通知您。</p>
+  <p><strong>號碼存放的位置。</strong>當您為<strong>個人</strong>費用掃描台灣電子發票時，發票號碼只會與該筆費用一同儲存在您的裝置裡，與您其他個人費用資料相同——<strong>絕不會上傳</strong>至我們的伺服器。若是<strong>群組</strong>費用，發票號碼以及掃描它的成員（紙本發票在該成員手上）會與該筆群組費用一同儲存在我們的 Firebase Firestore，與群組的其他資料相同，讓每位成員的裝置都能對獎。只有該群組的成員能讀取。發票號碼絕不會寫入費用的備註。</p>
+  <p><strong>對獎方式。</strong>除非您關閉此功能（在 Node Expense 中：「設定」分頁 → 通知 → 台灣統一發票對獎），否則它會保持開啟。應用程式會從我們的 Firebase Firestore 下載官方中獎號碼（屬<strong>公開資訊</strong>），並<strong>完全在您的裝置上</strong>與您裝置裡的發票號碼比對。對獎的任何資訊——比對了哪些號碼、是否中獎——都不會傳送給我們或任何第三方。</p>
+  <p><strong>通知。</strong>若發票號碼相符，應用程式會在您的裝置上顯示本機通知，並在您下次開啟應用程式時顯示全螢幕提示。在向財政部核對之前，可能中獎均非正式結果，且您必須保留紙本發票才能兌獎。</p>
+  <p><strong>您的選擇。</strong>此功能預設開啟，在您掃描台灣發票之前不會有任何作用。您可隨時在 Node Expense 的「設定」分頁中關閉，關閉後將不再下載任何中獎號碼，也不會進行任何比對。</p>
 
 <h2><span class="section-number">6</span>無廣告、不進行跨應用程式追蹤</h2>
   <p>Node Expense <strong>不顯示任何廣告</strong>——無論免費方案或 PRO 訂閱皆然。本應用程式<strong>不會</strong>跨其他應用程式或網站追蹤您、不使用 Apple 的「App 追蹤透明度」（App Tracking Transparency）架構，也不會將您的資料分享給廣告聯播網或資料仲介。應用程式中沒有任何廣告 SDK。</p>
@@ -749,7 +755,7 @@
   <ul>
     <li>個人（非群組）費用記錄</li>
     <li>收入記錄（收入一律屬於個人，絕不會加入群組或上傳）</li>
-    <li>附加於費用的台灣電子發票號碼（僅供選用的統一發票對獎功能使用）</li>
+    <li>附加於費用的台灣電子發票號碼，以及群組費用中掃描它的成員（僅供統一發票對獎功能使用）</li>
     <li>個人費用的收據照片（PRO 訂閱功能；不會上傳至任何雲端服務）</li>
     <li>應用程式設定與偏好設定</li>
     <li>群組資料的本機副本（供離線存取）</li>
@@ -844,7 +850,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-zh-hans">
-  <div class="meta"><strong>最后更新日期：</strong>2026-12-15 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、网页</div>
+  <div class="meta"><strong>最后更新日期：</strong>2026-12-16 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、网页</div>
 
   <h2><span class="section-number">1</span>概述</h2>
   <p>Node Expense: Track Together（"我们"、"我们的"）尊重您的隐私。本隐私政策解释了 Node Expense 收集哪些数据、如何使用这些数据，以及您在使用 Node Expense 时有哪些选择。本政策也适用于供群组成员使用的 Node Expense 网站（网页版，网址为 expense-tracker-70311.web.app），让没有 iPhone、iPad 或 Mac 的人也能在网页浏览器中加入群组，并查看群组的支出和余额。</p>
@@ -867,7 +873,7 @@
         <li>通过 Pick &amp; Pay 进行逐项分账所扫描的收据图片（将发送至 Google Gemini API 进行 AI 处理；PRO 订阅功能）</li>
         <li>可选的个人头像，您加入的所有群组的成员均可见（PRO 订阅功能）</li>
         <li>可选的群组头像，由群组管理员设置，仅该群组的所有成员可见（PRO 订阅功能）</li>
-        <li>台湾电子发票号码（扫描台湾电子发票时获取；存储在您的设备里，供可选的统一发票对奖功能使用）</li>
+        <li>台湾电子发票号码（扫描台湾电子发票时获取，供统一发票对奖功能使用；个人支出的号码只留在您的设备里，群组支出的号码会分享给该群组的成员，详见“台湾统一发票对奖”）</li>
         <li>可选的位置数据</li>
         <li>所选日历访问权限</li>
         <li>可选的 Apple 登录标识符（仅在您开启"跨设备授权同步"时；这是一组稳定、仅限本应用的标识符，只用于在您的设备间比对您的 PRO 授权——我们不会索取您的姓名或电子邮件）</li>
@@ -959,6 +965,9 @@
   <h3>扫描后的照片保留</h3>
   <p>Pick &amp; Pay 扫描成功后，PRO 订阅者的收据照片将自动附加到群组支出作为收据照片；试用期用户可获得扫描提取的信息，但不会存储或上传任何照片。附加后，该照片会上传并对同群组的其他成员可见，与本政策其他部分所述的收据照片行为一致。</p>
 
+  <h3>与群组共享的项目</h3>
+  <p>当您用 Pick &amp; Pay 分摊群组支出时，收据上的项目——每个项目的名称、价格和数量、由谁点的、税费、小费、店名，以及您在收据上添加的访客名称——会随这笔支出保存在我们的数据库（Google Firebase）中。群组中的每个人打开这笔支出时都能看到，无论是在 App 还是网页版。在此功能推出前用 Pick &amp; Pay 分摊的支出，会在您下次打开 App 时以相同方式共享。删除这笔支出，也会删除它的项目。</p>
+
   <h3>选择不使用</h3>
   <p>Pick &amp; Pay 完全为可选功能。您可以使用其他任何分摊模式（平均、按 %、按 $）分摊群组支出，无需向 Gemini API 发送任何数据。若您从未使用 Pick &amp; Pay，则不会有任何收据图片发送至 Google。</p>
 
@@ -976,11 +985,11 @@
   <p>最终以您的 App 为准：在您轻点<strong>分摊</strong>并保存之前，朋友的选择都只是建议。轻点<strong>分摊</strong>会冻结所有人的选择，直到您再次打开<strong>选择项目</strong>。链接会在您创建后 7 天自动删除，无论是否使用过。轻点<strong>停止分享</strong>，或未保存就离开 Pick &amp; Pay，都会结束链接，之后任何人都无法再选择；但其数据仍会在满 7 天时才删除。为防止滥用，我们会记录您的账户每天创建了多少个链接。</p>
 
     <h2><span class="section-number">5</span>台湾统一发票对奖</h2>
-  <p>台湾的电子发票载有可参加政府每两个月一次的统一发票对奖的号码。Node Expense 提供一项可选且<strong>默认关闭</strong>的功能，会将您扫描的发票号码与官方中奖号码比对，并在您可能中奖时通知您。</p>
-  <p><strong>仅在设备上进行。</strong>当您扫描台湾电子发票时，发票号码会与该笔支出一同存储在您的设备里，与您其他个人支出数据完全相同——<strong>绝不会上传</strong>至我们的服务器。</p>
-  <p><strong>对奖方式。</strong>若您开启此功能（设置 → 通知 → 台湾统一发票对奖），应用程序会从我们的 Firebase Firestore 下载官方中奖号码（属<strong>公开信息</strong>），并<strong>完全在您的设备上</strong>与您的发票号码比对。您的发票号码绝不会离开您的设备；此功能不会将您的发票、消费或身份等任何信息发送给我们或任何第三方。</p>
-  <p><strong>通知。</strong>若发票号码相符，应用程序会在您的设备上显示本地通知。在向财政部核对之前，可能中奖均非正式结果，且您必须保留纸质发票才能兑奖。</p>
-  <p><strong>您的选择。</strong>此功能默认关闭，需由您主动开启。您可随时在"设置"中关闭，关闭后将不再下载任何中奖号码，也不会进行任何比对。</p>
+  <p>台湾的电子发票载有可参加政府每两个月一次的统一发票对奖的号码。Node Expense 提供一项可选、<strong>默认开启</strong>的功能，会将您扫描的发票号码与官方中奖号码比对，并在您可能中奖时通知您。</p>
+  <p><strong>号码存放的位置。</strong>当您为<strong>个人</strong>支出扫描台湾电子发票时，发票号码只会与该笔支出一同存储在您的设备里，与您其他个人支出数据相同——<strong>绝不会上传</strong>至我们的服务器。如果是<strong>群组</strong>支出，发票号码以及扫描它的成员（纸质发票在该成员手上）会与该笔群组支出一同存储在我们的 Firebase Firestore，与群组的其他数据相同，让每位成员的设备都能对奖。只有该群组的成员能读取。发票号码绝不会写入支出的备注。</p>
+  <p><strong>对奖方式。</strong>除非您关闭此功能（在 Node Expense 中：“设置”标签页 → 通知 → 台湾统一发票对奖），否则它会保持开启。应用程序会从我们的 Firebase Firestore 下载官方中奖号码（属<strong>公开信息</strong>），并<strong>完全在您的设备上</strong>与您设备里的发票号码比对。对奖的任何信息——比对了哪些号码、是否中奖——都不会发送给我们或任何第三方。</p>
+  <p><strong>通知。</strong>若发票号码相符，应用程序会在您的设备上显示本地通知，并在您下次打开应用程序时显示全屏提示。在向财政部核对之前，可能中奖均非正式结果，且您必须保留纸质发票才能兑奖。</p>
+  <p><strong>您的选择。</strong>此功能默认开启，在您扫描台湾发票之前不会有任何作用。您可随时在 Node Expense 的“设置”标签页中关闭，关闭后将不再下载任何中奖号码，也不会进行任何比对。</p>
 
 <h2><span class="section-number">6</span>无广告、不进行跨应用追踪</h2>
   <p>Node Expense <strong>不显示任何广告</strong>——无论免费方案或 PRO 订阅皆是如此。本应用<strong>不会</strong>跨其他应用或网站追踪您、不使用 Apple 的"应用跟踪透明度"（App Tracking Transparency）框架，也不会将您的数据分享给广告网络或数据经纪商。应用中没有任何广告 SDK。</p>
@@ -1004,7 +1013,7 @@
   <ul>
     <li>个人（非群组）支出记录</li>
     <li>收入记录（收入始终属于个人，绝不会加入群组或上传）</li>
-    <li>附加于支出的台湾电子发票号码（仅供可选的统一发票对奖功能使用）</li>
+    <li>附加于支出的台湾电子发票号码，以及群组支出中扫描它的成员（仅供统一发票对奖功能使用）</li>
     <li>个人支出的收据照片（PRO 订阅功能；不会上传到任何云端服务）</li>
     <li>应用设置与偏好</li>
     <li>用于离线访问的群组数据本地副本</li>
@@ -1099,7 +1108,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-ja">
-  <div class="meta"><strong>最終更新日：</strong>2026-12-15 &nbsp;·&nbsp; <strong>プラットフォーム：</strong>iOS、iPadOS、macOS、Web</div>
+  <div class="meta"><strong>最終更新日：</strong>2026-12-16 &nbsp;·&nbsp; <strong>プラットフォーム：</strong>iOS、iPadOS、macOS、Web</div>
 
   <h2><span class="section-number">1</span>概要</h2>
   <p>Node Expense: Track Together（以下「当社」）はお客様のプライバシーを尊重します。本プライバシーポリシーは、Node Expense が収集するデータ、その使用方法、および Node Expense を使用する際のお客様の選択肢について説明します。本ポリシーは、グループメンバー向けの Node Expense ウェブサイト（Web 版、expense-tracker-70311.web.app）にも適用されます。Web 版では、iPhone、iPad、Mac をお持ちでない方も、Web ブラウザでグループに参加し、グループの支出と残高を確認できます。</p>
@@ -1122,7 +1131,7 @@
         <li>Pick &amp; Pay でアイテム別に割り勘するためにスキャンしたレシート画像（Google Gemini API による AI 処理のため送信されます。PRO サブスクリプション機能）</li>
         <li>任意のプロフィール写真。参加するすべてのグループのメンバーに表示されます（PRO サブスクリプション機能）</li>
         <li>任意のグループ写真。グループ管理者が設定し、そのグループの全メンバーに表示されます（PRO サブスクリプション機能）</li>
-        <li>台湾の電子発票番号（台湾の電子発票をスキャンした際に取得。任意の統一発票くじ照合のためデバイスにローカル保存）</li>
+        <li>台湾の電子発票番号（台湾の電子発票をスキャンした際に取得。統一発票くじの照合に使用。個人の支出の番号はデバイス内にのみ保存され、グループの支出の番号はそのグループのメンバーと共有されます。詳しくは「台湾統一発票くじ」をご覧ください）</li>
         <li>任意の位置情報</li>
         <li>選択したカレンダーへのアクセス</li>
         <li>任意の Apple サインイン識別子（「デバイス間ライセンス同期」を有効にした場合のみ。安定したアプリ固有の識別子で、お客様のデバイス間で PRO ライセンスを照合する目的にのみ使用します。氏名やメールアドレスは要求しません）</li>
@@ -1214,6 +1223,9 @@
   <h3>スキャン後の写真の保存</h3>
   <p>Pick &amp; Pay のスキャンが成功すると、PRO サブスクリプションをご利用の場合はレシート写真がグループ支出に自動的に添付されます。試用期間中のユーザーはスキャンで抽出された情報を利用できますが、写真は保存もアップロードもされません。添付された場合、この写真はアップロードされ、同じグループの他のメンバーから閲覧可能となります。本ポリシーの他の箇所で説明されているレシート写真の取り扱いと同様です。</p>
 
+  <h3>グループと共有される項目</h3>
+  <p>Pick &amp; Pay でグループの支出を分けると、レシートの項目（各項目の名前・価格・数量、誰が頼んだか、税、チップ、店名、レシートに追加したゲストの名前）が、その支出と一緒に当社のデータベース（Google Firebase）に保存されます。グループの全員が、アプリでも Web 版でも、その支出を開くと見ることができます。この機能の追加前に Pick &amp; Pay で分けた支出も、次にアプリを開いたときに同じように共有されます。支出を削除すると、その項目も削除されます。</p>
+
   <h3>オプトアウト</h3>
   <p>Pick &amp; Pay は完全に任意です。他の分割モード（均等、％ で、$ で）でグループ支出を分割すれば、Gemini API にデータを送信する必要はありません。Pick &amp; Pay を一度も使用しなければ、レシート画像が Google に送信されることはありません。</p>
 
@@ -1231,11 +1243,11 @@
   <p>最終的な決定はお客様のアプリで行われます。<strong>分割</strong>をタップして保存するまで、友達の選択は提案にすぎません。<strong>分割</strong>をタップすると、<strong>アイテムを選択</strong>を再び開くまで全員の選択が固定されます。リンクは、使われたかどうかにかかわらず、作成から 7 日後に自動的に削除されます。<strong>共有を停止</strong>をタップするか、保存せずに Pick &amp; Pay を離れると、リンクは終了し、それ以上誰も選べなくなります。ただし、そのデータが削除されるのは 7 日が経過した時点です。不正利用を防ぐため、お客様のアカウントが 1 日に作成したリンクの数を記録しています。</p>
 
     <h2><span class="section-number">5</span>台湾統一発票くじ</h2>
-  <p>台湾の電子発票には、政府が2か月ごとに実施する統一発票くじの対象となる番号が記載されています。Node Expense には、スキャンした発票番号を公式の当選番号と照合し、当選の可能性をお知らせする任意の<strong>初期設定で無効</strong>の機能があります。</p>
-  <p><strong>デバイス上でのみ実行。</strong>台湾の電子発票をスキャンすると、発票番号はその支出とともにデバイスにローカル保存されます。これは他の個人支出データとまったく同じ扱いで、当社のサーバーに<strong>アップロードされることはありません</strong>。</p>
-  <p><strong>照合の仕組み。</strong>この機能を有効にすると（設定 → 通知 → 台湾統一発票くじ）、アプリは当社の Firebase Firestore から<strong>公開情報</strong>である公式の当選番号をダウンロードし、<strong>すべてデバイス上で</strong>お客様の発票番号と照合します。発票番号がデバイスから外部に送信されることはありません。この機能のために、お客様の発票・購入・身元に関する情報が当社や第三者に送信されることは一切ありません。</p>
-  <p><strong>通知。</strong>発票番号が一致した場合、アプリはデバイス上にローカル通知を表示します。当選の可能性は台湾財政部で確認するまで正式なものではなく、賞金の受け取りには印刷された発票を保管しておく必要があります。</p>
-  <p><strong>お客様の選択。</strong>この機能は初期設定で無効であり、お客様ご自身による有効化が必要です。いつでも設定でオフにでき、オフにすると当選番号のダウンロードも照合も行われません。</p>
+  <p>台湾の電子発票には、政府が2か月ごとに実施する統一発票くじの対象となる番号が記載されています。Node Expense には、スキャンした発票番号を公式の当選番号と照合し、当選の可能性をお知らせする任意の機能があり、<strong>初期設定で有効</strong>になっています。</p>
+  <p><strong>番号の保存場所。</strong><strong>個人</strong>の支出で台湾の電子発票をスキャンすると、発票番号はその支出とともにデバイス内にのみ保存されます。これは他の個人支出データと同じ扱いで、当社のサーバーに<strong>アップロードされることはありません</strong>。<strong>グループ</strong>の支出の場合、発票番号と、それをスキャンしたメンバー（印刷された発票を持っている人）は、グループの他のデータと同様に、そのグループの支出とともに当社の Firebase Firestore に保存され、各メンバーのデバイスで照合できるようになります。読み取れるのはそのグループのメンバーだけです。発票番号が支出のメモに書き込まれることはありません。</p>
+  <p><strong>照合の仕組み。</strong>この機能は、オフにしない限り有効です（Node Expense の「設定」タブ → 通知 → 台湾統一発票くじ）。アプリは当社の Firebase Firestore から<strong>公開情報</strong>である公式の当選番号をダウンロードし、<strong>すべてデバイス上で</strong>デバイス内の発票番号と照合します。照合に関する情報（どの番号を照合したか、当選したかどうか）が当社や第三者に送信されることは一切ありません。</p>
+  <p><strong>通知。</strong>発票番号が一致した場合、アプリはデバイス上にローカル通知を表示し、次にアプリを開いたときに全画面のお知らせを表示します。当選の可能性は台湾財政部で確認するまで正式なものではなく、賞金の受け取りには印刷された発票を保管しておく必要があります。</p>
+  <p><strong>お客様の選択。</strong>この機能は初期設定で有効ですが、台湾の発票をスキャンするまでは何も行いません。Node Expense の「設定」タブでいつでもオフにでき、オフにすると当選番号のダウンロードも照合も行われません。</p>
 
 <h2><span class="section-number">6</span>広告なし・アプリ間トラッキングなし</h2>
   <p>Node Expense は<strong>広告を一切表示しません</strong>。無料プランでも PRO サブスクリプションでも同様です。本アプリは他のアプリや Web サイトを横断してお客様を<strong>トラッキングせず</strong>、Apple の「App のトラッキング透明性」（App Tracking Transparency）フレームワークも使用せず、お客様のデータを広告ネットワークやデータブローカーに提供することもありません。アプリ内に広告 SDK は一切含まれていません。</p>
@@ -1259,7 +1271,7 @@
   <ul>
     <li>個人（非グループ）の支出記録</li>
     <li>収入記録（収入は常に個人のもので、グループに追加されたりアップロードされたりすることはありません）</li>
-    <li>支出に添付された台湾の電子発票番号（任意の統一発票くじ照合にのみ使用）</li>
+    <li>支出に添付された台湾の電子発票番号と、グループの支出ではそれをスキャンしたメンバー（統一発票くじの照合にのみ使用）</li>
     <li>個人支出のレシート写真（PRO サブスクリプション機能。クラウドサービスにアップロードされることはありません）</li>
     <li>アプリの設定と環境設定</li>
     <li>オフラインアクセス用のグループデータのローカルコピー</li>
@@ -1354,7 +1366,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-de">
-  <div class="meta"><strong>Zuletzt aktualisiert:</strong> 2026-12-15 &nbsp;·&nbsp; <strong>Plattform:</strong> iOS, iPadOS, macOS, Web</div>
+  <div class="meta"><strong>Zuletzt aktualisiert:</strong> 2026-12-16 &nbsp;·&nbsp; <strong>Plattform:</strong> iOS, iPadOS, macOS, Web</div>
 
   <h2><span class="section-number">1</span>Übersicht</h2>
   <p>Node Expense: Track Together („wir", „uns") respektiert Ihre Privatsphäre. Diese Datenschutzerklärung erläutert, welche Daten Node Expense erfasst, wie sie verwendet werden und welche Möglichkeiten Sie bei der Nutzung von Node Expense haben. Diese Datenschutzerklärung gilt auch für die Node Expense-Website für Gruppenmitglieder (die Web-Version unter expense-tracker-70311.web.app), mit der Personen ohne iPhone, iPad oder Mac in einem Webbrowser einer Gruppe beitreten und deren Ausgaben und Salden ansehen können.</p>
@@ -1377,7 +1389,7 @@
         <li>Belegbilder, die für die positionsweise Aufteilung über Pick &amp; Pay gescannt werden (werden zur KI-Verarbeitung an die Google Gemini API gesendet; PRO-Abonnementfunktion)</li>
         <li>Optionales Profilfoto, sichtbar für alle Mitglieder jeder Gruppe, der Sie beitreten (PRO-Abonnementfunktion)</li>
         <li>Optionales Gruppenfoto, vom Gruppen-Administrator festgelegt und für alle Mitglieder dieser Gruppe sichtbar (PRO-Abonnementfunktion)</li>
-        <li>Taiwanesische elektronische Rechnungsnummern (beim Scannen einer taiwanesischen elektronischen Rechnung erfasst; lokal auf Ihrem Gerät für die optionale Lotterieprüfung gespeichert)</li>
+        <li>Taiwanesische elektronische Rechnungsnummern (beim Scannen einer taiwanesischen elektronischen Rechnung für die Lotterieprüfung erfasst; die Nummer einer persönlichen Ausgabe bleibt auf Ihrem Gerät, die Nummer einer Gruppenausgabe wird mit den Mitgliedern dieser Gruppe geteilt – siehe den Abschnitt zur Lotterie der einheitlichen Rechnung)</li>
         <li>Optionale Standortdaten</li>
         <li>Zugriff auf ausgewählte Kalender</li>
         <li>Optionale Apple-Anmeldekennung (nur wenn Sie die geräteübergreifende Lizenzsynchronisierung aktivieren; eine stabile, app-spezifische Kennung, die ausschließlich dazu dient, Ihre PRO-Lizenz auf Ihren Geräten abzugleichen – es werden weder Name noch E-Mail-Adresse angefordert)</li>
@@ -1469,6 +1481,9 @@
   <h3>Aufbewahrung des Fotos nach dem Scan</h3>
   <p>Nach einem erfolgreichen Pick &amp; Pay-Scan wird das Belegfoto für PRO-Abonnenten automatisch an die Gruppenausgabe angehängt; Testnutzer erhalten die aus dem Scan ausgelesenen Angaben, es wird jedoch kein Foto gespeichert oder hochgeladen. Sofern angehängt, wird es hochgeladen und ist für andere Mitglieder derselben Gruppe sichtbar, entsprechend dem an anderer Stelle in dieser Richtlinie beschriebenen Verhalten von Belegfotos.</p>
 
+  <h3>Mit Ihrer Gruppe geteilte Artikel</h3>
+  <p>Wenn Sie eine Gruppenausgabe mit Pick &amp; Pay aufteilen, werden die Artikel des Belegs — Name, Preis und Menge jedes Artikels, wer ihn hatte, Steuer, Trinkgeld, der Name des Geschäfts und die Namen aller Gäste, die Sie auf dem Beleg hinzugefügt haben — mit der Ausgabe in unserer Datenbank (Google Firebase) gespeichert. Alle in der Gruppe sehen sie, wenn sie die Ausgabe öffnen, in der App und in der Web-Version. Ausgaben, die Sie vor dieser Funktion mit Pick &amp; Pay aufgeteilt haben, werden beim nächsten Öffnen der App auf dieselbe Weise geteilt. Wenn Sie die Ausgabe löschen, werden auch ihre Artikel gelöscht.</p>
+
   <h3>Verzicht auf die Funktion</h3>
   <p>Pick &amp; Pay ist vollständig optional. Sie können Gruppenausgaben mit jedem anderen Aufteilungsmodus (Gleich, Nach %, Nach $) teilen, ohne Daten an die Gemini API zu senden. Wenn Sie Pick &amp; Pay nie verwenden, werden keine Belegbilder an Google gesendet.</p>
 
@@ -1486,11 +1501,11 @@
   <p>Ihre App hat das letzte Wort: Die Auswahl Ihrer Freunde ist nur ein Vorschlag, bis Sie auf die Schaltfläche zum Aufteilen tippen und speichern. Das Tippen auf die Schaltfläche zum Aufteilen friert die Auswahl aller ein, bis Sie <strong>Artikel auswählen</strong> wieder öffnen. Der Link wird 7 Tage nach dem Erstellen automatisch gelöscht, ob er genutzt wurde oder nicht. Wenn Sie auf <strong>Nicht mehr teilen</strong> tippen oder Pick &amp; Pay ohne Speichern verlassen, endet der Link, und niemand kann mehr auswählen; seine Daten werden trotzdem erst nach Ablauf der 7 Tage gelöscht. Zum Schutz vor Missbrauch zählen wir, wie viele Links Ihr Konto pro Tag erstellt.</p>
 
     <h2><span class="section-number">5</span>Taiwanesische Lotterie der einheitlichen Rechnung</h2>
-  <p>Taiwanesische elektronische Rechnungen (電子發票) tragen eine Nummer, die zur Teilnahme an der alle zwei Monate stattfindenden staatlichen Lotterie der einheitlichen Rechnung (統一發票) berechtigt. Node Expense bietet eine optionale, <strong>standardmäßig deaktivierte</strong> Funktion, die Ihre gescannten Rechnungsnummern mit den offiziellen Gewinnzahlen abgleicht und Sie über einen möglichen Gewinn benachrichtigt.</p>
-  <p><strong>Nur auf dem Gerät.</strong> Wenn Sie eine taiwanesische elektronische Rechnung scannen, wird die Rechnungsnummer zusammen mit der Ausgabe lokal auf Ihrem Gerät gespeichert – genau wie Ihre übrigen persönlichen Ausgabendaten – und <strong>niemals</strong> auf unsere Server hochgeladen.</p>
-  <p><strong>So funktioniert der Abgleich.</strong> Wenn Sie die Funktion aktivieren (Einstellungen → Benachrichtigungen → Taiwanesische Lotterie der einheitlichen Rechnung), lädt die App die offiziellen Gewinnzahlen – die <strong>öffentliche Informationen</strong> sind – aus unserer Firebase Firestore herunter und vergleicht sie <strong>vollständig auf Ihrem Gerät</strong> mit Ihren Rechnungsnummern. Ihre Rechnungsnummern verlassen niemals Ihr Gerät; für diese Funktion werden keinerlei Informationen über Ihre Rechnungen, Einkäufe oder Identität an uns oder Dritte gesendet.</p>
-  <p><strong>Benachrichtigungen.</strong> Bei einer Übereinstimmung zeigt die App eine lokale Benachrichtigung auf Ihrem Gerät an. Ein möglicher Gewinn ist inoffiziell, bis Sie ihn beim taiwanesischen Finanzministerium bestätigen, und Sie müssen die gedruckte Rechnung aufbewahren, um einen Preis einzulösen.</p>
-  <p><strong>Ihre Wahl.</strong> Die Funktion ist standardmäßig deaktiviert und erfordert Ihre Zustimmung. Sie können sie jederzeit in den Einstellungen deaktivieren; danach werden keine Gewinnzahlen heruntergeladen und keine Abgleiche durchgeführt.</p>
+  <p>Taiwanesische elektronische Rechnungen (電子發票) tragen eine Nummer, die zur Teilnahme an der alle zwei Monate stattfindenden staatlichen Lotterie der einheitlichen Rechnung (統一發票) berechtigt. Node Expense bietet eine optionale, <strong>standardmäßig aktivierte</strong> Funktion, die Ihre gescannten Rechnungsnummern mit den offiziellen Gewinnzahlen abgleicht und Sie über einen möglichen Gewinn benachrichtigt.</p>
+  <p><strong>Wo die Nummer gespeichert wird.</strong> Wenn Sie eine taiwanesische elektronische Rechnung für eine <strong>persönliche</strong> Ausgabe scannen, wird die Rechnungsnummer nur auf Ihrem Gerät mit der Ausgabe gespeichert – wie Ihre übrigen persönlichen Ausgabendaten – und <strong>niemals</strong> auf unsere Server hochgeladen. Bei einer <strong>Gruppenausgabe</strong> werden die Nummer und das Mitglied, das sie gescannt hat (es hat die gedruckte Rechnung), wie die übrigen Daten der Gruppe mit der Gruppenausgabe in unserer Firebase Firestore gespeichert, damit das Gerät jedes Mitglieds sie prüfen kann. Nur die Mitglieder dieser Gruppe können sie lesen. Die Rechnungsnummer wird nie in die Notiz der Ausgabe geschrieben.</p>
+  <p><strong>So funktioniert der Abgleich.</strong> Die Funktion ist aktiv, solange Sie sie nicht ausschalten (in Node Expense: Tab Einstellungen → Benachrichtigungen → Taiwan – Lotterie der einheitlichen Rechnung). Die App lädt die offiziellen Gewinnzahlen – die <strong>öffentliche Informationen</strong> sind – aus unserer Firebase Firestore herunter und vergleicht sie <strong>vollständig auf Ihrem Gerät</strong> mit den Rechnungsnummern auf Ihrem Gerät. Nichts über den Abgleich – welche Nummern geprüft wurden oder ob eine gewonnen hat – wird an uns oder Dritte gesendet.</p>
+  <p><strong>Benachrichtigungen.</strong> Bei einer Übereinstimmung zeigt die App eine lokale Benachrichtigung auf Ihrem Gerät an und beim nächsten Öffnen der App einen Hinweis im Vollbild. Ein möglicher Gewinn ist inoffiziell, bis Sie ihn beim taiwanesischen Finanzministerium bestätigen, und Sie müssen die gedruckte Rechnung aufbewahren, um einen Preis einzulösen.</p>
+  <p><strong>Ihre Wahl.</strong> Die Funktion ist standardmäßig aktiviert und tut nichts, solange Sie keine taiwanesische Rechnung gescannt haben. Sie können sie jederzeit im Tab Einstellungen von Node Expense deaktivieren; danach werden keine Gewinnzahlen heruntergeladen und keine Abgleiche durchgeführt.</p>
 
 <h2><span class="section-number">6</span>Keine Werbung, kein app-übergreifendes Tracking</h2>
   <p>Node Expense zeigt <strong>keine Werbung</strong> – weder im kostenlosen Tarif noch mit einem PRO-Abonnement. Die App <strong>verfolgt Sie nicht</strong> über andere Apps oder Websites hinweg, verwendet nicht das „App-Tracking-Transparency“-Framework von Apple und gibt Ihre Daten nicht an Werbenetzwerke oder Datenhändler weiter. In der App ist kein Werbe-SDK enthalten.</p>
@@ -1514,7 +1529,7 @@
   <ul>
     <li>Persönliche (nicht gruppenspezifische) Ausgabeneinträge</li>
     <li>Einnahmeneinträge (Einnahmen sind immer persönlich und werden nie einer Gruppe hinzugefügt oder hochgeladen)</li>
-    <li>An Ausgaben angehängte taiwanesische elektronische Rechnungsnummern (nur für die optionale Lotterieprüfung verwendet)</li>
+    <li>An Ausgaben angehängte taiwanesische elektronische Rechnungsnummern und bei Gruppenausgaben das Mitglied, das sie gescannt hat (nur für die Lotterieprüfung verwendet)</li>
     <li>Belegfotos persönlicher Ausgaben (PRO-Abonnementfunktion; werden niemals in einen Cloud-Dienst hochgeladen)</li>
     <li>App-Einstellungen und Präferenzen</li>
     <li>Lokale Kopien von Gruppendaten für den Offline-Zugriff</li>
@@ -1609,7 +1624,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-es">
-  <div class="meta"><strong>Última actualización:</strong> 2026-12-15 &nbsp;·&nbsp; <strong>Plataforma:</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Última actualización:</strong> 2026-12-16 &nbsp;·&nbsp; <strong>Plataforma:</strong> iOS, iPadOS, macOS, web</div>
 
   <h2><span class="section-number">1</span>Descripción general</h2>
   <p>Node Expense: Track Together ("nosotros", "nuestro") respeta su privacidad. Esta Política de Privacidad explica qué datos recopila Node Expense, cómo se utilizan y qué opciones tiene al usar Node Expense. Esta política también cubre el sitio web de Node Expense para miembros de grupos (la versión web, en expense-tracker-70311.web.app), que permite a quienes no tienen iPhone, iPad ni Mac unirse a un grupo y ver sus gastos y saldos en un navegador web.</p>
@@ -1632,7 +1647,7 @@
         <li>Imágenes de recibos escaneadas para dividir por artículos mediante Pick &amp; Pay (se envían a la API de Google Gemini para su procesamiento por IA; función de suscripción PRO)</li>
         <li>Foto de perfil opcional, visible para todos los miembros de cualquier grupo al que se una (función de suscripción PRO)</li>
         <li>Foto de grupo opcional, establecida por el administrador del grupo y visible para todos los miembros de ese grupo (función de suscripción PRO)</li>
-        <li>Números de factura electrónica de Taiwán (capturados al escanear una factura electrónica de Taiwán; guardados localmente en su dispositivo para la comprobación opcional de la lotería)</li>
+        <li>Números de factura electrónica de Taiwán (capturados al escanear una factura electrónica de Taiwán, para la comprobación de la lotería; el número de un gasto personal se queda en su dispositivo y el de un gasto de grupo se comparte con los miembros de ese grupo; consulte la sección sobre la lotería de la factura unificada)</li>
         <li>Datos de ubicación opcionales</li>
         <li>Acceso al calendario seleccionado</li>
         <li>Identificador opcional de inicio de sesión de Apple (solo si activa la Sincronización de licencia entre dispositivos; un identificador estable y específico de la app que se usa únicamente para asociar su licencia PRO en sus dispositivos; no se solicita nombre ni correo electrónico)</li>
@@ -1724,6 +1739,9 @@
   <h3>Conservación de la foto tras el escaneo</h3>
   <p>Tras un escaneo exitoso de Pick &amp; Pay, la foto del recibo se adjunta automáticamente al gasto de grupo para los suscriptores PRO; los usuarios en prueba reciben los datos extraídos del escaneo, pero no se almacena ni se sube ninguna foto. Cuando se adjunta, se sube y es visible para otros miembros del mismo grupo, de acuerdo con el comportamiento de las fotos de recibo descrito en otras partes de esta política.</p>
 
+  <h3>Artículos compartidos con su grupo</h3>
+  <p>Cuando divide un gasto de grupo con Pick &amp; Pay, los artículos del recibo — el nombre, el precio y la cantidad de cada artículo, quién lo tomó, los impuestos, la propina, el nombre del establecimiento y los nombres de los invitados que añadió al recibo — se guardan con el gasto en nuestra base de datos (Google Firebase). Todos los miembros del grupo pueden verlos al abrir el gasto, en la app y en la versión web. Los gastos que dividió con Pick &amp; Pay antes de esta función se comparten de la misma manera la próxima vez que abra la app. Al eliminar el gasto se eliminan sus artículos.</p>
+
   <h3>Excluirse</h3>
   <p>Pick &amp; Pay es totalmente opcional. Puede dividir los gastos de grupo utilizando cualquiera de los otros modos de división (Igual, Por %, Por $) sin enviar ningún dato a la API de Gemini. Si nunca utiliza Pick &amp; Pay, no se envían imágenes de recibos a Google.</p>
 
@@ -1741,11 +1759,11 @@
   <p>Su app tiene la última palabra: lo que eligen los amigos son solo sugerencias hasta que usted toque <strong>Dividir</strong> y guarde. Tocar <strong>Dividir</strong> congela lo que eligió cada persona hasta que vuelva a abrir <strong>Seleccionar artículos</strong>. El enlace se elimina automáticamente 7 días después de crearlo, se haya usado o no. Tocar <strong>Dejar de compartir</strong>, o salir de Pick &amp; Pay sin guardar, cierra el enlace para que nadie pueda elegir más; aun así, sus datos se eliminan al cumplirse los 7 días. Para evitar abusos, llevamos un recuento de cuántos enlaces crea su cuenta cada día.</p>
 
     <h2><span class="section-number">5</span>Lotería de la factura unificada de Taiwán</h2>
-  <p>Las facturas electrónicas de Taiwán (電子發票) llevan un número que participa en la lotería de la factura unificada (統一發票) que el gobierno celebra cada dos meses. Node Expense incluye una función opcional y <strong>desactivada de forma predeterminada</strong> que compara los números de sus facturas escaneadas con los números premiados oficiales y le avisa de un posible premio.</p>
-  <p><strong>Solo en el dispositivo.</strong> Cuando escanea una factura electrónica de Taiwán, el número de la factura se guarda localmente en su dispositivo junto con el gasto, exactamente igual que el resto de sus datos de gastos personales, y <strong>nunca se sube</strong> a nuestros servidores.</p>
-  <p><strong>Cómo funciona la comprobación.</strong> Si activa la función (Configuración → Notificaciones → Lotería de la factura unificada de Taiwán), la app descarga los números premiados oficiales —que son <strong>información pública</strong>— desde nuestro Firebase Firestore y los compara con los números de sus facturas <strong>íntegramente en su dispositivo</strong>. Los números de sus facturas nunca salen de su dispositivo; para esta función no se envía a nosotros ni a terceros ninguna información sobre sus facturas, compras o identidad.</p>
-  <p><strong>Notificaciones.</strong> Si un número coincide, la app muestra una notificación local en su dispositivo. Un posible premio no es oficial hasta que lo verifique con el Ministerio de Finanzas de Taiwán, y debe conservar la factura impresa para cobrar cualquier premio.</p>
-  <p><strong>Su elección.</strong> La función está desactivada de forma predeterminada y requiere que usted la active. Puede desactivarla en cualquier momento en Configuración; después no se descargará ningún número premiado ni se realizará ninguna comprobación.</p>
+  <p>Las facturas electrónicas de Taiwán (電子發票) llevan un número que participa en la lotería de la factura unificada (統一發票) que el gobierno celebra cada dos meses. Node Expense incluye una función opcional, <strong>activada de forma predeterminada</strong>, que compara los números de sus facturas escaneadas con los números premiados oficiales y le avisa de un posible premio.</p>
+  <p><strong>Dónde se guarda el número.</strong> Cuando escanea una factura electrónica de Taiwán para un gasto <strong>personal</strong>, el número de la factura se guarda solo en su dispositivo junto con el gasto, igual que el resto de sus datos de gastos personales, y <strong>nunca se sube</strong> a nuestros servidores. En un gasto de <strong>grupo</strong>, el número —y qué miembro lo escaneó, ya que esa persona tiene la factura impresa— se guarda con el gasto del grupo en nuestro Firebase Firestore, como el resto de los datos del grupo, para que el dispositivo de cada miembro pueda comprobarlo. Solo los miembros de ese grupo pueden leerlo. El número de la factura nunca se escribe en la nota del gasto.</p>
+  <p><strong>Cómo funciona la comprobación.</strong> La función está activada salvo que la desactive (en Node Expense: pestaña Ajustes → Notificaciones → Lotería de la factura unificada de Taiwán). La app descarga los números premiados oficiales —que son <strong>información pública</strong>— desde nuestro Firebase Firestore y los compara con los números de factura de su dispositivo <strong>íntegramente en su dispositivo</strong>. No se envía a nosotros ni a terceros nada sobre la comprobación: ni qué números se comprobaron ni si alguno ganó.</p>
+  <p><strong>Notificaciones.</strong> Si un número coincide, la app muestra una notificación local en su dispositivo y un aviso a pantalla completa la próxima vez que abra la app. Un posible premio no es oficial hasta que lo verifique con el Ministerio de Finanzas de Taiwán, y debe conservar la factura impresa para cobrar cualquier premio.</p>
+  <p><strong>Su elección.</strong> La función está activada de forma predeterminada y no hace nada hasta que escanee una factura de Taiwán. Puede desactivarla en cualquier momento en la pestaña Ajustes de Node Expense; después no se descargará ningún número premiado ni se realizará ninguna comprobación.</p>
 
 <h2><span class="section-number">6</span>Sin publicidad ni seguimiento entre apps</h2>
   <p>Node Expense <strong>no muestra ningún anuncio</strong>, ni en el nivel gratuito ni con una suscripción PRO. La app <strong>no</strong> le realiza seguimiento a través de otras apps o sitios web, no utiliza el marco de Transparencia de seguimiento en apps (App Tracking Transparency) de Apple y no comparte sus datos con redes publicitarias ni intermediarios de datos. La app no incluye ningún SDK de publicidad.</p>
@@ -1769,7 +1787,7 @@
   <ul>
     <li>Registros de gastos personales (no de grupo)</li>
     <li>Registros de ingresos (los ingresos son siempre personales: nunca se añaden a un grupo ni se suben a la nube)</li>
-    <li>Números de factura electrónica de Taiwán adjuntos a los gastos (utilizados solo para la comprobación opcional de la lotería)</li>
+    <li>Números de factura electrónica de Taiwán adjuntos a los gastos y, en los gastos de grupo, qué miembro los escaneó (utilizados solo para la comprobación de la lotería)</li>
     <li>Fotos de recibos de gastos personales (función de suscripción PRO; nunca se cargan en ningún servicio en la nube)</li>
     <li>Configuración y preferencias de la app</li>
     <li>Copias locales de datos de grupo para acceso sin conexión</li>
@@ -1864,7 +1882,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-fr">
-  <div class="meta"><strong>Dernière mise à jour :</strong> 2026-12-15 &nbsp;·&nbsp; <strong>Plateforme :</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Dernière mise à jour :</strong> 2026-12-16 &nbsp;·&nbsp; <strong>Plateforme :</strong> iOS, iPadOS, macOS, web</div>
 
   <h2><span class="section-number">1</span>Aperçu</h2>
   <p>Node Expense : Track Together (« nous », « notre ») respecte votre vie privée. Cette Politique de Confidentialité explique quelles données Node Expense collecte, comment elles sont utilisées et quels choix vous avez lors de l'utilisation de Node Expense. Cette politique couvre aussi le site web de Node Expense destiné aux membres des groupes (la version web, à l'adresse expense-tracker-70311.web.app), qui permet aux personnes sans iPhone, iPad ni Mac de rejoindre un groupe et d'en voir les dépenses et les soldes dans un navigateur web.</p>
@@ -1887,7 +1905,7 @@
         <li>Images de reçus scannées pour le partage par article via Pick &amp; Pay (envoyées à l'API Google Gemini pour traitement par IA ; fonctionnalité d'abonnement PRO)</li>
         <li>Photo de profil optionnelle, visible par tous les membres de chaque groupe que vous rejoignez (fonctionnalité d'abonnement PRO)</li>
         <li>Photo de groupe optionnelle, définie par l'admin du groupe et visible par tous les membres de ce groupe (fonctionnalité d'abonnement PRO)</li>
-        <li>Numéros de facture électronique taïwanaise (capturés lors du scan d'une facture électronique taïwanaise ; enregistrés localement sur votre appareil pour la vérification facultative de la loterie)</li>
+        <li>Numéros de facture électronique taïwanaise (capturés lors du scan d'une facture électronique taïwanaise, pour la vérification de la loterie ; le numéro d'une dépense personnelle reste sur votre appareil, celui d'une dépense de groupe est partagé avec les membres de ce groupe — voir la section sur la loterie de la facture unifiée)</li>
         <li>Données de localisation optionnelles</li>
         <li>Accès au calendrier sélectionné</li>
         <li>Identifiant de connexion Apple optionnel (uniquement si vous activez la Synchronisation de licence entre appareils ; un identifiant stable et propre à l'app, utilisé uniquement pour associer votre licence PRO sur vos appareils — aucun nom ni e-mail n'est demandé)</li>
@@ -1979,6 +1997,9 @@
   <h3>Conservation de la photo après la numérisation</h3>
   <p>Après un scan Pick &amp; Pay réussi, la photo du reçu est automatiquement attachée à la dépense de groupe pour les abonnés PRO ; les utilisateurs en période d'essai reçoivent les informations extraites du scan, mais aucune photo n'est stockée ni téléversée. Lorsqu'elle est jointe, elle est téléchargée et visible par les autres membres du même groupe, conformément au comportement des photos de reçus décrit ailleurs dans cette politique.</p>
 
+  <h3>Articles partagés avec votre groupe</h3>
+  <p>Lorsque vous partagez une dépense de groupe avec Pick &amp; Pay, les articles du reçu — le nom, le prix et la quantité de chaque article, qui l'a pris, la taxe, le pourboire, le nom du commerce et les noms des invités ajoutés au reçu — sont enregistrés avec la dépense dans notre base de données (Google Firebase). Tous les membres du groupe peuvent les voir en ouvrant la dépense, dans l'app et dans la version web. Les dépenses partagées avec Pick &amp; Pay avant l'ajout de cette fonction sont partagées de la même façon à la prochaine ouverture de l'app. Supprimer la dépense supprime ses articles.</p>
+
   <h3>Refuser</h3>
   <p>Pick &amp; Pay est entièrement optionnel. Vous pouvez répartir les dépenses de groupe en utilisant n'importe quel autre mode de partage (Égal, Par %, Par $) sans envoyer aucune donnée à l'API Gemini. Si vous n'utilisez jamais Pick &amp; Pay, aucune image de reçu n'est envoyée à Google.</p>
 
@@ -1996,11 +2017,11 @@
   <p>Votre app a le dernier mot : les choix de vos amis ne sont que des suggestions tant que vous n'avez pas appuyé sur <strong>Diviser</strong> et enregistré. Appuyer sur <strong>Diviser</strong> fige les choix de chacun jusqu'à ce que vous rouviez <strong>Sélectionner les articles</strong>. Le lien est supprimé automatiquement 7 jours après sa création, qu'il ait servi ou non. Appuyer sur <strong>Arrêter le partage</strong>, ou quitter Pick &amp; Pay sans enregistrer, met fin au lien : plus personne ne peut choisir ; ses données ne sont toutefois supprimées qu'au bout des 7 jours. Pour éviter les abus, nous comptons le nombre de liens que votre compte crée chaque jour.</p>
 
     <h2><span class="section-number">5</span>Loterie de la facture unifiée de Taïwan</h2>
-  <p>Les factures électroniques taïwanaises (電子發票) portent un numéro éligible à la loterie de la facture unifiée (統一發票) organisée tous les deux mois par le gouvernement. Node Expense propose une fonctionnalité facultative et <strong>désactivée par défaut</strong> qui compare les numéros de vos factures scannées aux numéros gagnants officiels et vous avertit d'un gain possible.</p>
-  <p><strong>Uniquement sur l'appareil.</strong> Lorsque vous scannez une facture électronique taïwanaise, le numéro de la facture est enregistré localement sur votre appareil avec la dépense, exactement comme vos autres données de dépenses personnelles, et n'est <strong>jamais téléversé</strong> vers nos serveurs.</p>
-  <p><strong>Fonctionnement de la vérification.</strong> Si vous activez la fonctionnalité (Réglages → Notifications → Loterie de la facture unifiée de Taïwan), l'app télécharge les numéros gagnants officiels — qui sont des <strong>informations publiques</strong> — depuis notre Firebase Firestore et les compare à vos numéros de factures <strong>entièrement sur votre appareil</strong>. Vos numéros de factures ne quittent jamais votre appareil ; pour cette fonctionnalité, aucune information sur vos factures, vos achats ou votre identité n'est envoyée à nous ou à un tiers.</p>
-  <p><strong>Notifications.</strong> En cas de correspondance, l'app affiche une notification locale sur votre appareil. Un gain possible n'est pas officiel tant que vous ne l'avez pas vérifié auprès du ministère des Finances de Taïwan, et vous devez conserver la facture imprimée pour encaisser un prix.</p>
-  <p><strong>Votre choix.</strong> La fonctionnalité est désactivée par défaut et nécessite votre consentement. Vous pouvez la désactiver à tout moment dans les Réglages ; ensuite, aucun numéro gagnant n'est téléchargé et aucune vérification n'est effectuée.</p>
+  <p>Les factures électroniques taïwanaises (電子發票) portent un numéro éligible à la loterie de la facture unifiée (統一發票) organisée tous les deux mois par le gouvernement. Node Expense propose une fonctionnalité facultative, <strong>activée par défaut</strong>, qui compare les numéros de vos factures scannées aux numéros gagnants officiels et vous avertit d'un gain possible.</p>
+  <p><strong>Où le numéro est conservé.</strong> Lorsque vous scannez une facture électronique taïwanaise pour une dépense <strong>personnelle</strong>, le numéro de la facture est enregistré uniquement sur votre appareil avec la dépense, comme vos autres données de dépenses personnelles, et n'est <strong>jamais téléversé</strong> vers nos serveurs. Pour une dépense de <strong>groupe</strong>, le numéro — et le membre qui l'a scanné, puisque c'est lui qui a la facture imprimée — est enregistré avec la dépense du groupe dans notre Firebase Firestore, comme le reste des données du groupe, pour que l'appareil de chaque membre puisse le vérifier. Seuls les membres de ce groupe peuvent le lire. Le numéro de la facture n'est jamais écrit dans la note de la dépense.</p>
+  <p><strong>Fonctionnement de la vérification.</strong> La fonctionnalité est active tant que vous ne la désactivez pas (dans Node Expense : onglet Réglages → Notifications → Loterie de la facture unifiée de Taïwan). L'app télécharge les numéros gagnants officiels — qui sont des <strong>informations publiques</strong> — depuis notre Firebase Firestore et les compare aux numéros de factures de votre appareil <strong>entièrement sur votre appareil</strong>. Rien sur la vérification — quels numéros ont été vérifiés, ni si l'un d'eux a gagné — n'est envoyé à nous ou à un tiers.</p>
+  <p><strong>Notifications.</strong> En cas de correspondance, l'app affiche une notification locale sur votre appareil, et un avis en plein écran la prochaine fois que vous ouvrez l'app. Un gain possible n'est pas officiel tant que vous ne l'avez pas vérifié auprès du ministère des Finances de Taïwan, et vous devez conserver la facture imprimée pour encaisser un prix.</p>
+  <p><strong>Votre choix.</strong> La fonctionnalité est activée par défaut et ne fait rien tant que vous n'avez pas scanné de facture taïwanaise. Vous pouvez la désactiver à tout moment dans l'onglet Réglages de Node Expense ; ensuite, aucun numéro gagnant n'est téléchargé et aucune vérification n'est effectuée.</p>
 
 <h2><span class="section-number">6</span>Aucune publicité ni suivi inter-apps</h2>
   <p>Node Expense n'affiche <strong>aucune publicité</strong> — ni dans le niveau gratuit, ni avec un abonnement PRO. L'app <strong>ne vous suit pas</strong> à travers d'autres apps ou sites web, n'utilise pas le cadre de Transparence du suivi des apps (App Tracking Transparency) d'Apple et ne partage pas vos données avec des réseaux publicitaires ou des courtiers en données. L'app ne contient aucun SDK publicitaire.</p>
@@ -2024,7 +2045,7 @@
   <ul>
     <li>Enregistrements de dépenses personnelles (hors groupe)</li>
     <li>Enregistrements de revenus (les revenus sont toujours personnels : ils ne sont jamais ajoutés à un groupe ni envoyés en ligne)</li>
-    <li>Numéros de facture électronique taïwanaise joints aux dépenses (utilisés uniquement pour la vérification facultative de la loterie)</li>
+    <li>Numéros de facture électronique taïwanaise joints aux dépenses et, pour les dépenses de groupe, le membre qui les a scannés (utilisés uniquement pour la vérification de la loterie)</li>
     <li>Photos de reçus des dépenses personnelles (fonctionnalité d'abonnement PRO ; jamais téléversées vers un service cloud)</li>
     <li>Paramètres et préférences de l'app</li>
     <li>Copies locales des données de groupe pour un accès hors ligne</li>
@@ -2120,7 +2141,7 @@
 </div>
 <!-- ========== KOREAN ========== -->
 <div class="lang-content" hidden id="lang-ko">
-  <div class="meta"><strong>최종 업데이트:</strong> 2026-12-15 &nbsp;·&nbsp; <strong>플랫폼:</strong> iOS, iPadOS, macOS, 웹</div>
+  <div class="meta"><strong>최종 업데이트:</strong> 2026-12-16 &nbsp;·&nbsp; <strong>플랫폼:</strong> iOS, iPadOS, macOS, 웹</div>
 
   <h2><span class="section-number">1</span>개요</h2>
   <p>Node Expense: Track Together(이하 "당사")는 귀하의 개인정보를 소중히 여깁니다. 본 개인정보처리방침은 Node Expense가 수집하는 데이터, 사용 방법, 그리고 귀하의 선택권에 대해 설명합니다. 본 방침은 그룹 멤버를 위한 Node Expense 웹사이트(웹 버전, expense-tracker-70311.web.app)에도 적용됩니다. 웹 버전에서는 iPhone, iPad, Mac이 없는 사람도 웹 브라우저에서 그룹에 참가하고 그룹의 지출과 잔액을 확인할 수 있습니다.</p>
@@ -2143,7 +2164,7 @@
         <li>Pick &amp; Pay 를 통한 항목별 분할용으로 스캔된 영수증 이미지 (AI 처리를 위해 Google Gemini API 로 전송됨; PRO 구독 기능)</li>
         <li>선택적 프로필 사진 — 참가하는 모든 그룹의 멤버에게 표시됨 (PRO 구독 기능)</li>
         <li>선택적 그룹 사진 — 그룹 관리자가 설정하며 해당 그룹의 모든 멤버에게 표시됨 (PRO 구독 기능)</li>
-        <li>대만 전자영수증 번호(대만 전자영수증을 스캔할 때 캡처되며, 선택적 통일발표 복권 대조를 위해 기기에 로컬로 저장됨)</li>
+        <li>대만 전자영수증 번호(대만 전자영수증을 스캔할 때 통일발표 복권 대조를 위해 캡처됨. 개인 지출의 번호는 기기에만 남고, 그룹 지출의 번호는 해당 그룹의 멤버와 공유됨. 통일발표 복권 항목 참조)</li>
         <li>선택적 위치 데이터</li>
         <li>선택한 캘린더 접근 권한</li>
         <li>선택적 Apple 로그인 식별자(‘기기 간 라이선스 동기화’를 켠 경우에만 해당; 안정적이고 앱에 한정된 식별자로, 귀하의 기기 간에 PRO 라이선스를 대조하는 용도로만 사용되며 이름이나 이메일은 요청하지 않습니다)</li>
@@ -2235,6 +2256,9 @@
   <h3>스캔 후 사진 보관</h3>
   <p>Pick &amp; Pay 스캔이 성공하면, PRO 구독자의 경우 영수증 사진이 그룹 지출의 영수증 사진으로 자동 첨부됩니다. 체험판 사용자는 스캔으로 추출된 정보를 받을 수 있지만 사진은 저장되거나 업로드되지 않습니다. 첨부된 경우 이 사진은 업로드되며 동일 그룹의 다른 멤버에게 표시됩니다. 본 정책의 다른 부분에서 설명하는 영수증 사진 동작과 동일합니다.</p>
 
+  <h3>그룹과 공유되는 항목</h3>
+  <p>귀하가 Pick &amp; Pay로 그룹 지출을 나누면 영수증의 항목(각 항목의 이름, 가격, 수량, 누가 먹었는지, 세금, 팁, 상호, 영수증에 추가한 게스트 이름)이 지출과 함께 당사 데이터베이스(Google Firebase)에 저장됩니다. 그룹의 모든 사람이 앱과 웹 버전에서 해당 지출을 열면 볼 수 있습니다. 이 기능이 추가되기 전에 Pick &amp; Pay로 나눈 지출도 다음에 앱을 열 때 같은 방식으로 공유됩니다. 지출을 삭제하면 해당 항목도 삭제됩니다.</p>
+
   <h3>거부</h3>
   <p>Pick &amp; Pay 는 전적으로 선택 사항입니다. 다른 분할 모드(균등, % 별, $ 별) 중 어떤 것을 사용해서도 Gemini API 에 데이터를 전송하지 않고 그룹 지출을 분할할 수 있습니다. Pick &amp; Pay 를 한 번도 사용하지 않으면, 영수증 이미지가 Google 로 전송되지 않습니다.</p>
 
@@ -2252,11 +2276,11 @@
   <p>최종 결정은 귀하의 앱에서 이루어집니다. <strong>분할</strong>을 탭하고 저장하기 전까지 친구의 선택은 제안일 뿐입니다. <strong>분할</strong>을 탭하면 <strong>항목 선택</strong>을 다시 열 때까지 모든 사람의 선택이 고정됩니다. 링크는 사용 여부와 관계없이 만든 지 7일 후 자동으로 삭제됩니다. <strong>공유 중지</strong>를 탭하거나 저장하지 않고 Pick &amp; Pay를 나가면 링크가 종료되어 더 이상 아무도 고를 수 없지만, 데이터는 7일이 지난 시점에 삭제됩니다. 악용을 막기 위해 귀하의 계정이 하루에 만든 링크 수를 기록합니다.</p>
 
     <h2><span class="section-number">5</span>대만 통일발표 복권</h2>
-  <p>대만 전자영수증(電子發票)에는 정부가 2개월마다 시행하는 통일발표 복권(統一發票)의 대상이 되는 번호가 기재되어 있습니다. Node Expense는 스캔한 영수증 번호를 공식 당첨 번호와 대조하여 당첨 가능성을 알려주는 선택적이고 <strong>기본적으로 꺼져 있는</strong> 기능을 제공합니다.</p>
-  <p><strong>기기에서만 처리.</strong> 대만 전자영수증을 스캔하면 영수증 번호가 해당 지출과 함께 기기에 로컬로 저장되며, 이는 다른 개인 지출 데이터와 완전히 동일하게 처리되어 당사 서버에 <strong>업로드되지 않습니다</strong>.</p>
-  <p><strong>대조 방식.</strong> 이 기능을 켜면(설정 → 알림 → 대만 통일발표 복권) 앱이 <strong>공개 정보</strong>인 공식 당첨 번호를 당사 Firebase Firestore에서 다운로드하여 <strong>전적으로 기기에서</strong> 귀하의 영수증 번호와 대조합니다. 귀하의 영수증 번호는 기기를 벗어나지 않으며, 이 기능을 위해 귀하의 영수증, 구매 또는 신원에 관한 어떠한 정보도 당사나 제3자에게 전송되지 않습니다.</p>
-  <p><strong>알림.</strong> 번호가 일치하면 앱이 기기에 로컬 알림을 표시합니다. 당첨 가능성은 대만 재정부에서 확인하기 전까지 공식적인 것이 아니며, 상금을 수령하려면 인쇄된 영수증을 보관해야 합니다.</p>
-  <p><strong>귀하의 선택.</strong> 이 기능은 기본적으로 꺼져 있으며 귀하가 직접 켜야 합니다. 언제든지 설정에서 끌 수 있으며, 끄면 당첨 번호가 다운로드되지 않고 어떠한 대조도 수행되지 않습니다.</p>
+  <p>대만 전자영수증(電子發票)에는 정부가 2개월마다 시행하는 통일발표 복권(統一發票)의 대상이 되는 번호가 기재되어 있습니다. Node Expense는 스캔한 영수증 번호를 공식 당첨 번호와 대조하여 당첨 가능성을 알려주는 선택적인 기능을 제공하며, 이 기능은 <strong>기본적으로 켜져 있습니다</strong>.</p>
+  <p><strong>번호가 보관되는 곳.</strong> <strong>개인</strong> 지출로 대만 전자영수증을 스캔하면 영수증 번호는 해당 지출과 함께 기기에만 저장되며, 다른 개인 지출 데이터와 마찬가지로 당사 서버에 <strong>업로드되지 않습니다</strong>. <strong>그룹</strong> 지출의 경우, 번호와 그것을 스캔한 멤버(인쇄된 영수증을 가진 사람)는 그룹의 다른 데이터와 마찬가지로 그룹 지출과 함께 당사 Firebase Firestore에 저장되어, 각 멤버의 기기에서 대조할 수 있습니다. 해당 그룹의 멤버만 읽을 수 있습니다. 영수증 번호는 지출의 메모에 기록되지 않습니다.</p>
+  <p><strong>대조 방식.</strong> 이 기능은 끄지 않는 한 켜져 있습니다(Node Expense에서: 설정 탭 → 알림 → 대만 통일발표 복권). 앱이 <strong>공개 정보</strong>인 공식 당첨 번호를 당사 Firebase Firestore에서 다운로드하여 <strong>전적으로 기기에서</strong> 기기에 있는 영수증 번호와 대조합니다. 대조에 관한 어떠한 정보(어떤 번호를 대조했는지, 당첨되었는지)도 당사나 제3자에게 전송되지 않습니다.</p>
+  <p><strong>알림.</strong> 번호가 일치하면 앱이 기기에 로컬 알림을 표시하고, 다음에 앱을 열 때 전체 화면 안내를 표시합니다. 당첨 가능성은 대만 재정부에서 확인하기 전까지 공식적인 것이 아니며, 상금을 수령하려면 인쇄된 영수증을 보관해야 합니다.</p>
+  <p><strong>귀하의 선택.</strong> 이 기능은 기본적으로 켜져 있으며, 대만 영수증을 스캔하기 전까지는 아무 작업도 하지 않습니다. 언제든지 Node Expense의 설정 탭에서 끌 수 있으며, 끄면 당첨 번호가 다운로드되지 않고 어떠한 대조도 수행되지 않습니다.</p>
 
 <h2><span class="section-number">6</span>광고 없음 · 앱 간 추적 없음</h2>
   <p>Node Expense는 무료 등급에서도, PRO 구독에서도 <strong>어떠한 광고도 표시하지 않습니다</strong>. 이 앱은 다른 앱이나 웹사이트에 걸쳐 귀하를 <strong>추적하지 않으며</strong>, Apple의 앱 추적 투명성(App Tracking Transparency) 프레임워크를 사용하지 않고, 귀하의 데이터를 광고 네트워크나 데이터 브로커와 공유하지 않습니다. 앱에는 어떠한 광고 SDK도 포함되어 있지 않습니다.</p>
@@ -2280,7 +2304,7 @@
   <ul>
     <li>개인(비그룹) 지출 기록</li>
     <li>수입 기록 (수입은 항상 개인 기록이며 그룹에 추가되거나 업로드되지 않습니다)</li>
-    <li>지출에 첨부된 대만 전자영수증 번호(선택적 통일발표 복권 대조에만 사용)</li>
+    <li>지출에 첨부된 대만 전자영수증 번호와, 그룹 지출의 경우 그것을 스캔한 멤버(통일발표 복권 대조에만 사용)</li>
     <li>개인 지출의 영수증 사진 (PRO 구독 기능; 어떠한 클라우드 서비스에도 업로드되지 않음)</li>
     <li>앱 설정 및 환경설정</li>
     <li>오프라인 접근을 위한 그룹 데이터 로컬 복사본</li>
