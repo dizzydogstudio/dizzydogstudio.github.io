@@ -705,6 +705,15 @@
     </div>
     <div class="faq-item">
       <button class="faq-question" onclick="toggleFaq(this)">
+        How do I create an expense report for a trip?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <strong>1. Make a group for the trip.</strong> Tap the <strong>Groups</strong> tab <span class="arrow">→</span> tap <strong>+</strong> in the top right <span class="arrow">→</span> <strong>Create Group</strong>, and give it the trip's name. It can be just you, or you can invite the people travelling with you. Add every expense from the trip to this group. Creating a group needs PRO or the free trial.<br><br><strong>2. Scan the receipt for each expense.</strong> When you add an expense, tap the <strong>camera icon</strong> next to the amount and point it at the receipt. The photo is attached to the expense, and the merchant's name goes on the first line of the note. On the second line, type the business purpose, for example "Client dinner with Acme". Check the first line before you save: if the merchant name is missing or wrong, fix it, because it becomes the <strong>Merchant</strong> in the report. For a Taiwan e-invoice, if item lines appear below the merchant, replace them with the purpose.<br><br><strong>3. Export the report.</strong> Open the group <span class="arrow">→</span> tap <strong>⋯</strong> <span class="arrow">→</span> <strong>Export Expense Report</strong>, then save or share the PDF. Expense reports need a PRO subscription.<br><br>The report covers <strong>only the expenses you paid</strong> in that group. It includes:<ul style="margin:8px 0 8px 18px; padding:0;"><li>Each expense with its date, type (category), merchant, purpose and amount. Refunds are subtracted from the total.</li><li>A <strong>Summary by Category</strong>.</li><li>A <strong>Total Reimbursable</strong> in your default currency (<strong>Settings</strong> <span class="arrow">→</span> <strong>Currency &amp; Categories</strong> <span class="arrow">→</span> <strong>Default Currency</strong>). Other currencies are converted at approximate exchange rates, and the report shows the date of the rates. If rates can't be loaded, you get a subtotal for each currency instead.</li><li>Your receipt photos at the end, one per page.</li></ul>If you haven't paid for anything in the group, you'll see <strong>No Expenses to Report</strong>.<br><br>This is different from <strong>Export as PDF (Report)</strong>, which shows the whole group's spending and balances for everyone. The Expense Report covers only what you're owed back.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
         What happens to receipt photos in a backup or export? Which export format carries the photo data?
         <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
       </button>
@@ -1253,6 +1262,15 @@
       </button>
       <div class="faq-answer">
         點選<strong>設定</strong> <span class="arrow">→</span> <strong>資料與隱私</strong> <span class="arrow">→</span> <strong>資料遷移</strong> <span class="arrow">→</span> <strong>匯出所有資料</strong>。可選擇 <strong>JSON</strong>（用於重新匯入）、<strong>CSV</strong>（用於試算表）或 <strong>PDF</strong>（用於列印或分享）。匯出功能需要 PRO 訂閱或有效的免費試用期。<br><br>JSON 備份會依循<strong>資料與隱私</strong> <span class="arrow">→</span> <strong>資料保留</strong>中的<strong>加密備份檔案</strong>設定。開啟時，JSON 檔案會加密，無法以文字編輯器開啟——請在登入相同 iCloud 鑰匙圈的裝置上匯入 Node Expense 來還原。CSV 與 PDF 一律不會加密。
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        如何為旅程建立報支單？
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <strong>1. 為這趟旅程建立群組。</strong>點選<strong>群組</strong>分頁 <span class="arrow">→</span> 點選右上角的 <strong>+</strong> <span class="arrow">→</span> <strong>建立群組</strong>，並以旅程名稱命名。群組可以只有您一人，也可以邀請同行的旅伴。將這趟旅程的所有支出都加入此群組。建立群組需要 PRO 或免費試用。<br><br><strong>2. 為每筆支出掃描收據。</strong>新增支出時，點選金額旁的<strong>相機圖示</strong>並對準收據。照片會附加到這筆支出，商家名稱會填入備註的第一行。請在第二行輸入公務用途，例如與客戶聚餐。儲存前請確認第一行：若商家名稱缺漏或有誤，請修正，因為它會成為報支單中的<strong>商家</strong>。若是台灣電子發票，商家下方可能會出現品項，請將這些行改為用途。<br><br><strong>3. 匯出報支單。</strong>開啟群組 <span class="arrow">→</span> 點選 <strong>⋯</strong> <span class="arrow">→</span> <strong>匯出報支單</strong>，然後儲存或分享 PDF。報支單需要 PRO 訂閱。<br><br>報支單<strong>只包含您在該群組中付款的支出</strong>，內容包括：<ul style="margin:8px 0 8px 18px; padding:0;"><li>每筆支出的日期、類型（類別）、商家、用途與金額。退款會從總額中扣除。</li><li><strong>依類別彙總</strong>。</li><li>以您的預設貨幣計算的<strong>應報支總額</strong>（<strong>設定</strong> <span class="arrow">→</span> <strong>貨幣與分類</strong> <span class="arrow">→</span> <strong>預設貨幣</strong>）。其他貨幣會以參考匯率換算，報支單上會註明匯率日期。若無法取得匯率，則改為各貨幣分別小計。</li><li>收據照片附在最後，每頁一張。</li></ul>若您在群組中沒有付過任何款項，會看到<strong>沒有可報支的費用</strong>。<br><br>這與<strong>匯出為 PDF（報告）</strong>不同：後者顯示整個群組所有人的支出與餘額，報支單則只列出應退還給您的款項。
       </div>
     </div>
     <div class="faq-item">
@@ -1809,6 +1827,15 @@
     </div>
     <div class="faq-item">
       <button class="faq-question" onclick="toggleFaq(this)">
+        如何为旅程创建报销单？
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <strong>1. 为这趟旅程创建群组。</strong>轻点<strong>群组</strong>标签页 <span class="arrow">→</span> 轻点右上角的 <strong>+</strong> <span class="arrow">→</span> <strong>创建群组</strong>，并以旅程名称命名。群组可以只有您一人，也可以邀请同行的旅伴。将这趟旅程的所有支出都加入此群组。创建群组需要 PRO 或免费试用。<br><br><strong>2. 为每笔支出扫描收据。</strong>添加支出时，轻点金额旁的<strong>相机图标</strong>并对准收据。照片会附加到这笔支出，商家名称会填入备注的第一行。请在第二行输入商务用途，例如与客户聚餐。保存前请确认第一行：如果商家名称缺失或有误，请修改，因为它会成为报销单中的<strong>商家</strong>。如果是台湾电子发票，商家下方可能会出现商品明细，请将这些行改为用途。<br><br><strong>3. 导出报销单。</strong>打开群组 <span class="arrow">→</span> 轻点 <strong>⋯</strong> <span class="arrow">→</span> <strong>导出报销单</strong>，然后存储或分享 PDF。报销单需要 PRO 订阅。<br><br>报销单<strong>只包含您在该群组中付款的支出</strong>，内容包括：<ul style="margin:8px 0 8px 18px; padding:0;"><li>每笔支出的日期、类型（类别）、商家、用途和金额。退款会从总额中扣除。</li><li><strong>按类别汇总</strong>。</li><li>以您的默认货币计算的<strong>应报销总额</strong>（<strong>设置</strong> <span class="arrow">→</span> <strong>货币与分类</strong> <span class="arrow">→</span> <strong>默认货币</strong>）。其他货币按参考汇率换算，报销单上会注明汇率日期。如果无法获取汇率，则改为按各货币分别小计。</li><li>收据照片附在最后，每页一张。</li></ul>如果您在群组中没有付过任何款项，会看到<strong>没有可报销的费用</strong>。<br><br>这与<strong>导出为 PDF（报告）</strong>不同：后者显示整个群组所有人的支出和余额，报销单则只列出应退还给您的款项。
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
         备份或导出时，收据照片会发生什么？哪种导出格式会包含照片数据？
         <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
       </button>
@@ -2357,6 +2384,15 @@
       </button>
       <div class="faq-answer">
         <strong>設定</strong>をタップ <span class="arrow">→</span> <strong>データとプライバシー</strong> <span class="arrow">→</span> <strong>データ移行</strong> <span class="arrow">→</span> <strong>すべてのデータを書き出し</strong>。<strong>JSON</strong>（再インポート用）、<strong>CSV</strong>（スプレッドシート用）、または <strong>PDF</strong>（印刷や共有用）から選択。エクスポートには PRO サブスクリプションまたは有効な無料トライアルが必要です。<br><br>JSON バックアップは<strong>データとプライバシー</strong> <span class="arrow">→</span> <strong>データ保存期間</strong>の<strong>バックアップファイルを暗号化</strong>の設定に従います。オンの場合、JSON ファイルは暗号化されてテキストエディタでは開けません。同じ iCloud キーチェーンにサインインしたデバイスで Node Expense にインポートして復元してください。CSV と PDF は暗号化されません。
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        旅行の経費精算書を作るには？
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <strong>1. 旅行用のグループを作成します。</strong><strong>グループ</strong>タブをタップ <span class="arrow">→</span> 右上の <strong>+</strong> をタップ <span class="arrow">→</span> <strong>グループを作成</strong>をタップし、旅行の名前を付けます。自分だけで使っても、同行者を招待してもかまいません。旅行中の支出はすべてこのグループに追加してください。グループの作成には PRO または無料トライアルが必要です。<br><br><strong>2. 支出ごとにレシートをスキャンします。</strong>支出を追加するときに、金額横の<strong>カメラアイコン</strong>をタップしてレシートに向けます。写真が支出に添付され、店名がメモの1行目に入ります。2行目には、取引先との会食など業務上の用途を入力してください。保存する前に1行目を確認し、店名が抜けていたり間違っていたりしたら修正してください。精算書の<strong>支払先</strong>になります。台湾の電子発票の場合、店名の下に品目の行が表示されることがあります。その行は用途に置き換えてください。<br><br><strong>3. 精算書を書き出します。</strong>グループを開く <span class="arrow">→</span> <strong>⋯</strong> をタップ <span class="arrow">→</span> <strong>経費精算書を書き出す</strong>をタップし、PDF を保存または共有します。経費精算書には PRO サブスクリプションが必要です。<br><br>精算書には、そのグループで<strong>あなたが支払った支出だけ</strong>が載ります。内容は次のとおりです。<ul style="margin:8px 0 8px 18px; padding:0;"><li>各支出の日付、種類（カテゴリ）、支払先、用途、金額。返金は合計から差し引かれます。</li><li><strong>カテゴリ別集計</strong>。</li><li>デフォルト通貨での<strong>精算合計額</strong>（<strong>設定</strong> <span class="arrow">→</span> <strong>通貨とカテゴリー</strong> <span class="arrow">→</span> <strong>デフォルト通貨</strong>）。ほかの通貨はおおよその為替レートで換算され、レートの日付も記載されます。レートを取得できない場合は、通貨ごとの小計になります。</li><li>最後にレシートの写真（1ページに1枚）。</li></ul>グループで何も支払っていない場合は、<strong>精算する経費がありません</strong>と表示されます。<br><br><strong>PDFとして書き出し（レポート）</strong>とは別のものです。そちらはグループ全員の支出と残高を示し、経費精算書はあなたに払い戻される分だけをまとめます。
       </div>
     </div>
     <div class="faq-item">
@@ -2926,6 +2962,15 @@
     </div>
     <div class="faq-item">
       <button class="faq-question" onclick="toggleFaq(this)">
+        Wie erstelle ich eine Spesenabrechnung für eine Reise?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <strong>1. Erstellen Sie eine Gruppe für die Reise.</strong> Tippen Sie auf den Tab <strong>Gruppen</strong> <span class="arrow">→</span> tippen Sie oben rechts auf <strong>+</strong> <span class="arrow">→</span> <strong>Gruppe erstellen</strong>, und benennen Sie sie nach der Reise. Sie können die Gruppe allein nutzen oder Ihre Mitreisenden einladen. Fügen Sie alle Ausgaben der Reise dieser Gruppe hinzu. Zum Erstellen einer Gruppe brauchen Sie PRO oder die kostenlose Testversion.<br><br><strong>2. Scannen Sie zu jeder Ausgabe den Beleg.</strong> Tippen Sie beim Hinzufügen einer Ausgabe auf das <strong>Kamerasymbol</strong> neben dem Betrag und richten Sie die Kamera auf den Beleg. Das Foto wird an die Ausgabe angehängt, und der Name des Händlers steht in der ersten Zeile der Notiz. Geben Sie in der zweiten Zeile den geschäftlichen Zweck ein, zum Beispiel ein Geschäftsessen mit einem Kunden. Prüfen Sie vor dem Speichern die erste Zeile: Fehlt der Händlername oder ist er falsch, korrigieren Sie ihn, denn er wird in der Abrechnung zum <strong>Händler</strong>. Bei einer taiwanischen elektronischen Rechnung können unter dem Händler Artikelzeilen erscheinen; ersetzen Sie diese durch den Zweck.<br><br><strong>3. Exportieren Sie die Abrechnung.</strong> Öffnen Sie die Gruppe <span class="arrow">→</span> tippen Sie auf <strong>⋯</strong> <span class="arrow">→</span> <strong>Spesenabrechnung exportieren</strong>, und sichern oder teilen Sie das PDF. Für Spesenabrechnungen brauchen Sie ein PRO-Abo.<br><br>Die Abrechnung enthält <strong>nur die Ausgaben, die Sie in dieser Gruppe bezahlt haben</strong>:<ul style="margin:8px 0 8px 18px; padding:0;"><li>Jede Ausgabe mit Datum, Art (Kategorie), Händler, Zweck und Betrag. Erstattungen werden vom Gesamtbetrag abgezogen.</li><li>Eine <strong>Zusammenfassung nach Kategorie</strong>.</li><li>Den <strong>Erstattungsbetrag gesamt</strong> in Ihrer Standardwährung (<strong>Einstellungen</strong> <span class="arrow">→</span> <strong>Währung &amp; Kategorien</strong> <span class="arrow">→</span> <strong>Standardwährung</strong>). Andere Währungen werden zu ungefähren Wechselkursen umgerechnet; das Datum der Kurse steht in der Abrechnung. Können keine Kurse geladen werden, erhalten Sie stattdessen eine Zwischensumme je Währung.</li><li>Ihre Belegfotos am Ende, eines pro Seite.</li></ul>Haben Sie in der Gruppe nichts bezahlt, sehen Sie <strong>Keine Ausgaben für den Bericht</strong>.<br><br>Das ist etwas anderes als <strong>Als PDF exportieren (Bericht)</strong>: Dort sehen alle die Ausgaben und Salden der ganzen Gruppe. Die Spesenabrechnung zeigt nur, was Ihnen zurückerstattet werden soll.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
         Was passiert mit Belegfotos bei einem Backup oder Export? Welches Exportformat enthält die Fotodaten?
         <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
       </button>
@@ -3487,6 +3532,15 @@
       </button>
       <div class="faq-answer">
         Toque <strong>Ajustes</strong> <span class="arrow">→</span> <strong>Datos y privacidad</strong> <span class="arrow">→</span> <strong>Migración de datos</strong> <span class="arrow">→</span> <strong>Exportar todos los datos</strong>. Elija entre <strong>JSON</strong> (para reimportar), <strong>CSV</strong> (para hojas de cálculo) o <strong>PDF</strong> (para imprimir o compartir). La exportación requiere una suscripción PRO o una prueba gratuita activa.<br><br>Las copias JSON siguen el ajuste <strong>Cifrar archivos de copia de seguridad</strong> en <strong>Datos y privacidad</strong> <span class="arrow">→</span> <strong>Retención de datos</strong>. Mientras esté activado, el archivo JSON se cifra y no se abre en un editor de texto: restáurelo importándolo de nuevo en Node Expense desde un dispositivo con el mismo llavero de iCloud. CSV y PDF nunca se cifran.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Cómo creo un informe de gastos de un viaje?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <strong>1. Cree un grupo para el viaje.</strong> Toque la pestaña <strong>Grupos</strong> <span class="arrow">→</span> toque <strong>+</strong> en la esquina superior derecha <span class="arrow">→</span> <strong>Crear grupo</strong>, y póngale el nombre del viaje. Puede usarlo solo o invitar a quienes viajan con usted. Agregue a este grupo todos los gastos del viaje. Crear un grupo requiere PRO o la prueba gratuita.<br><br><strong>2. Escanee el recibo de cada gasto.</strong> Al agregar un gasto, toque el <strong>ícono de cámara</strong> junto al monto y apunte la cámara al recibo. La foto se adjunta al gasto y el nombre del comercio queda en la primera línea de la nota. En la segunda línea, escriba el motivo de negocio, por ejemplo una cena con un cliente. Revise la primera línea antes de guardar: si falta el nombre del comercio o es incorrecto, corríjalo, porque será el <strong>Comercio</strong> en el informe. En una factura electrónica de Taiwán pueden aparecer líneas con los artículos debajo del comercio; reemplácelas por el motivo.<br><br><strong>3. Exporte el informe.</strong> Abra el grupo <span class="arrow">→</span> toque <strong>⋯</strong> <span class="arrow">→</span> <strong>Exportar informe de gastos</strong>, y guarde o comparta el PDF. Los informes de gastos requieren una suscripción PRO.<br><br>El informe incluye <strong>solo los gastos que usted pagó</strong> en ese grupo:<ul style="margin:8px 0 8px 18px; padding:0;"><li>Cada gasto con su fecha, tipo (categoría), comercio, motivo y monto. Los reembolsos se restan del total.</li><li>Un <strong>Resumen por categoría</strong>.</li><li>El <strong>Total reembolsable</strong> en su moneda predeterminada (<strong>Ajustes</strong> <span class="arrow">→</span> <strong>Moneda y categorías</strong> <span class="arrow">→</span> <strong>Moneda predeterminada</strong>). Las demás monedas se convierten con tipos de cambio aproximados, y el informe indica la fecha de los tipos. Si no se pueden cargar, verá un subtotal por moneda.</li><li>Las fotos de sus recibos al final, una por página.</li></ul>Si no ha pagado nada en el grupo, verá <strong>No hay gastos para el informe</strong>.<br><br>Es distinto de <strong>Exportar como PDF (informe)</strong>, que muestra a todos los gastos y saldos de todo el grupo. El informe de gastos solo incluye lo que le deben reembolsar.
       </div>
     </div>
     <div class="faq-item">
@@ -4056,6 +4110,15 @@
     </div>
     <div class="faq-item">
       <button class="faq-question" onclick="toggleFaq(this)">
+        Comment créer une note de frais pour un voyage ?
+        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <strong>1. Créez un groupe pour le voyage.</strong> Appuyez sur l'onglet <strong>Groupes</strong> <span class="arrow">→</span> appuyez sur <strong>+</strong> en haut à droite <span class="arrow">→</span> <strong>Créer un groupe</strong>, et donnez-lui le nom du voyage. Vous pouvez l'utiliser seul ou inviter vos compagnons de voyage. Ajoutez toutes les dépenses du voyage à ce groupe. Créer un groupe nécessite PRO ou l'essai gratuit.<br><br><strong>2. Scannez le reçu de chaque dépense.</strong> Quand vous ajoutez une dépense, appuyez sur l'<strong>icône appareil photo</strong> à côté du montant et visez le reçu. La photo est jointe à la dépense, et le nom du commerçant s'inscrit sur la première ligne de la note. Sur la deuxième ligne, saisissez l'objet professionnel, par exemple un dîner avec un client. Vérifiez la première ligne avant d'enregistrer : si le nom du commerçant manque ou est erroné, corrigez-le, car il devient le <strong>Commerçant</strong> dans la note de frais. Pour une facture électronique taïwanaise, des lignes d'articles peuvent apparaître sous le commerçant ; remplacez-les par l'objet.<br><br><strong>3. Exportez la note de frais.</strong> Ouvrez le groupe <span class="arrow">→</span> appuyez sur <strong>⋯</strong> <span class="arrow">→</span> <strong>Exporter la note de frais</strong>, puis enregistrez ou partagez le PDF. Les notes de frais nécessitent un abonnement PRO.<br><br>La note de frais ne reprend <strong>que les dépenses que vous avez payées</strong> dans ce groupe. Elle contient :<ul style="margin:8px 0 8px 18px; padding:0;"><li>Chaque dépense avec sa date, son type (catégorie), le commerçant, l'objet et le montant. Les remboursements sont déduits du total.</li><li>Un <strong>Récapitulatif par catégorie</strong>.</li><li>Le <strong>Total remboursable</strong> dans votre devise par défaut (<strong>Réglages</strong> <span class="arrow">→</span> <strong>Devise et catégories</strong> <span class="arrow">→</span> <strong>Devise par défaut</strong>). Les autres devises sont converties à des taux de change approximatifs, et la date des taux est indiquée. Si les taux ne peuvent pas être chargés, vous obtenez un sous-total par devise.</li><li>Vos photos de reçus à la fin, une par page.</li></ul>Si vous n'avez rien payé dans le groupe, vous verrez <strong>Aucune dépense à déclarer</strong>.<br><br>C'est différent de <strong>Exporter en PDF (Rapport)</strong>, qui montre à tous les dépenses et les soldes de tout le groupe. La note de frais ne couvre que ce qu'on doit vous rembourser.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
         Que deviennent les photos de reçus lors d'une sauvegarde ou d'un export ? Quel format d'export contient les données des photos ?
         <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
       </button>
@@ -4395,10 +4458,11 @@
       <button class="faq-question" onclick="toggleFaq(this)">영수증을 어떻게 스캔하나요?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="faq-answer"><strong>+</strong> 버튼 <span class="arrow">→</span> 금액 필드 옆 <strong>카메라 아이콘</strong> <span class="arrow">→</span> 영수증에 카메라를 향하고 움직이지 마세요. 자동으로 촬영됩니다. <strong>영수증 확인</strong> 화면에서 총액으로 보이는 금액에는 <strong>추천</strong> 표시가 붙습니다. 원하는 금액 옆의 <strong>사용</strong>을 탭하세요. 가맹점 이름은 메모에 추가되며, 날짜와 통화도 읽을 수 있으면 자동으로 입력됩니다. Mac에서는 금액 옆 버튼을 누르면 사진이 열립니다. 영수증 사진을 선택하거나 영수증 이미지를 <strong>지출 추가</strong> 창으로 끌어다 놓으세요.</div>
     </div>
-    <div
-        <p style="margin:8px 0 0;">그룹의 모든 사람이 지출을 열면 항목과 누가 무엇을 먹었는지 볼 수 있습니다(웹 버전: 지출 아래의 <strong>항목</strong>). 지출을 편집할 수 있는 사람은 <strong>항목 편집</strong>으로 변경할 수 있습니다.</p> class="faq-item">
+    <div class="faq-item">
       <button class="faq-question" onclick="toggleFaq(this)">Pick &amp; Pay로 영수증을 항목별로 나누려면 어떻게 하나요?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="faq-answer"><strong>+</strong> 버튼 <span class="arrow">→</span> 그룹 선택 <span class="arrow">→</span> <strong>분담</strong>에서 <strong>Pick &amp; Pay</strong> 선택 <span class="arrow">→</span> <strong>사진 촬영</strong> 또는 <strong>사진 보관함</strong>(Mac은 사진 보관함만). 그룹 지출에 이미 영수증 사진을 추가했다면 금액 아래의 <strong>항목별로 나눌까요?</strong>를 탭해 같은 사진을 사용하세요. <strong>항목 선택</strong> 화면에서 위쪽의 사람을 탭한 뒤 그 사람이 주문한 항목을 탭하세요. 한 항목은 최대 4명이 나눌 수 있고 금액은 균등하게 나뉩니다. 수량이 있는 항목은 <strong>정확한 수량 할당</strong>으로 사람마다 수량을 정할 수 있습니다. 잘못 읽힌 항목은 오른쪽으로 밀어 <strong>편집</strong>을 탭해 고치고, 빠진 항목은 목록 끝의 <strong>항목 추가</strong>로 넣을 수 있습니다. 수량이 3인 항목은 편집 중 <strong>3개 행으로 분할</strong>을 탭하면 각각 별도의 행으로 나뉩니다. 앱이 없는 사람은 <strong>게스트</strong>로 추가하고, 게스트가 있으면 <strong>청구서 공유</strong>에서 <strong>메시지</strong>나 <strong>QR 코드</strong>로 금액을 보낼 수 있습니다. Pick &amp; Pay는 <strong>PRO</strong> 기능이며 매월 스캔 횟수가 정해져 있습니다(무료 체험에 1회 포함).</div>
+      <div class="faq-answer"><strong>+</strong> 버튼 <span class="arrow">→</span> 그룹 선택 <span class="arrow">→</span> <strong>분담</strong>에서 <strong>Pick &amp; Pay</strong> 선택 <span class="arrow">→</span> <strong>사진 촬영</strong> 또는 <strong>사진 보관함</strong>(Mac은 사진 보관함만). 그룹 지출에 이미 영수증 사진을 추가했다면 금액 아래의 <strong>항목별로 나눌까요?</strong>를 탭해 같은 사진을 사용하세요. <strong>항목 선택</strong> 화면에서 위쪽의 사람을 탭한 뒤 그 사람이 주문한 항목을 탭하세요. 한 항목은 최대 4명이 나눌 수 있고 금액은 균등하게 나뉩니다. 수량이 있는 항목은 <strong>정확한 수량 할당</strong>으로 사람마다 수량을 정할 수 있습니다. 잘못 읽힌 항목은 오른쪽으로 밀어 <strong>편집</strong>을 탭해 고치고, 빠진 항목은 목록 끝의 <strong>항목 추가</strong>로 넣을 수 있습니다. 수량이 3인 항목은 편집 중 <strong>3개 행으로 분할</strong>을 탭하면 각각 별도의 행으로 나뉩니다. 앱이 없는 사람은 <strong>게스트</strong>로 추가하고, 게스트가 있으면 <strong>청구서 공유</strong>에서 <strong>메시지</strong>나 <strong>QR 코드</strong>로 금액을 보낼 수 있습니다. Pick &amp; Pay는 <strong>PRO</strong> 기능이며 매월 스캔 횟수가 정해져 있습니다(무료 체험에 1회 포함).
+        <p style="margin:8px 0 0;">그룹의 모든 사람이 지출을 열면 항목과 누가 무엇을 먹었는지 볼 수 있습니다(웹 버전: 지출 아래의 <strong>항목</strong>). 지출을 편집할 수 있는 사람은 <strong>항목 편집</strong>으로 변경할 수 있습니다.</p>
+      </div>
     </div>
     <div class="faq-item">
       <button class="faq-question" onclick="toggleFaq(this)">친구가 자기 항목을 직접 고를 수 있나요?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -4416,6 +4480,10 @@
     <div class="faq-item">
       <button class="faq-question" onclick="toggleFaq(this)">지출을 어떻게 내보내나요?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="faq-answer"><strong>설정</strong> <span class="arrow">→</span> <strong>데이터 및 개인정보</strong> <span class="arrow">→</span> <strong>데이터 마이그레이션</strong> <span class="arrow">→</span> <strong>모든 데이터 내보내기</strong>. JSON, CSV 또는 PDF를 선택하세요. PRO 구독 또는 활성 무료 체험이 필요합니다.<br><br>JSON 백업은 <strong>데이터 및 개인정보</strong> <span class="arrow">→</span> <strong>데이터 보존</strong>의 <strong>백업 파일 암호화</strong> 설정을 따릅니다. 켜져 있으면 JSON 파일은 암호화되어 텍스트 편집기로 열리지 않으므로, 동일한 iCloud 키체인에 로그인된 기기에서 Node Expense로 가져와 복원하세요. CSV와 PDF는 암호화되지 않습니다.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">여행 경비 보고서는 어떻게 만드나요?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="faq-answer"><strong>1. 여행용 그룹을 만드세요.</strong> <strong>그룹</strong> 탭을 탭하세요 <span class="arrow">→</span> 오른쪽 상단의 <strong>+</strong> <span class="arrow">→</span> <strong>그룹 만들기</strong>를 탭하고 여행 이름을 붙이세요. 혼자 사용해도 되고, 함께 여행하는 사람들을 초대해도 됩니다. 여행 중 지출은 모두 이 그룹에 추가하세요. 그룹을 만들려면 PRO 또는 무료 체험이 필요합니다.<br><br><strong>2. 지출마다 영수증을 스캔하세요.</strong> 지출을 추가할 때 금액 옆 <strong>카메라 아이콘</strong>을 탭하고 영수증에 카메라를 향하세요. 사진이 지출에 첨부되고, 가맹점 이름이 메모 첫 줄에 들어갑니다. 둘째 줄에는 고객과의 식사 같은 업무상 용도를 입력하세요. 저장하기 전에 첫 줄을 확인하고, 가맹점 이름이 없거나 틀렸다면 고쳐 주세요. 보고서의 <strong>사용처</strong>가 됩니다. 대만 전자 발표라면 가맹점 아래에 품목 줄이 나타날 수 있습니다. 그 줄은 용도로 바꿔 주세요.<br><br><strong>3. 보고서를 내보내세요.</strong> 그룹 열기 <span class="arrow">→</span> <strong>⋯</strong> <span class="arrow">→</span> <strong>경비 보고서 내보내기</strong>를 탭한 다음 PDF를 저장하거나 공유하세요. 경비 보고서에는 PRO 구독이 필요합니다.<br><br>보고서에는 그 그룹에서 <strong>직접 결제한 지출만</strong> 들어갑니다:<ul style="margin:8px 0 8px 18px; padding:0;"><li>각 지출의 날짜, 유형(카테고리), 사용처, 용도, 금액. 환불은 합계에서 빠집니다.</li><li><strong>카테고리별 요약</strong>.</li><li>기본 통화로 계산한 <strong>총 환급액</strong>(<strong>설정</strong> <span class="arrow">→</span> <strong>통화 및 카테고리</strong> <span class="arrow">→</span> <strong>기본 통화</strong>). 다른 통화는 대략적인 환율로 환산되며, 보고서에 환율 날짜가 표시됩니다. 환율을 불러올 수 없으면 통화별 소계로 표시됩니다.</li><li>마지막에 영수증 사진이 한 페이지에 한 장씩 들어갑니다.</li></ul>그룹에서 결제한 것이 없으면 <strong>보고할 경비 없음</strong>이 표시됩니다.<br><br><strong>PDF로 내보내기 (보고서)</strong>와는 다릅니다. 그쪽은 그룹 전체의 지출과 잔액을 모두에게 보여 주고, 경비 보고서는 돌려받을 금액만 정리합니다.</div>
     </div>
     <div class="faq-item">
       <button class="faq-question" onclick="toggleFaq(this)">백업이나 내보내기 시 영수증 사진은 어떻게 되나요? 어떤 내보내기 형식이 사진 데이터를 포함하나요?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
