@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watchdog: Wi-Fi Safety Check — Terms of Service</title>
+<meta name="description" content="The terms for using Watchdog: Wi-Fi Safety Check, including what its checks can and cannot promise.">
+<!-- Until Watchdog launches: reachable by link (App Store Connect needs these URLs) but kept out of search results and sitemap.xml. -->
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="./assets/watchdog-icon.png">
+<link rel="apple-touch-icon" href="./assets/watchdog-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://dizzydogstudio.github.io/Watchdog-Terms.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Watchdog">
+<meta property="og:url" content="https://dizzydogstudio.github.io/Watchdog-Terms.html">
+<meta property="og:title" content="Watchdog: Wi-Fi Safety Check — Terms of Service">
+<meta property="og:description" content="The terms for using Watchdog: Wi-Fi Safety Check, including what its checks can and cannot promise.">
+<link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Self-hosted — see assets/fonts/OFL.txt. No third-party font requests. */
+  @font-face {
+    font-family: 'Inter'; font-style: normal; font-weight: 100 900;
+    font-display: swap; src: url('./assets/fonts/inter.woff2') format('woff2');
+  }
+  :root {
+    --bg: #f7f7f9;
+    --surface: #ffffff;
+    --ink: #18181b;
+    --ink-muted: #6b7280;
+    --accent: #4f46e5;
+    --accent-light: #f1f0fe;
+    --border: #ececef;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Same frosted bar as the homepage nav (index.html). */
+  header {
+    background: rgba(255,255,255,0.85);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity .12s;
+  }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+  .brand:hover { opacity: .7; }
+  .brand:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  .home-arrow {
+    width: 14px;
+    height: 14px;
+    margin-right: -4px;
+    flex: none;
+    fill: none;
+    stroke: var(--ink-muted);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .12s;
+  }
+  .brand:hover .home-arrow { transform: translateX(-2px); }
+
+  .page-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  /* One row of pills that never wraps: on a phone it scrolls sideways
+     (centerTab keeps the chosen language in view) instead of squeezing
+     each label down to one CJK character per line. */
+  .lang-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -24px;
+    padding: 0 24px 14px;
+  }
+  .lang-tabs::-webkit-scrollbar { display: none; }
+
+  .lang-tab {
+    flex: none;
+    white-space: nowrap;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: color .12s, border-color .12s, background .12s;
+  }
+  .lang-tab:hover:not(.active) { color: var(--ink); border-color: #cfcdd6; }
+  .lang-tab.active {
+    background: var(--accent-light);
+    border-color: #dcd8fb;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .lang-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand, .home-arrow, .lang-tab { transition: none; }
+    .brand:hover .home-arrow { transform: none; }
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .lang-content { display: none; }
+  [hidden].lang-content { display: none !important; }
+  .lang-content.active { display: block; }
+  .lang-content.active[hidden] { display: block !important; }
+
+  .meta {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 36px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .meta strong { color: var(--accent); }
+
+  h1 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 32px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 19px;
+    color: var(--ink);
+    margin-top: 40px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 20px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  p { margin-bottom: 14px; color: #3f3f46; }
+
+  ul {
+    margin: 8px 0 16px 0;
+    padding-left: 20px;
+  }
+
+  ul li {
+    margin-bottom: 6px;
+    color: #3f3f46;
+  }
+
+  strong { color: var(--ink); font-weight: 600; }
+
+  .section-number {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 22px;
+    margin-right: 8px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  .contact-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+
+  .contact-box a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--ink-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .highlight-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+    color: #3f3f46;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="./" title="Back to Dizzy Dog Studio home"><svg class="home-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><img src="./assets/watchdog-icon.png" alt=""><span>Watchdog</span></a>
+    <div class="page-title" id="header-title">Terms of Service</div>
+    <div class="lang-tabs">
+      <button class="lang-tab active" onclick="switchLang('en', this)">English</button>
+      <button class="lang-tab" onclick="switchLang('zh-hant', this)">繁體中文</button>
+      <button class="lang-tab" onclick="switchLang('ja', this)">日本語</button>
+      <button class="lang-tab" onclick="switchLang('ko', this)">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ========== ENGLISH ========== -->
+<div class="lang-content active" id="lang-en">
+  <div class="meta"><strong>Last Updated:</strong> 2026-12-17 &nbsp;·&nbsp; <strong>Platform:</strong> iOS, iPadOS</div>
+
+  <h2><span class="section-number">1</span>Acceptance of Terms</h2>
+  <p>By downloading, installing or using Watchdog: Wi-Fi Safety Check ("Watchdog"), you agree to these Terms of Service. If you do not agree, do not use the app.</p>
+
+  <h2><span class="section-number">2</span>Description of Service</h2>
+  <p>Watchdog checks the Wi-Fi network your iPhone or iPad is connected to for common signs of trouble, lists the other devices it can see on that network, and suggests steps to protect yourself. All checks run on your device.</p>
+
+  <h2><span class="section-number">3</span>No Guarantee of Safety</h2>
+  <div class="highlight-box"><strong>No app can promise a network is safe.</strong> Watchdog checks for common signs of trouble. A result of "Looks OK" means none of its checks found a problem, not that the network is safe.</div>
+  <ul>
+    <li>A network can be unsafe in ways these checks cannot detect, and conditions can change after a check.</li>
+    <li>Device names, makers and types are best guesses from what devices announce about themselves, and may be wrong.</li>
+    <li>Advice in the app is general guidance, not professional security advice.</li>
+  </ul>
+
+  <h2><span class="section-number">4</span>Use Watchdog Only on Networks You May Use</h2>
+  <p>To list devices, Watchdog sends ordinary connection requests to devices on the network, much like devices do when they look for each other. It does not try to sign in, guess passwords or change anything on another device.</p>
+  <p>Some networks, for example at work, school or a hotel, have rules against scanning. You are responsible for following the rules of the networks you use. Do not use Watchdog to disrupt a network or to gain access to anything you are not allowed to use.</p>
+
+  <h2><span class="section-number">5</span>Purchases</h2>
+  <p>Any purchase related to Watchdog is processed by Apple and is subject to the App Store's terms. We do not receive or store your payment details.</p>
+
+  <h2><span class="section-number">6</span>No Advertisements</h2>
+  <p>Watchdog does not show advertisements.</p>
+
+  <h2><span class="section-number">7</span>Availability and Changes</h2>
+  <p>Watchdog depends on iOS, on the network you are using and on the test sites listed in its Privacy Policy, which we do not control. We do not guarantee that every check is always available. We may change, improve or discontinue Watchdog or any of its features at any time.</p>
+
+  <h2><span class="section-number">8</span>Limitation of Liability</h2>
+  <p>Watchdog is provided "as is", without warranties of any kind. To the fullest extent permitted by law, we are not liable for:</p>
+  <ul>
+    <li>Any harm from a network that Watchdog rated "Looks OK" or "Use caution", or a problem it did not detect</li>
+    <li>Decisions you make, or do not make, based on Watchdog's results or advice</li>
+    <li>Devices that are named, identified or grouped incorrectly</li>
+    <li>How a device on the network responds to Watchdog's connection requests</li>
+    <li>Outages or changes at the test sites or in iOS that stop a check from running</li>
+  </ul>
+
+  <h2><span class="section-number">9</span>Third-Party Services</h2>
+  <p>The Wi-Fi Check connects to services run by Apple, Google and Cloudflare. Those companies are independent of us, and their own terms apply.</p>
+
+  <h2><span class="section-number">10</span>Changes to Terms</h2>
+  <p>These Terms may be updated from time to time. The "Last Updated" date will reflect any changes. Continued use of the app after changes are posted means you accept the updated Terms.</p>
+
+  <h2><span class="section-number">11</span>Governing Law</h2>
+  <p>These Terms are governed by the laws of the State of New York, USA. Any disputes will be resolved in the courts of the State of New York.</p>
+
+  <h2><span class="section-number">12</span>Contact</h2>
+  <div class="contact-box">
+    <p>For support or legal questions:<br>
+    <strong>Email:</strong> <a href="mailto:thedizzydogstudio@gmail.com">thedizzydogstudio@gmail.com</a></p>
+  </div>
+</div>
+
+<!-- ========== 繁體中文 ========== -->
+<div class="lang-content" hidden id="lang-zh-hant">
+  <div class="meta"><strong>最後更新：</strong>2026-12-17 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS</div>
+
+  <h2><span class="section-number">1</span>接受條款</h2>
+  <p>下載、安裝或使用 Watchdog: Wi-Fi Safety Check（以下簡稱「Watchdog」），即表示你同意本服務條款。如果你不同意，請勿使用本 App。</p>
+  <h2><span class="section-number">2</span>服務說明</h2>
+  <p>Watchdog 會檢查你的 iPhone 或 iPad 所連線的 Wi-Fi 網路是否有常見的問題跡象，列出它在該網路上看到的其他裝置，並建議保護自己的方法。所有檢查都在你的裝置上執行。</p>
+  <h2><span class="section-number">3</span>不保證安全</h2>
+  <div class="highlight-box"><strong>沒有任何 App 能保證網路安全。</strong>Watchdog 會檢查常見的問題跡象。「看起來沒問題」代表它的檢查都沒有發現問題，而不是代表網路安全。</div>
+  <ul>
+    <li>網路可能以這些檢查無法偵測的方式不安全，而且情況可能在檢查後改變。</li>
+    <li>裝置的名稱、製造商和類型是根據裝置自我宣告的資訊所做的最佳推測，可能有誤。</li>
+    <li>App 中的建議是一般性的指引，不是專業的資安建議。</li>
+  </ul>
+  <h2><span class="section-number">4</span>只在你有權使用的網路上使用 Watchdog</h2>
+  <p>為了列出裝置，Watchdog 會向網路上的裝置發送一般的連線請求，就像裝置彼此尋找時一樣。它不會嘗試登入、猜測密碼或更改其他裝置上的任何內容。</p>
+  <p>有些網路（例如公司、學校或飯店的網路）有禁止掃描的規定。你有責任遵守你所使用網路的規定。請勿使用 Watchdog 干擾網路，或取得你無權使用的任何內容。</p>
+  <h2><span class="section-number">5</span>購買</h2>
+  <p>任何與 Watchdog 相關的購買都由 Apple 處理，並受 App Store 條款約束。我們不會收到或儲存你的付款資訊。</p>
+  <h2><span class="section-number">6</span>無廣告</h2>
+  <p>Watchdog 不顯示廣告。</p>
+  <h2><span class="section-number">7</span>可用性與變更</h2>
+  <p>Watchdog 依賴 iOS、你所使用的網路，以及其隱私權政策中列出的測試網站，這些都不在我們的控制之下。我們不保證每一項檢查隨時都能使用。我們可能隨時變更、改進或停止提供 Watchdog 或其任何功能。</p>
+  <h2><span class="section-number">8</span>責任限制</h2>
+  <p>Watchdog 依「現狀」提供，不附帶任何形式的保證。在法律允許的最大範圍內，我們對以下情況不承擔責任：</p>
+  <ul>
+    <li>Watchdog 評為「看起來沒問題」或「請小心使用」的網路所造成的任何損害，或它未偵測到的問題</li>
+    <li>你根據 Watchdog 的結果或建議所做（或未做）的決定</li>
+    <li>被錯誤命名、辨識或分類的裝置</li>
+    <li>網路上的裝置對 Watchdog 連線請求的反應</li>
+    <li>測試網站或 iOS 的中斷或變更導致檢查無法執行</li>
+  </ul>
+  <h2><span class="section-number">9</span>第三方服務</h2>
+  <p>Wi-Fi 檢查會連線到 Apple、Google 和 Cloudflare 營運的服務。這些公司與我們無關，並適用它們自己的條款。</p>
+  <h2><span class="section-number">10</span>條款變更</h2>
+  <p>本條款可能會不時更新，「最後更新」日期會反映任何變更。變更公布後繼續使用本 App，即表示你接受更新後的條款。</p>
+  <h2><span class="section-number">11</span>準據法</h2>
+  <p>本條款受美國紐約州法律管轄。任何爭議將在紐約州法院解決。</p>
+  <h2><span class="section-number">12</span>聯絡方式</h2>
+  <div class="contact-box">
+    <p>如有支援或法律問題：<br>
+    <strong>電子郵件：</strong><a href="mailto:thedizzydogstudio@gmail.com">thedizzydogstudio@gmail.com</a></p>
+  </div>
+</div>
+
+<!-- ========== 日本語 ========== -->
+<div class="lang-content" hidden id="lang-ja">
+  <div class="meta"><strong>最終更新日：</strong>2026-12-17 &nbsp;·&nbsp; <strong>プラットフォーム：</strong>iOS、iPadOS</div>
+
+  <h2><span class="section-number">1</span>規約への同意</h2>
+  <p>Watchdog: Wi-Fi Safety Check（以下「Watchdog」）をダウンロード、インストール、または使用することにより、お客様は本利用規約に同意したものとみなされます。同意いただけない場合は、本Appを使用しないでください。</p>
+  <h2><span class="section-number">2</span>サービスの内容</h2>
+  <p>Watchdogは、お使いのiPhoneまたはiPadが接続しているWi-Fiネットワークに、よくある問題の兆候がないかをチェックし、そのネットワーク上に見えるほかのデバイスを一覧表示し、身を守るための対処方法を提案します。すべてのチェックはお客様のデバイス上で実行されます。</p>
+  <h2><span class="section-number">3</span>安全の保証はありません</h2>
+  <div class="highlight-box"><strong>ネットワークの安全を保証できるAppはありません。</strong>Watchdogはよくある問題の兆候をチェックします。「問題なさそうです」という結果は、チェックで問題が見つからなかったことを意味し、ネットワークが安全であることを意味するものではありません。</div>
+  <ul>
+    <li>ネットワークには、これらのチェックで検出できない危険がある可能性があり、チェック後に状況が変わることもあります。</li>
+    <li>デバイスの名前、メーカー、種類は、デバイスが名乗っている情報からの推測であり、誤っている場合があります。</li>
+    <li>App内のアドバイスは一般的な指針であり、専門的なセキュリティアドバイスではありません。</li>
+  </ul>
+  <h2><span class="section-number">4</span>使用を許可されたネットワークでのみ使用してください</h2>
+  <p>デバイスを一覧表示するために、Watchdogはデバイスどうしが互いを探すときと同じように、ネットワーク上のデバイスに通常の接続要求を送ります。サインインを試みたり、パスワードを推測したり、ほかのデバイスの設定を変更したりすることはありません。</p>
+  <p>職場、学校、ホテルなど、スキャンを禁止する規則があるネットワークもあります。お使いのネットワークの規則を守る責任はお客様にあります。ネットワークの妨害や、使用を許可されていないものへのアクセスにWatchdogを使用しないでください。</p>
+  <h2><span class="section-number">5</span>購入</h2>
+  <p>Watchdogに関連する購入はAppleによって処理され、App Storeの規約が適用されます。当社がお客様の支払い情報を受け取ったり保存したりすることはありません。</p>
+  <h2><span class="section-number">6</span>広告なし</h2>
+  <p>Watchdogは広告を表示しません。</p>
+  <h2><span class="section-number">7</span>提供状況と変更</h2>
+  <p>Watchdogは、iOS、お使いのネットワーク、およびプライバシーポリシーに記載したテスト用サイトに依存しており、これらは当社の管理外です。すべてのチェックが常に利用できることは保証しません。当社はWatchdogまたはその機能を、いつでも変更、改善、または提供終了することがあります。</p>
+  <h2><span class="section-number">8</span>責任の制限</h2>
+  <p>Watchdogは「現状のまま」提供され、いかなる種類の保証もありません。法律で認められる最大限の範囲で、当社は以下について責任を負いません：</p>
+  <ul>
+    <li>Watchdogが「問題なさそうです」または「注意して使用してください」と判定したネットワークによる損害、またはWatchdogが検出しなかった問題</li>
+    <li>Watchdogの結果やアドバイスに基づいてお客様が行った、または行わなかった判断</li>
+    <li>誤って命名、識別、分類されたデバイス</li>
+    <li>Watchdogの接続要求に対するネットワーク上のデバイスの反応</li>
+    <li>テスト用サイトやiOSの停止や変更により、チェックが実行できないこと</li>
+  </ul>
+  <h2><span class="section-number">9</span>第三者のサービス</h2>
+  <p>Wi-Fiチェックは、Apple、Google、Cloudflareが運営するサービスに接続します。これらの企業は当社とは独立しており、各社の規約が適用されます。</p>
+  <h2><span class="section-number">10</span>規約の変更</h2>
+  <p>本規約は随時更新されることがあります。変更があった場合は「最終更新日」に反映されます。変更の掲載後も本Appを使用し続けた場合、更新後の規約に同意したものとみなされます。</p>
+  <h2><span class="section-number">11</span>準拠法</h2>
+  <p>本規約は、米国ニューヨーク州の法律に準拠します。紛争はニューヨーク州の裁判所で解決されます。</p>
+  <h2><span class="section-number">12</span>お問い合わせ</h2>
+  <div class="contact-box">
+    <p>サポートや法務に関するご質問：<br>
+    <strong>メール：</strong><a href="mailto:thedizzydogstudio@gmail.com">thedizzydogstudio@gmail.com</a></p>
+  </div>
+</div>
+
+<!-- ========== 한국어 ========== -->
+<div class="lang-content" hidden id="lang-ko">
+  <div class="meta"><strong>최종 업데이트:</strong> 2026-12-17 &nbsp;·&nbsp; <strong>플랫폼:</strong> iOS, iPadOS</div>
+
+  <h2><span class="section-number">1</span>약관의 동의</h2>
+  <p>Watchdog: Wi-Fi Safety Check(이하 'Watchdog')를 다운로드, 설치 또는 사용하면 본 이용약관에 동의하는 것으로 간주됩니다. 동의하지 않는 경우 앱을 사용하지 마세요.</p>
+  <h2><span class="section-number">2</span>서비스 설명</h2>
+  <p>Watchdog은 사용자의 iPhone 또는 iPad가 연결된 Wi-Fi 네트워크에 흔한 문제의 징후가 있는지 점검하고, 그 네트워크에서 보이는 다른 기기를 보여 주며, 스스로를 보호하는 방법을 제안합니다. 모든 점검은 사용자의 기기에서 실행됩니다.</p>
+  <h2><span class="section-number">3</span>안전을 보장하지 않음</h2>
+  <div class="highlight-box"><strong>어떤 앱도 네트워크가 안전하다고 보장할 수 없습니다.</strong> Watchdog은 흔한 문제의 징후를 점검합니다. '문제 없어 보임'이라는 결과는 점검에서 문제가 발견되지 않았다는 뜻이지, 네트워크가 안전하다는 뜻이 아닙니다.</div>
+  <ul>
+    <li>네트워크는 이러한 점검으로 감지할 수 없는 방식으로 안전하지 않을 수 있으며, 점검 후 상황이 바뀔 수 있습니다.</li>
+    <li>기기의 이름, 제조사, 유형은 기기가 스스로 알리는 정보를 바탕으로 한 추정이며 틀릴 수 있습니다.</li>
+    <li>앱의 조언은 일반적인 안내이며 전문적인 보안 조언이 아닙니다.</li>
+  </ul>
+  <h2><span class="section-number">4</span>사용이 허용된 네트워크에서만 사용</h2>
+  <p>기기 목록을 만들기 위해 Watchdog은 기기들이 서로를 찾을 때처럼 네트워크의 기기에 일반적인 연결 요청을 보냅니다. 로그인을 시도하거나 암호를 추측하거나 다른 기기의 설정을 바꾸지 않습니다.</p>
+  <p>직장, 학교, 호텔 등 일부 네트워크에는 스캔을 금지하는 규칙이 있습니다. 사용하는 네트워크의 규칙을 지킬 책임은 사용자에게 있습니다. 네트워크를 방해하거나 사용이 허용되지 않은 것에 접근하는 데 Watchdog을 사용하지 마세요.</p>
+  <h2><span class="section-number">5</span>구매</h2>
+  <p>Watchdog과 관련된 모든 구매는 Apple이 처리하며 App Store 약관이 적용됩니다. 당사는 사용자의 결제 정보를 받거나 저장하지 않습니다.</p>
+  <h2><span class="section-number">6</span>광고 없음</h2>
+  <p>Watchdog은 광고를 표시하지 않습니다.</p>
+  <h2><span class="section-number">7</span>이용 가능성 및 변경</h2>
+  <p>Watchdog은 iOS, 사용 중인 네트워크, 그리고 개인정보처리방침에 나열된 테스트 사이트에 의존하며, 이는 당사가 관리하지 않습니다. 모든 점검을 항상 이용할 수 있다고 보장하지 않습니다. 당사는 언제든지 Watchdog 또는 그 기능을 변경, 개선 또는 중단할 수 있습니다.</p>
+  <h2><span class="section-number">8</span>책임의 제한</h2>
+  <p>Watchdog은 어떠한 종류의 보증도 없이 '있는 그대로' 제공됩니다. 법이 허용하는 최대한의 범위에서, 당사는 다음에 대해 책임지지 않습니다.</p>
+  <ul>
+    <li>Watchdog이 '문제 없어 보임' 또는 '주의해서 사용하세요'로 평가한 네트워크로 인한 피해, 또는 Watchdog이 감지하지 못한 문제</li>
+    <li>Watchdog의 결과나 조언을 바탕으로 사용자가 내린(또는 내리지 않은) 결정</li>
+    <li>잘못 이름 붙여지거나 식별되거나 분류된 기기</li>
+    <li>Watchdog의 연결 요청에 대한 네트워크 기기의 반응</li>
+    <li>테스트 사이트나 iOS의 중단 또는 변경으로 점검이 실행되지 않는 경우</li>
+  </ul>
+  <h2><span class="section-number">9</span>제3자 서비스</h2>
+  <p>Wi-Fi 점검은 Apple, Google, Cloudflare가 운영하는 서비스에 연결합니다. 이 회사들은 당사와 독립적이며, 각 회사의 약관이 적용됩니다.</p>
+  <h2><span class="section-number">10</span>약관의 변경</h2>
+  <p>본 약관은 수시로 업데이트될 수 있으며, 변경 사항은 '최종 업데이트' 날짜에 반영됩니다. 변경 사항이 게시된 후에도 앱을 계속 사용하면 업데이트된 약관에 동의하는 것으로 간주됩니다.</p>
+  <h2><span class="section-number">11</span>준거법</h2>
+  <p>본 약관은 미국 뉴욕주 법률에 따라 규율됩니다. 모든 분쟁은 뉴욕주 법원에서 해결됩니다.</p>
+  <h2><span class="section-number">12</span>연락처</h2>
+  <div class="contact-box">
+    <p>지원 또는 법률 관련 문의:<br>
+    <strong>이메일:</strong> <a href="mailto:thedizzydogstudio@gmail.com">thedizzydogstudio@gmail.com</a></p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  © 2026 Dizzy Dog Studio · Watchdog: Wi-Fi Safety Check
+</footer>
+
+<script>
+  const titles = { en: 'Terms of Service', 'zh-hant': '服務條款', ja: '利用規約', ko: '이용약관' };
+
+  function centerTab(tab) {
+    const row = tab.parentElement;
+    row.scrollLeft += tab.getBoundingClientRect().left - row.getBoundingClientRect().left
+      - (row.clientWidth - tab.offsetWidth) / 2;
+  }
+
+  function switchLang(lang, btn) {
+    document.querySelectorAll('.lang-content').forEach(el => {
+      el.classList.remove('active');
+      el.style.display = 'none';
+      el.setAttribute('hidden', '');
+    });
+    document.querySelectorAll('.lang-tab').forEach(el => el.classList.remove('active'));
+    const active = document.getElementById('lang-' + lang);
+    active.classList.add('active');
+    active.style.display = 'block';
+    active.removeAttribute('hidden');
+    btn.classList.add('active');
+    centerTab(btn);
+    document.getElementById('header-title').textContent = titles[lang];
+    const htmlLangMap = { en: 'en', 'zh-hant': 'zh-Hant', ja: 'ja', ko: 'ko' };
+    document.documentElement.lang = htmlLangMap[lang] || 'en';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // An explicit ?lang= from the app wins over the browser's language (Safari reports only the SYSTEM language,
+  // not a per-app one). A language with no tab here falls through to English.
+  const tabFor = code => Array.from(document.querySelectorAll('.lang-tab'))
+    .find(tab => (tab.getAttribute('onclick') || '').includes(`'${code}'`));
+  const requested = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  const browser = (navigator.language || 'en').toLowerCase();
+  const detected = /zh-(hant|tw|hk|mo)/.test(browser) ? 'zh-hant'
+    : browser.startsWith('ja') ? 'ja' : browser.startsWith('ko') ? 'ko' : 'en';
+  const tab = (requested && tabFor(requested)) || tabFor(detected);
+  if (tab && !tab.classList.contains('active')) { tab.click(); }
+</script>
+</body>
+</html>
