@@ -163,11 +163,22 @@
   body:lang(zh-Hant) .label, body:lang(ja) .label, body:lang(ko) .label { letter-spacing: 0.02em; }
   @media (max-width: 760px) {
     body:lang(zh-Hant) .hero h1, body:lang(ja) .hero h1, body:lang(ko) .hero h1 { font-size: 34px; }
-    .lang .lang-name { display: none; }
   }
   .nw { white-space: nowrap; }
   /* Japanese has no spaces: break headings between phrases where the browser can (Chrome), not mid-word. */
   body:lang(ja) h1, body:lang(ja) h2 { word-break: auto-phrase; }
+  /* Language names in plain sight: in the top bar on wide screens (the globe menu on phones), and in the footer. */
+  .lang-links { display: flex; gap: 2px; font-size: 13.5px; font-weight: 500; }
+  .lang-links a { padding: 6px 10px; border-radius: 8px; color: var(--muted); white-space: nowrap; }
+  .lang-links a:hover { color: var(--ink); background: var(--bg-soft); }
+  .lang-links a[aria-current] { color: var(--blue); background: var(--blue-soft); font-weight: 600; }
+  .langs { display: none; }
+  .foot-langs { display: flex; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; width: 100%; }
+  .foot-langs a:hover { color: var(--ink); }
+  .foot-langs a[aria-current] { color: var(--ink); font-weight: 600; }
+  @media (max-width: 760px) { .lang-links { display: none; } .langs { display: block; } }
+  /* Phones: the top bar keeps the language menu; the big badge sits just below in the hero. */
+  @media (max-width: 760px) { .nav-right .dl-sm { display: none; } }
 </style>
 </head>
 <body>
@@ -176,7 +187,8 @@
   <div class="nav-in">
     <a class="brand" href="./"><img src="../assets/icon.png" alt=""><span>Watchdog</span></a>
     <div class="nav-right">
-      <details class="langs"><summary class="lang" aria-label="언어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">한국어</span></summary><div class="lang-menu"><a href="../" lang="en" hreflang="en">English</a><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="./" lang="ko" hreflang="ko" aria-current="page">한국어</a></div></details>
+      <div class="lang-links"><a href="../" lang="en" hreflang="en" data-lang="en">English</a><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant">繁體中文</a><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a><a href="./" lang="ko" hreflang="ko" data-lang="ko" aria-current="page">한국어</a></div>
+      <details class="langs"><summary class="lang" aria-label="언어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">한국어</span></summary><div class="lang-menu"><a href="../" lang="en" hreflang="en" data-lang="en">English</a><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant">繁體中文</a><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a><a href="./" lang="ko" hreflang="ko" data-lang="ko" aria-current="page">한국어</a></div></details>
       <span class="dl dl-sm" aria-label="App Store 출시 예정"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><b>출시 예정</b></span>
     </div>
   </div>
@@ -199,7 +211,7 @@
 <main class="wrap">
   <section class="feat trio" id="cafe"><div class="feat-img"><img class="phone" src="./assets/check-cafe.jpg" alt="Palo Alto Coffee Wi-Fi의 Wi-Fi 점검: 주의해서 사용하세요. 다른 기기 8대가 내 기기에 연결할 수 있습니다. 공용 Wi-Fi에서는 손님끼리 분리되어야 합니다." width="720" height="1564" decoding="async"></div><div class="feat-text"><span class="label">☕ 팰로앨토의 카페</span><h2>암호는 영수증에 있습니다. 모두가 알고 있죠.</h2><p>암호가 있는 카페 네트워크라도 다른 손님과 같은 Wi-Fi에 있습니다. Watchdog은 그들의 기기가 내 기기에 닿을 수 있는지 확인하는데, 여기서는 닿습니다. 그래서 답은 '주의해서 사용하세요'이고, 가장 도움이 되는 조치를 순서대로 보여 줍니다.</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>내 기기에 닿을 수 있는 다른 기기 수를 표시</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>쉬운 조치: 인터넷 뱅킹은 미루고, VPN이나 iCloud 비공개 릴레이 켜기</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>'자동 연결'과 AirDrop의 정확한 설정 경로 표시</li></ul></div><div class="feat-img"><img class="phone" src="./assets/todo-cafe.jpg" alt="해야 할 일: 인터넷 뱅킹과 암호 입력은 미루세요, VPN 켜기, 또는 iCloud 비공개 릴레이 켜기, 이 네트워크의 &#x27;자동 연결&#x27; 끄기, AirDrop을 &#x27;연락처만&#x27;으로 설정." width="720" height="1564" decoding="async" loading="lazy"></div></section>
   <section class="feat" id="airport"><div class="feat-text"><span class="label">✈️ 샌프란시스코 국제공항</span><h2>공항 무료 Wi-Fi? 먼저 로그인하고 다시 점검하세요.</h2><p>많은 공항과 호텔 네트워크는 인터넷에 연결되기 전에 자체 페이지를 보여 줍니다. 그 페이지를 지나기 전에는 네트워크가 트래픽을 어떻게 다루는지 아무도 알 수 없으므로, Watchdog은 추측하지 않고 로그인한 뒤 다시 스캔하라고 알려 줍니다.</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>로그인 페이지나 약관 페이지를 찾아냄</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Wi-Fi 암호가 없는 개방형 네트워크를 알려 줌</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>아래로 당기거나 'Wi-Fi 스캔'을 탭해 다시 점검</li></ul></div><div class="feat-img"><img class="phone" src="./assets/check-airport.jpg" alt="SFO Free Wi-Fi의 Wi-Fi 점검: 주의해서 사용하세요. Wi-Fi 암호가 없고, 이 네트워크는 자체 페이지를 보여 줍니다. 로그인 후 다시 점검." width="720" height="1564" decoding="async" loading="lazy"></div></section>
-  <section class="feat trio" id="hotel"><div class="feat-img"><img class="phone" src="./assets/check-hotel.jpg" alt="San Jose Hotel Guest의 Wi-Fi 점검: 이 네트워크에서 나가세요. 안전한 연결이 가로채이고 있습니다. www.apple.com과 www.google.com이 기기가 신뢰하지 않는 인증서를 보여 주었습니다." width="720" height="1564" decoding="async" loading="lazy"></div><div class="feat-text"><span class="label">🏨 새너제이의 호텔</span><h2>나가야 할 때는 분명히 말합니다. 나갈 수 없을 때 할 일도요.</h2><p>Watchdog은 Apple, Google, Cloudflare에 연결해 각각 진짜 인증서를 보여 주는지 확인합니다. 여기서는 두 곳이 그렇지 않았습니다. 이 네트워크의 무언가가 암호화된 연결 사이에 끼어 있다는 뜻입니다. '멈추라'는 뜻의 유일한 결과입니다. 하지만 호텔 Wi-Fi밖에 쓸 수 없을 수도 있으니, 다음 단계는 안전하게 계속 쓰는 방법입니다. 먼저 VPN을 켜고 다시 점검하세요.</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>주요 사이트 세 곳으로 안전한 연결이 진짜인지 확인</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>계속 써야 한다면? VPN이 네트워크에 닿기 전에 모두 암호화</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>아니면 Wi-Fi 대신 셀룰러 데이터나 iPhone의 개인용 핫스팟</li></ul></div><div class="feat-img"><img class="phone" src="./assets/todo-hotel.jpg" alt="해야 할 일: 이 네트워크에서 연결 해제, 계속 사용해야 한다면 먼저 VPN을 켜세요, 셀룰러 데이터나 개인용 핫스팟 사용, 인터넷 뱅킹과 암호 입력은 미루세요." width="720" height="1564" decoding="async" loading="lazy"></div></section>
+  <section class="feat trio" id="hotel"><div class="feat-img"><img class="phone" src="./assets/check-hotel.jpg" alt="San Jose Hotel Guest의 Wi-Fi 점검: 이 네트워크에서 나가세요. 안전한 연결이 가로채이고 있습니다. www.apple.com과 www.google.com이 기기가 신뢰하지 않는 인증서를 보여 주었습니다." width="720" height="1564" decoding="async" loading="lazy"></div><div class="feat-text"><span class="label">🏨 새너제이의 호텔</span><h2>나가야 할 때는 분명히 말합니다. 꼭 써야 할 때 할 일도요.</h2><p>Watchdog은 Apple, Google, Cloudflare에 연결해 각각 진짜 인증서를 보여 주는지 확인합니다. 여기서는 두 곳이 그렇지 않았습니다. 이 네트워크의 무언가가 암호화된 연결 사이에 끼어 있다는 뜻입니다. '멈추라'는 뜻의 유일한 결과입니다. 하지만 호텔 Wi-Fi밖에 쓸 수 없을 수도 있으니, 다음 단계는 안전하게 계속 쓰는 방법입니다. 먼저 VPN을 켜고 다시 점검하세요.</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>주요 사이트 세 곳으로 안전한 연결이 진짜인지 확인</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>계속 써야 한다면? VPN이 네트워크에 닿기 전에 모두 암호화</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>아니면 Wi-Fi 대신 셀룰러 데이터나 iPhone의 개인용 핫스팟</li></ul></div><div class="feat-img"><img class="phone" src="./assets/todo-hotel.jpg" alt="해야 할 일: 이 네트워크에서 연결 해제, 계속 사용해야 한다면 먼저 VPN을 켜세요, 셀룰러 데이터나 개인용 핫스팟 사용, 인터넷 뱅킹과 암호 입력은 미루세요." width="720" height="1564" decoding="async" loading="lazy"></div></section>
   <section class="feat" id="library"><div class="feat-text"><span class="label">📚 마운틴뷰의 도서관</span><h2>개방형 Wi-Fi라도 VPN을 켰다면 괜찮습니다.</h2><p>VPN이 보내는 모든 것을 암호화한다면 암호가 없다는 것 자체는 문제가 아닙니다. Watchdog은 VPN을 인식하고 그에 맞게 네트워크를 평가하므로, 곧 무시하게 될 경고 대신 차분한 '문제 없어 보임'을 보여 줍니다.</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>VPN이 연결을 보호하고 있는지 인식</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>손님끼리 제대로 분리되어 있는지 확인</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>믿을 수 있는 VPN 고르는 법을 짧게 안내</li></ul></div><div class="feat-img"><img class="phone" src="./assets/check-library.jpg" alt="Mountain View Library의 Wi-Fi 점검: 문제 없어 보임. Wi-Fi 암호는 없지만 VPN이 보내는 모든 것을 암호화합니다." width="720" height="1564" decoding="async" loading="lazy"></div></section>
   <section class="feat trio" id="home"><div class="feat-img"><img class="phone" src="./assets/check-home.jpg" alt="&#x27;내 네트워크&#x27;를 켠 Home Wi-Fi의 Wi-Fi 점검: 문제 없어 보임. 이 네트워크에서 문제가 발견되지 않았습니다." width="720" height="1564" decoding="async" loading="lazy"></div><div class="feat-text"><span class="label">🏠 집</span><h2>집에서는 Wi-Fi의 모든 기기를 한눈에.</h2><p>'내 네트워크'를 켜면 보이는 기기에 대해 더 이상 경고하지 않습니다. 집에서는 그게 정상이니까요. '기기' 탭은 기기를 종류별로 보여 주고, 기기가 스스로 알리는 정보로 많은 기기의 제조사와 모델을 알아냅니다. TV, 스피커, 프린터, 저장 장치, 스마트홈 기기까지.</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>종류별로 묶어 보여 주고, 이름·제조사·주소로 검색</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>기기를 탭하면 어떻게 발견됐는지, 무엇이 열려 있는지 확인</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>라우터에 Telnet, FTP 같은 오래된 서비스가 없는지 점검</li></ul></div><div class="feat-img"><img class="phone" src="./assets/devices-home.jpg" alt="Home Wi-Fi의 기기: 13대. 이 iPhone, Alex의 iPhone과 MacBook Air, 거실의 Apple TV, Chromecast, HomePod 등." width="720" height="1564" decoding="async" loading="lazy"></div></section>
 </main>
@@ -225,9 +237,14 @@
 <footer>
   <div class="foot-in">
     <div class="foot-links"><a href="../../Watchdog-Support.html?lang=ko">지원</a><a href="../../Watchdog-Privacy.html?lang=ko">개인정보처리방침</a><a href="../../Watchdog-Terms.html?lang=ko">이용약관</a><a href="../../">Node Expense</a></div>
+    <div class="foot-langs"><a href="../" lang="en" hreflang="en" data-lang="en">English</a><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant">繁體中文</a><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a><a href="./" lang="ko" hreflang="ko" data-lang="ko" aria-current="page">한국어</a></div>
     <div class="copyright">© 2026 Dizzy Dog Studio</div>
   </div>
 </footer>
-
+<script>
+document.querySelectorAll('a[data-lang]').forEach(function (a) {
+  a.addEventListener('click', function () { try { localStorage.setItem('watchdogLang', a.dataset.lang); } catch (e) {} });
+});
+</script>
 </body>
 </html>

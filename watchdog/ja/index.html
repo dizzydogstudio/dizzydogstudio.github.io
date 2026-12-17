@@ -163,11 +163,22 @@
   body:lang(zh-Hant) .label, body:lang(ja) .label, body:lang(ko) .label { letter-spacing: 0.02em; }
   @media (max-width: 760px) {
     body:lang(zh-Hant) .hero h1, body:lang(ja) .hero h1, body:lang(ko) .hero h1 { font-size: 34px; }
-    .lang .lang-name { display: none; }
   }
   .nw { white-space: nowrap; }
   /* Japanese has no spaces: break headings between phrases where the browser can (Chrome), not mid-word. */
   body:lang(ja) h1, body:lang(ja) h2 { word-break: auto-phrase; }
+  /* Language names in plain sight: in the top bar on wide screens (the globe menu on phones), and in the footer. */
+  .lang-links { display: flex; gap: 2px; font-size: 13.5px; font-weight: 500; }
+  .lang-links a { padding: 6px 10px; border-radius: 8px; color: var(--muted); white-space: nowrap; }
+  .lang-links a:hover { color: var(--ink); background: var(--bg-soft); }
+  .lang-links a[aria-current] { color: var(--blue); background: var(--blue-soft); font-weight: 600; }
+  .langs { display: none; }
+  .foot-langs { display: flex; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; width: 100%; }
+  .foot-langs a:hover { color: var(--ink); }
+  .foot-langs a[aria-current] { color: var(--ink); font-weight: 600; }
+  @media (max-width: 760px) { .lang-links { display: none; } .langs { display: block; } }
+  /* Phones: the top bar keeps the language menu; the big badge sits just below in the hero. */
+  @media (max-width: 760px) { .nav-right .dl-sm { display: none; } }
 </style>
 </head>
 <body>
@@ -176,7 +187,8 @@
   <div class="nav-in">
     <a class="brand" href="./"><img src="../assets/icon.png" alt=""><span>Watchdog</span></a>
     <div class="nav-right">
-      <details class="langs"><summary class="lang" aria-label="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">日本語</span></summary><div class="lang-menu"><a href="../" lang="en" hreflang="en">English</a><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="./" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a></div></details>
+      <div class="lang-links"><a href="../" lang="en" hreflang="en" data-lang="en">English</a><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant">繁體中文</a><a href="./" lang="ja" hreflang="ja" data-lang="ja" aria-current="page">日本語</a><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></div>
+      <details class="langs"><summary class="lang" aria-label="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">日本語</span></summary><div class="lang-menu"><a href="../" lang="en" hreflang="en" data-lang="en">English</a><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant">繁體中文</a><a href="./" lang="ja" hreflang="ja" data-lang="ja" aria-current="page">日本語</a><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></div></details>
       <span class="dl dl-sm" aria-label="App Storeで近日公開"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><b>近日公開</b></span>
     </div>
   </div>
@@ -199,7 +211,7 @@
 <main class="wrap">
   <section class="feat trio" id="cafe"><div class="feat-img"><img class="phone" src="./assets/check-cafe.jpg" alt="Palo Alto Coffee Wi-FiのWi-Fiチェック：注意して使用してください。ほかの8台のデバイスがあなたのデバイスに接続できます。公衆Wi-Fiでは利用者どうしは分離されているべきです。" width="720" height="1564" decoding="async"></div><div class="feat-text"><span class="label">☕ パロアルトのカフェ</span><h2>パスワードはレシートに。つまり、みんな知っている。</h2><p>パスワード付きのカフェのネットワークでも、ほかの客と同じWi-Fiにつながっています。Watchdogはほかの人のデバイスからあなたのデバイスに届くかを確かめます。ここでは届きます。だから答えは「注意して使用してください」。効果の大きい対処から順に示します。</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>あなたのデバイスに届くほかのデバイスの数を表示</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>わかりやすい対処：ネットバンキングを控える、VPNやiCloud プライベートリレーをオンに</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>「自動接続」とAirDropの設定場所を正確に表示</li></ul></div><div class="feat-img"><img class="phone" src="./assets/todo-cafe.jpg" alt="対処方法：ネットバンキングやパスワード入力は控える、VPNをオンに、またはiCloud プライベートリレーをオンに、このネットワークの「自動接続」をオフに、AirDropを「連絡先のみ」に設定。" width="720" height="1564" decoding="async" loading="lazy"></div></section>
   <section class="feat" id="airport"><div class="feat-text"><span class="label">✈️ サンフランシスコ国際空港</span><h2>空港の無料Wi-Fi？まずサインイン、それから再チェック。</h2><p>空港やホテルの多くのネットワークは、インターネットにつながる前に独自のページを表示します。その先に進むまでは、ネットワークが通信をどう扱うかは誰にもわかりません。だからWatchdogは推測せず、サインインしてからもう一度スキャンするよう伝えます。</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>サインインページや利用規約のページを検出</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Wi-Fiパスワードのないオープンなネットワークを指摘</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>下に引っぱるか「Wi-Fiをスキャン」で再チェック</li></ul></div><div class="feat-img"><img class="phone" src="./assets/check-airport.jpg" alt="SFO Free Wi-FiのWi-Fiチェック：注意して使用してください。Wi-Fiパスワードがなく、このネットワークは独自のページを表示します。サインインしてから再チェック。" width="720" height="1564" decoding="async" loading="lazy"></div></section>
-  <section class="feat trio" id="hotel"><div class="feat-img"><img class="phone" src="./assets/check-hotel.jpg" alt="San Jose Hotel GuestのWi-Fiチェック：このネットワークから離れてください。安全な接続が傍受されています。www.apple.comとwww.google.comが、デバイスが信頼していない証明書を示しました。" width="720" height="1564" decoding="async" loading="lazy"></div><div class="feat-text"><span class="label">🏨 サンノゼのホテル</span><h2>離れるべきときは、はっきりそう言う。離れられないときの対処も。</h2><p>WatchdogはApple、Google、Cloudflareに接続し、それぞれが本物の証明書を示すかを確かめます。ここでは2つが示しませんでした。このネットワーク上の何かが暗号化された通信の間に入っています。「やめるべき」を意味する唯一の結果です。でもホテルのWi-Fiしか使えないこともあります。だから次の対処は安全に使い続ける方法です。先にVPNをオンにして、もう一度チェック。</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>3つの主要サイトで、本物の安全な接続かを確認</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>使い続けるなら？VPNがネットワークに届く前にすべてを暗号化</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Wi-Fiを使わない手も：モバイルデータ通信かiPhoneのインターネット共有</li></ul></div><div class="feat-img"><img class="phone" src="./assets/todo-hotel.jpg" alt="対処方法：このネットワークから切断する、接続を続ける必要があるなら先にVPNをオンに、モバイルデータ通信かインターネット共有を使う、ネットバンキングやパスワード入力は控える。" width="720" height="1564" decoding="async" loading="lazy"></div></section>
+  <section class="feat trio" id="hotel"><div class="feat-img"><img class="phone" src="./assets/check-hotel.jpg" alt="San Jose Hotel GuestのWi-Fiチェック：このネットワークから離れてください。安全な接続が傍受されています。www.apple.comとwww.google.comが、デバイスが信頼していない証明書を示しました。" width="720" height="1564" decoding="async" loading="lazy"></div><div class="feat-text"><span class="label">🏨 サンノゼのホテル</span><h2>離れるべきときは、はっきりそう言う。どうしても使うときの対処も。</h2><p>WatchdogはApple、Google、Cloudflareに接続し、それぞれが本物の証明書を示すかを確かめます。ここでは2つが示しませんでした。このネットワーク上の何かが暗号化された通信の間に入っています。「やめるべき」を意味する唯一の結果です。でもホテルのWi-Fiしか使えないこともあります。だから次の対処は安全に使い続ける方法です。先にVPNをオンにして、もう一度チェック。</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>3つの主要サイトで、本物の安全な接続かを確認</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>使い続けるなら？VPNがネットワークに届く前にすべてを暗号化</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Wi-Fiを使わない手も：モバイルデータ通信かiPhoneのインターネット共有</li></ul></div><div class="feat-img"><img class="phone" src="./assets/todo-hotel.jpg" alt="対処方法：このネットワークから切断する、接続を続ける必要があるなら先にVPNをオンに、モバイルデータ通信かインターネット共有を使う、ネットバンキングやパスワード入力は控える。" width="720" height="1564" decoding="async" loading="lazy"></div></section>
   <section class="feat" id="library"><div class="feat-text"><span class="label">📚 マウンテンビューの図書館</span><h2>オープンなWi-FiでもVPNがあれば大丈夫。</h2><p>VPNが送るものすべてを暗号化しているなら、パスワードがないこと自体は問題ではありません。WatchdogはVPNを認識したうえでネットワークを評価するので、すぐに無視したくなる警告ではなく、落ち着いた「問題なさそうです」が表示されます。</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>VPNが接続を守っているかを認識</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>利用者どうしがきちんと分離されているかを確認</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>信頼できるVPNの選びかたの簡単なガイド付き</li></ul></div><div class="feat-img"><img class="phone" src="./assets/check-library.jpg" alt="Mountain View LibraryのWi-Fiチェック：問題なさそうです。Wi-Fiパスワードはありませんが、VPNが送信するものすべてを暗号化しています。" width="720" height="1564" decoding="async" loading="lazy"></div></section>
   <section class="feat trio" id="home"><div class="feat-img"><img class="phone" src="./assets/check-home.jpg" alt="「自分のネットワーク」をオンにしたHome Wi-FiのWi-Fiチェック：問題なさそうです。このネットワークに問題は見つかりませんでした。" width="720" height="1564" decoding="async" loading="lazy"></div><div class="feat-text"><span class="label">🏠 自宅</span><h2>自宅では、Wi-Fi上のすべてが見える。</h2><p>「自分のネットワーク」をオンにすると、見えるデバイスについて警告しなくなります。自宅ならそれが普通です。「デバイス」タブでは種類別に一覧表示し、デバイス自身が発信する情報から、多くのメーカーとモデルを特定します。テレビ、スピーカー、プリンタ、ストレージ、スマートホーム機器など。</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>種類別にまとめて表示、名前・メーカー・アドレスで検索</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>デバイスをタップすると、見つかった方法と開いているサービスを表示</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>ルーターにTelnetやFTPなどの古いサービスがないかをチェック</li></ul></div><div class="feat-img"><img class="phone" src="./assets/devices-home.jpg" alt="Home Wi-Fi上のデバイス：13台。このiPhone、AlexのiPhoneとMacBook Air、リビングのApple TV、Chromecast、HomePodなど。" width="720" height="1564" decoding="async" loading="lazy"></div></section>
 </main>
@@ -225,9 +237,14 @@
 <footer>
   <div class="foot-in">
     <div class="foot-links"><a href="../../Watchdog-Support.html?lang=ja">サポート</a><a href="../../Watchdog-Privacy.html?lang=ja">プライバシーポリシー</a><a href="../../Watchdog-Terms.html?lang=ja">利用規約</a><a href="../../">Node Expense</a></div>
+    <div class="foot-langs"><a href="../" lang="en" hreflang="en" data-lang="en">English</a><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant">繁體中文</a><a href="./" lang="ja" hreflang="ja" data-lang="ja" aria-current="page">日本語</a><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></div>
     <div class="copyright">© 2026 Dizzy Dog Studio</div>
   </div>
 </footer>
-
+<script>
+document.querySelectorAll('a[data-lang]').forEach(function (a) {
+  a.addEventListener('click', function () { try { localStorage.setItem('watchdogLang', a.dataset.lang); } catch (e) {} });
+});
+</script>
 </body>
 </html>
