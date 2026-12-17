@@ -179,6 +179,11 @@
   @media (max-width: 760px) { .lang-links { display: none; } .langs { display: block; } }
   /* Phones: the top bar keeps the language menu; the big badge sits just below in the hero. */
   @media (max-width: 760px) { .nav-right .dl-sm { display: none; } }
+  /* Short tags for readers who skim (as on the Node Expense page). */
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
+  .pill { background: #fff; border: 1px solid #dbe4f2; border-radius: 999px; padding: 8px 16px;
+        font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  @media (max-width: 760px) { .pills { justify-content: center; } }
 </style>
 </head>
 <body>
@@ -222,6 +227,7 @@
       <span class="label">개인정보 보호 중심 설계</span>
       <h2>스캔 결과는 절대 기기 밖으로 나가지 않습니다.</h2>
       <p>계정 없음, 광고 없음, 추적 없음. 각 점검은 정답이 알려진 테스트로, Apple, Google, Cloudflare 서버를 사용하며 사용자나 네트워크에 관한 정보는 전혀 보내지 않습니다. '정보' 화면에 점검이 연결하는 서버가 모두 나와 있습니다.</p>
+      <div class="pills"><span class="pill">계정 없음</span><span class="pill">광고 없음</span><span class="pill">추적 없음</span><span class="pill">점검은 기기에서 실행</span><span class="pill">스캔 결과는 기기에만</span><span class="pill">연결하는 서버 모두 공개</span></div>
       <div class="checks"><div><b>암호 보호</b>개방형, 오래된 WEP, 아니면 WPA2/WPA3?</div><div><b>로그인 페이지</b>인터넷에 연결되기 전의 페이지</div><div><b>변조된 웹 페이지</b>알려진 테스트 페이지가 그대로 도착하는지</div><div><b>정직한 주소 조회</b>진짜 사이트는 정확히, 가짜 사이트는 없음으로</div><div><b>진짜 안전한 연결</b>주요 사이트의 진짜 인증서</div><div><b>내게 닿는 기기</b>공용 Wi-Fi에서 손님끼리 분리되는지</div><div><b>라우터</b>Telnet이나 FTP가 없는지</div><div><b>VPN</b>지금 VPN이 보호하고 있나요?</div></div>
     </div>
     <div class="feat-img"><img class="phone" src="./assets/about.jpg" alt="&#x27;정보&#x27; 화면: 모든 점검이 이 기기에서 실행됨, 계정·광고·추적 없음, Wi-Fi 점검이 연결하는 서버 목록." width="720" height="1564" decoding="async" loading="lazy"></div>

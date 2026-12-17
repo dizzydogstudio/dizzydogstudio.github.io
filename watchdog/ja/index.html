@@ -179,6 +179,11 @@
   @media (max-width: 760px) { .lang-links { display: none; } .langs { display: block; } }
   /* Phones: the top bar keeps the language menu; the big badge sits just below in the hero. */
   @media (max-width: 760px) { .nav-right .dl-sm { display: none; } }
+  /* Short tags for readers who skim (as on the Node Expense page). */
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
+  .pill { background: #fff; border: 1px solid #dbe4f2; border-radius: 999px; padding: 8px 16px;
+        font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  @media (max-width: 760px) { .pills { justify-content: center; } }
 </style>
 </head>
 <body>
@@ -222,6 +227,7 @@
       <span class="label">プライバシーを第一に</span>
       <h2>スキャン結果がデバイスの外に出ることはありません。</h2>
       <p>アカウント不要、広告なし、トラッキングなし。各チェックは正解がわかっているテストで、Apple、Google、Cloudflareのサーバーを使います。あなたやネットワークに関する情報は何も送信されません。「情報」画面に、チェックが接続するサーバーをすべて表示しています。</p>
+      <div class="pills"><span class="pill">アカウント不要</span><span class="pill">広告なし</span><span class="pill">トラッキングなし</span><span class="pill">チェックはデバイス上で実行</span><span class="pill">スキャン結果は外に出ない</span><span class="pill">接続先サーバーをすべて表示</span></div>
       <div class="checks"><div><b>パスワード保護</b>オープン、古いWEP、それともWPA2/WPA3？</div><div><b>サインインページ</b>インターネットにつながる前のページ</div><div><b>改ざんされたWebページ</b>既知のテストページがそのまま届くか</div><div><b>正直なアドレスの問い合わせ</b>本物のサイトは正しく、架空のサイトは存在しない</div><div><b>本物の安全な接続</b>主要サイトの本物の証明書</div><div><b>あなたに届くデバイス</b>公衆Wi-Fiで利用者どうしが分離されているか</div><div><b>ルーター</b>TelnetやFTPがないか</div><div><b>VPN</b>今、VPNで守られている？</div></div>
     </div>
     <div class="feat-img"><img class="phone" src="./assets/about.jpg" alt="「情報」画面：すべてこのデバイス上で実行、アカウント不要・広告なし・トラッキングなし、Wi-Fiチェックが接続するサーバーの一覧。" width="720" height="1564" decoding="async" loading="lazy"></div>

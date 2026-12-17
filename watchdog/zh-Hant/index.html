@@ -179,6 +179,11 @@
   @media (max-width: 760px) { .lang-links { display: none; } .langs { display: block; } }
   /* Phones: the top bar keeps the language menu; the big badge sits just below in the hero. */
   @media (max-width: 760px) { .nav-right .dl-sm { display: none; } }
+  /* Short tags for readers who skim (as on the Node Expense page). */
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
+  .pill { background: #fff; border: 1px solid #dbe4f2; border-radius: 999px; padding: 8px 16px;
+        font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  @media (max-width: 760px) { .pills { justify-content: center; } }
 </style>
 </head>
 <body>
@@ -222,6 +227,7 @@
       <span class="label">隱私優先的設計</span>
       <h2>掃描結果絕不會離開你的裝置。</h2>
       <p>不需帳號、沒有廣告、不追蹤。每一項檢查都是已知正確答案的測試，使用 Apple、Google 和 Cloudflare 的伺服器，不會傳送任何關於你或你網路的資訊。「關於」畫面列出了檢查會連線到的每一台伺服器。</p>
+      <div class="pills"><span class="pill">不需帳號</span><span class="pill">沒有廣告</span><span class="pill">不追蹤</span><span class="pill">檢查都在裝置上執行</span><span class="pill">掃描結果不離開裝置</span><span class="pill">列出每一台連線的伺服器</span></div>
       <div class="checks"><div><b>密碼保護</b>開放、過時的 WEP，還是 WPA2/WPA3？</div><div><b>登入頁面</b>上網之前出現的頁面</div><div><b>被竄改的網頁</b>已知的測試頁面是否完整送達</div><div><b>位址查詢是否誠實</b>真網站正確、虛構的網站不存在</div><div><b>安全連線是否真實</b>大型網站出示真正的憑證</div><div><b>誰連得到你</b>公共 Wi-Fi 上的訪客是否彼此隔離</div><div><b>你的路由器</b>沒有 Telnet 或 FTP</div><div><b>VPN</b>現在有 VPN 在保護你嗎？</div></div>
     </div>
     <div class="feat-img"><img class="phone" src="./assets/about.jpg" alt="「關於」畫面：所有檢查都在這台裝置上執行；不需帳號、沒有廣告、不追蹤；Wi-Fi 檢查會連線到的伺服器清單。" width="720" height="1564" decoding="async" loading="lazy"></div>

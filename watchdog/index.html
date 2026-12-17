@@ -192,6 +192,11 @@
   @media (max-width: 760px) { .lang-links { display: none; } .langs { display: block; } }
   /* Phones: the top bar keeps the language menu; the big badge sits just below in the hero. */
   @media (max-width: 760px) { .nav-right .dl-sm { display: none; } }
+  /* Short tags for readers who skim (as on the Node Expense page). */
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
+  .pill { background: #fff; border: 1px solid #dbe4f2; border-radius: 999px; padding: 8px 16px;
+        font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  @media (max-width: 760px) { .pills { justify-content: center; } }
 </style>
 </head>
 <body>
@@ -235,6 +240,7 @@
       <span class="label">Private by design</span>
       <h2>Your scans never leave your device.</h2>
       <p>No account, no ads, no tracking. Each check is a test with a known right answer, using Apple, Google and Cloudflare servers, and nothing about you or your network is sent. The About screen lists every server the check connects to.</p>
+      <div class="pills"><span class="pill">No account</span><span class="pill">No ads</span><span class="pill">No tracking</span><span class="pill">Checks run on your device</span><span class="pill">Scans never leave your device</span><span class="pill">Every server listed</span></div>
       <div class="checks"><div><b>Password protection</b>Open, outdated WEP, or WPA2/WPA3?</div><div><b>Sign-in pages</b>The page before you're online</div><div><b>Changed web pages</b>A known test page, arriving intact</div><div><b>Honest address lookups</b>Real sites right, made-up ones missing</div><div><b>Genuine secure connections</b>Real certificates from major sites</div><div><b>Who can reach you</b>Guests kept apart on public Wi-Fi</div><div><b>Your router</b>No Telnet or FTP</div><div><b>VPN</b>Is one protecting you right now?</div></div>
     </div>
     <div class="feat-img"><img class="phone" src="./assets/about.jpg" alt="About screen: everything runs on this device; no account, no ads, no tracking; the list of servers the Wi-Fi Check connects to." width="720" height="1564" decoding="async" loading="lazy"></div>
