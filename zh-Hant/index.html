@@ -36,7 +36,8 @@
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .card { border-radius: 28px; padding: 36px 36px 0; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; }
   .card.ne { background: #f1f0fe; --app: var(--indigo); } .card.wd { background: #EDF3FC; --app: #155ae0; }
-  .card img.icon { width: 68px; height: 68px; border-radius: 16px; margin-bottom: 18px; }
+  .card .logo { display: block; width: 68px; height: 68px; margin-bottom: 18px; border-radius: 16px; transition: transform .12s; } .card .logo:hover { transform: scale(1.05); }
+  .card img.icon { display: block; width: 68px; height: 68px; border-radius: 16px; }
   .card h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; }
   .card .tag { font-weight: 600; margin-bottom: 8px; text-wrap: pretty; }
   .card p { text-wrap: pretty; }
@@ -87,7 +88,7 @@
 <main class="wrap">
 <div class="cards">
   <article class="card ne">
-    <img class="icon" src="../assets/icon.png" alt="" width="68" height="68">
+    <a class="logo" href="../nodeexpense/Taiwan.html"><img class="icon" src="../assets/icon.png" alt="Node Expense" width="68" height="68"></a>
     <h2>Node Expense：<span class="nw">一起記帳</span></h2>
     <p class="tag">和朋友分帳，也記錄自己的開銷。</p>
     <p class="p">掃描收據、逐項拆分，誰欠誰一目了然。朋友免費加入，用網頁也可以。</p>
@@ -96,7 +97,7 @@
     <div class="shot"><img src="../assets/phone-hero-zh.webp" alt="Pick &amp; Pay：把收據的每個項目分配給每個人" width="720" height="1564" decoding="async"></div>
   </article>
   <article class="card wd">
-    <img class="icon" src="../watchdog/assets/icon.png" alt="" width="68" height="68">
+    <a class="logo" href="../watchdog/zh-Hant/"><img class="icon" src="../watchdog/assets/icon.png" alt="Watchdog" width="68" height="68"></a>
     <h2>Watchdog: <span class="nw">Wi-Fi</span> Safety Check</h2>
     <p class="tag">這個 <span class="nw">Wi-Fi</span> 安全嗎？</p>
     <p class="p">掃描咖啡廳、飯店或機場的 <span class="nw">Wi-Fi</span>，馬上得到明確的答案：看起來沒問題、請小心使用，或請離開。</p>

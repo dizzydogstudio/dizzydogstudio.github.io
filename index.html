@@ -36,7 +36,8 @@
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .card { border-radius: 28px; padding: 36px 36px 0; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; }
   .card.ne { background: #f1f0fe; --app: var(--indigo); } .card.wd { background: #EDF3FC; --app: #155ae0; }
-  .card img.icon { width: 68px; height: 68px; border-radius: 16px; margin-bottom: 18px; }
+  .card .logo { display: block; width: 68px; height: 68px; margin-bottom: 18px; border-radius: 16px; transition: transform .12s; } .card .logo:hover { transform: scale(1.05); }
+  .card img.icon { display: block; width: 68px; height: 68px; border-radius: 16px; }
   .card h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; }
   .card .tag { font-weight: 600; margin-bottom: 8px; text-wrap: pretty; }
   .card p { text-wrap: pretty; }
@@ -87,7 +88,7 @@
 <main class="wrap">
 <div class="cards">
   <article class="card ne">
-    <img class="icon" src="./assets/icon.png" alt="" width="68" height="68">
+    <a class="logo" href="./nodeexpense/"><img class="icon" src="./assets/icon.png" alt="Node Expense" width="68" height="68"></a>
     <h2>Node Expense: Track Together</h2>
     <p class="tag">Split bills with friends, and keep track of your own spending.</p>
     <p class="p">Scan a receipt, split it item by item, and see who owes who. Friends join free, even on the web.</p>
@@ -96,7 +97,7 @@
     <div class="shot"><img src="./assets/phone-hero.webp" alt="Pick &amp; Pay: assigning receipt items to each person" width="720" height="1564" decoding="async"></div>
   </article>
   <article class="card wd">
-    <img class="icon" src="./watchdog/assets/icon.png" alt="" width="68" height="68">
+    <a class="logo" href="./watchdog/?lang=en"><img class="icon" src="./watchdog/assets/icon.png" alt="Watchdog" width="68" height="68"></a>
     <h2>Watchdog: <span class="nw">Wi-Fi</span> Safety Check</h2>
     <p class="tag">Is this <span class="nw">Wi-Fi</span> safe to use?</p>
     <p class="p">Scan café, hotel or airport <span class="nw">Wi-Fi</span> and get a plain answer: looks OK, use caution, or leave.</p>
