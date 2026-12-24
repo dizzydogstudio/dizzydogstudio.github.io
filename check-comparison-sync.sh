@@ -11,7 +11,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 set -uo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/nodeexpense"
 
 EN_PAGES=(index.html roommates.html couples.html travel.html)
 ZH_PAGES=(Taiwan.html Taiwan-roommates.html Taiwan-couples.html Taiwan-travel.html)
