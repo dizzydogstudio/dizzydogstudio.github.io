@@ -49,11 +49,7 @@
   .step { text-align: left; border-top: 1px solid var(--border); padding: 20px 0 4px; }
   .step h2 { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
   .step p { color: var(--ink-muted); font-size: 14px; }
-  .dl { display: inline-flex; align-items: center; gap: 11px; background: var(--indigo); color: #fff;
-        padding: 12px 24px; border-radius: 13px; text-decoration: none; margin: 4px 0 12px; }
-  .dl svg { width: 24px; height: 24px; fill: #fff; flex: none; }
-  .dl small { display: block; font-size: 10.5px; opacity: .85; line-height: 1.1; }
-  .dl b { display: block; font-size: 16px; font-weight: 600; line-height: 1.2; }
+  .store { display: inline-block; } .store img { display: block; }
   .code-row { display: flex; gap: 10px; align-items: center; margin: 12px 0 8px; }
   .code { flex: 1; font-size: 26px; font-weight: 700; letter-spacing: .12em; text-align: center;
           background: var(--accent-light); color: var(--ink); border-radius: 12px; padding: 10px 8px;
@@ -74,10 +70,7 @@
 
   <section class="step">
     <h2 id="s1"></h2>
-    <a class="dl" href="https://apps.apple.com/app/node-expense-track-together/id6759304601">
-      <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-      <span><small id="dlSmall"></small><b>App Store</b></span>
-    </a>
+    <a class="store" href="https://apps.apple.com/app/node-expense-track-together/id6759304601"><img id="badge" src="../assets/badges/app-store-en-us.svg" alt="Download on the App Store" height="54"></a>
   </section>
 
   <section class="step" id="codeStep">
@@ -113,7 +106,7 @@
     en: {
       titleNamed: 'You’re invited to join “{n}”', title: 'You’re invited to a group',
       sub: 'Free to join. Split bills, see who owes what, and settle up on Node Expense.',
-      s1: '1. Get Node Expense', dlSmall: 'Download on the',
+      s1: '1. Get Node Expense', badge: 'en-us', badgeAlt: 'Download on the App Store',
       s2: '2. Join the group',
       s2body: 'After installing, tap your invite link again. Or open the app, go to Groups → Join Group and paste this code:',
       copy: 'Copy', copied: 'Copied',
@@ -124,7 +117,7 @@
     de: {
       titleNamed: 'Du bist eingeladen: „{n}“', title: 'Du bist zu einer Gruppe eingeladen',
       sub: 'Kostenlos beitreten. Teile Rechnungen, sieh, wer wem was schuldet, und rechnet in Node Expense ab.',
-      s1: '1. Node Expense laden', dlSmall: 'Laden im',
+      s1: '1. Node Expense laden', badge: 'de-de', badgeAlt: 'Laden im App Store',
       s2: '2. Der Gruppe beitreten',
       s2body: 'Tippe nach der Installation erneut auf deinen Einladungslink. Oder öffne die App, gehe zu Gruppen → Gruppe beitreten und füge diesen Code ein:',
       copy: 'Kopieren', copied: 'Kopiert',
@@ -135,7 +128,7 @@
     es: {
       titleNamed: 'Te invitaron a unirte a “{n}”', title: 'Te invitaron a un grupo',
       sub: 'Unirse es gratis. Divide cuentas, mira quién debe qué y salda cuentas en Node Expense.',
-      s1: '1. Descarga Node Expense', dlSmall: 'Descargar en el',
+      s1: '1. Descarga Node Expense', badge: 'es-mx', badgeAlt: 'Descárgalo en el App Store',
       s2: '2. Únete al grupo',
       s2body: 'Después de instalarla, vuelve a tocar tu enlace de invitación. O abre la app, ve a Grupos → Unirse al grupo y pega este código:',
       copy: 'Copiar', copied: 'Copiado',
@@ -146,7 +139,7 @@
     fr: {
       titleNamed: 'Vous êtes invité à rejoindre « {n} »', title: 'Vous êtes invité dans un groupe',
       sub: 'Gratuit pour rejoindre. Partagez les dépenses, voyez qui doit quoi et réglez les comptes avec Node Expense.',
-      s1: '1. Installez Node Expense', dlSmall: 'Télécharger dans l’',
+      s1: '1. Installez Node Expense', badge: 'fr-fr', badgeAlt: 'Télécharger dans l’App Store',
       s2: '2. Rejoignez le groupe',
       s2body: 'Après l’installation, touchez à nouveau votre lien d’invitation. Ou ouvrez l’app, allez dans Groupes → Rejoindre le groupe et collez ce code :',
       copy: 'Copier', copied: 'Copié',
@@ -157,7 +150,7 @@
     ja: {
       titleNamed: '「{n}」に招待されました', title: 'グループに招待されました',
       sub: '参加は無料。Node Expense で割り勘、貸し借りの確認、精算ができます。',
-      s1: '1. Node Expense を入手', dlSmall: 'Download on the',
+      s1: '1. Node Expense を入手', badge: 'ja-jp', badgeAlt: 'App Storeからダウンロード',
       s2: '2. グループに参加',
       s2body: 'インストール後、招待リンクをもう一度タップしてください。またはアプリを開き、「グループ」→「グループに参加」で次のコードを貼り付けてください：',
       copy: 'コピー', copied: 'コピー済み',
@@ -168,7 +161,7 @@
     ko: {
       titleNamed: '“{n}” 그룹에 초대되었습니다', title: '그룹에 초대되었습니다',
       sub: '참가는 무료입니다. Node Expense에서 비용을 나누고, 누가 얼마를 갚아야 하는지 확인하고, 정산하세요.',
-      s1: '1. Node Expense 받기', dlSmall: 'Download on the',
+      s1: '1. Node Expense 받기', badge: 'ko-kr', badgeAlt: 'App Store에서 다운로드 하기',
       s2: '2. 그룹 참가',
       s2body: '설치한 뒤 초대 링크를 다시 탭하세요. 또는 앱을 열고 그룹 → 그룹 참가에서 이 코드를 붙여넣으세요:',
       copy: '복사', copied: '복사됨',
@@ -179,7 +172,7 @@
     'zh-Hans': {
       titleNamed: '你受邀加入“{n}”', title: '你受邀加入一个群组',
       sub: '免费加入。用 Node Expense 分摊账单、查看谁欠多少，并结清款项。',
-      s1: '1. 下载 Node Expense', dlSmall: 'Download on the',
+      s1: '1. 下载 Node Expense', badge: 'zh-cn', badgeAlt: 'App Store 下载',
       s2: '2. 加入群组',
       s2body: '安装后，再点一次邀请链接。或打开 App，前往“群组”→“加入群组”，粘贴以下邀请码：',
       copy: '复制', copied: '已复制',
@@ -190,7 +183,7 @@
     'zh-Hant': {
       titleNamed: '你受邀加入「{n}」', title: '你受邀加入一個群組',
       sub: '免費加入。用 Node Expense 分攤帳單、查看誰欠多少，並結清款項。',
-      s1: '1. 下載 Node Expense', dlSmall: 'Download on the',
+      s1: '1. 下載 Node Expense', badge: 'zh-tw', badgeAlt: 'App Store 下載',
       s2: '2. 加入群組',
       s2body: '安裝後，再點一次邀請連結。或打開 App，前往「群組」→「加入群組」，貼上以下邀請碼：',
       copy: '複製', copied: '已複製',
@@ -233,7 +226,9 @@
 
   function set(id, text) { document.getElementById(id).textContent = text; } // textContent: never HTML
   set('title', name ? t.titleNamed.replace('{n}', name) : t.title);
-  set('sub', t.sub); set('s1', t.s1); set('dlSmall', t.dlSmall);
+  set('sub', t.sub); set('s1', t.s1);
+  document.getElementById('badge').src = '../assets/badges/app-store-' + t.badge + '.svg';
+  document.getElementById('badge').alt = t.badgeAlt;
   set('s2', t.s2); set('s2body', t.s2body); set('copy', t.copy);
   set('noCode', t.noCode); set('note', t.note);
   set('s3', t.s3); set('s3body', t.s3body); set('web', t.web);
