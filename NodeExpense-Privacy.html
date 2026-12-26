@@ -334,7 +334,7 @@
 
 <!-- ========== ENGLISH ========== -->
 <div class="lang-content active" id="lang-en">
-  <div class="meta"><strong>Last Updated:</strong> 2026-12-16 &nbsp;·&nbsp; <strong>Platform:</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Last Updated:</strong> 2026-12-24 &nbsp;·&nbsp; <strong>Platform:</strong> iOS, iPadOS, macOS, web</div>
 
   <h2><span class="section-number">1</span>Overview</h2>
   <p>Node Expense: Track Together ("we", "our") respects your privacy. This Privacy Policy explains what data Node Expense collects, how it is used, and what choices you have when using Node Expense. This policy also covers the Node Expense website for group members (the "web companion", at expense-tracker-70311.web.app), which lets people without an iPhone, iPad or Mac join a group and view its expenses and balances in a web browser.</p>
@@ -386,7 +386,7 @@
   <p>No account or sign-in is required to use the Node Expense app. If you own PRO on more than one device (iPhone, iPad, or Mac) signed in to the same Apple Account, you can <strong>optionally</strong> tap <strong>Sign in with Apple</strong> on the Subscription screen to sync your PRO license across them. We request <strong>no name and no email</strong> — only the stable, app-specific identifier Apple provides. That identifier is used <strong>solely</strong> to match your PRO license (and any App Store offer codes you have redeemed) to the same subscriber profile on each device, through RevenueCat, and to count a purchase your devices share as one PRO member in groups. For that, our servers check Apple's sign-in token and keep only a one-way hash of the identifier, together with the app identifiers of your signed-in devices (up to 10); disconnecting a device removes it from that list. It is <strong>never</strong> used for advertising, tracking, or profiling. You can disconnect a device at any time from the Subscription screen, and you can revoke the sign-in entirely in iOS/iPadOS Settings (System Settings on Mac) → your Apple Account → Sign in with Apple.</p>
 
   <h3>Moving to a new device</h3>
-  <p>When you set up a new iPhone or iPad from a backup of your old one (or by transferring directly from it), Node Expense keeps you as the same member of your groups, with no account or sign-in. To do this, the app creates a random key on each device and keeps it in that device's keychain. The key is not synced through iCloud Keychain; it moves only inside your device's encrypted backup or a direct device-to-device transfer. Our servers keep only a one-way hash of the key, linked to the app identifier the key belongs to, with when it was last updated and when and how many times it was used. When the app on a new device finds a key from the same kind of device (an iPhone key on an iPhone, an iPad key on an iPad) and no sign-in, it sends the key and that app identifier to our servers; if the hash matches, the device continues as the same member. The key is never used for anything else, and it is not shared with anyone. If the key is missing or doesn't match, the app starts as a new member, as before.</p>
+  <p>When you set up a new iPhone or iPad from a backup of your old one (or by transferring directly from it), Node Expense keeps you as the same member of your groups, with no account or sign-in. To do this, the app creates a random key on each device and keeps it in that device's keychain. The key moves to a new device inside an encrypted backup on your computer or a direct device-to-device transfer. If you use iCloud Keychain, a copy of the key is also kept there, because an iCloud backup can't bring it to a new device. Apple encrypts iCloud Keychain end to end and syncs it between your own devices; the app uses this copy only to continue the account that came to the device with your backup or transfer. Our servers keep only a one-way hash of the key, linked to the app identifier the key belongs to, with when it was last updated and when and how many times it was used. When the app on a new device finds a key from the same kind of device (an iPhone key on an iPhone, an iPad key on an iPad) and no sign-in, it sends the key and that app identifier to our servers; if the hash matches, the device continues as the same member. The key is never used for anything else, and it is not shared with anyone. If the key is missing or doesn't match, the app starts as a new member, as before.</p>
 
   <h3>Web companion (website)</h3>
   <p>The app needs no account or sign-in. The web companion does: you sign in with a Google account or with a one-time link sent to your email address, through Firebase Authentication. Firebase keeps your email address (and, for Google, the name and profile picture Google provides) so you can sign in again; your email is never shown to other group members. The name you enter when you join is your display name in that group, like in the app.</p>
@@ -562,7 +562,7 @@
     <li>On the web companion, open a group's <strong>Members</strong> tab and choose <strong>Leave Group</strong> to leave it (once your balance is settled, as in the app).</li>
     <li>Once you have left all your groups, <strong>Delete My Web Sign-in</strong> on the website's <strong>Your groups</strong> page deletes your sign-in email address from Firebase Authentication and signs you out (see section 2).</li>
     <li>Signing out of the web companion deletes the copy of group data and your sign-in kept in that browser, and stops notifications there.</li>
-    <li>Uninstalling Node Expense removes all locally stored data from your device, except the few identifiers the app keeps in your device's keychain (the app identifier used to restore your PRO purchase and the device-move key), which your device keeps so a reinstall can continue where you left off. Erasing the device removes them.</li>
+    <li>Uninstalling Node Expense removes all locally stored data from your device, except the few identifiers the app keeps in your device's keychain (the app identifier used to restore your PRO purchase and the device-move key), which your device keeps so a reinstall can continue where you left off. Erasing the device removes them from it; a copy of the device-move key in your iCloud Keychain stays there.</li>
   </ul>
   <p>Note: Firebase group data may persist until the group is formally deleted through the in-app deletion flow.</p>
 
@@ -592,7 +592,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-zh-hant">
-  <div class="meta"><strong>最後更新：</strong>2026-12-16 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、網頁</div>
+  <div class="meta"><strong>最後更新：</strong>2026-12-24 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、網頁</div>
 
   <h2><span class="section-number">1</span>概覽</h2>
   <p>Node Expense: Track Together（以下簡稱「我們」）尊重您的隱私。本隱私權政策說明 Node Expense 所收集的資料、其使用方式，以及您在使用 Node Expense 時所擁有的選擇。本政策也適用於供群組成員使用的 Node Expense 網站（網頁版，網址為 expense-tracker-70311.web.app），讓沒有 iPhone、iPad 或 Mac 的人也能在網頁瀏覽器中加入群組，並查看群組的費用與餘額。</p>
@@ -644,7 +644,7 @@
   <p>使用 Node Expense App <strong>無需帳戶或登入</strong>。若您在多台使用同一 Apple 帳戶的裝置（iPhone、iPad 或 Mac）上擁有 PRO，您可以在「訂閱」頁面<strong>選擇性地</strong>點按<strong>透過 Apple 登入</strong>，將您的 PRO 授權同步至這些裝置。我們<strong>不會索取您的姓名或電子郵件</strong>——僅取得 Apple 提供的穩定、僅限本應用程式的識別碼。該識別碼<strong>僅</strong>用於透過 RevenueCat 在每台裝置上將您的 PRO 授權（以及您兌換過的任何 App Store 優惠代碼）比對至同一個訂閱者身分，並讓您各裝置共用的購買在群組中只算作一位 PRO 成員，<strong>絕不會</strong>用於廣告、追蹤或建立個人檔案。為此，我們的伺服器會驗證 Apple 的登入權杖，並只保留該識別碼的單向雜湊值，以及您已登入裝置（最多 10 台）的 App 識別碼；中斷某台裝置的連結後，該裝置即會從清單中移除。您可隨時在「訂閱」頁面中斷某台裝置的連結，也可以在「iOS/iPadOS 設定（Mac 上為系統設定） → 您的 Apple 帳戶 → 透過 Apple 登入」中完全撤銷授權。</p>
 
   <h3>換到新裝置</h3>
-  <p>當您以舊裝置的備份設定新的 iPhone 或 iPad（或直接從舊裝置移轉）時，Node Expense 會讓您繼續以同一位成員的身分留在您的群組中，無需帳戶或登入。為此，App 會在每台裝置上產生一組隨機金鑰，並保存在該裝置的鑰匙圈中。這組金鑰不會透過 iCloud 鑰匙圈同步，只會隨著裝置的加密備份或裝置間的直接移轉而移動。我們的伺服器只保留這組金鑰的單向雜湊值，並連結到該金鑰所屬的 App 識別碼，另記錄最後更新的時間，以及使用的時間與次數。當新裝置上的 App 找到來自同類裝置的金鑰（iPhone 的金鑰用於 iPhone、iPad 的金鑰用於 iPad），且尚未登入時，會將這組金鑰與該 App 識別碼傳送至我們的伺服器；若雜湊值相符，該裝置便以同一位成員的身分繼續使用。這組金鑰不會用於其他任何用途，也不會與任何人分享。若金鑰遺失或不相符，App 會如同以往，以新成員的身分開始。</p>
+  <p>當您以舊裝置的備份設定新的 iPhone 或 iPad（或直接從舊裝置移轉）時，Node Expense 會讓您繼續以同一位成員的身分留在您的群組中，無需帳戶或登入。為此，App 會在每台裝置上產生一組隨機金鑰，並保存在該裝置的鑰匙圈中。這組金鑰會隨著電腦上的加密備份或裝置間的直接移轉而移到新裝置。如果您使用 iCloud 鑰匙圈，其中也會保存一份金鑰副本，因為 iCloud 備份無法將金鑰帶到新裝置。Apple 會對 iCloud 鑰匙圈進行端對端加密，並在您自己的裝置之間同步；App 只會用這份副本，接續隨著您的備份或移轉來到該裝置的帳戶。我們的伺服器只保留這組金鑰的單向雜湊值，並連結到該金鑰所屬的 App 識別碼，另記錄最後更新的時間，以及使用的時間與次數。當新裝置上的 App 找到來自同類裝置的金鑰（iPhone 的金鑰用於 iPhone、iPad 的金鑰用於 iPad），且尚未登入時，會將這組金鑰與該 App 識別碼傳送至我們的伺服器；若雜湊值相符，該裝置便以同一位成員的身分繼續使用。這組金鑰不會用於其他任何用途，也不會與任何人分享。若金鑰遺失或不相符，App 會如同以往，以新成員的身分開始。</p>
 
   <h3>網頁版（網站）</h3>
   <p>App 無需帳戶或登入，網頁版則需要：您可以透過 Firebase Authentication，以 Google 帳戶或寄到您電子郵件地址的一次性連結登入。Firebase 會保存您的電子郵件地址（若使用 Google，另含 Google 提供的姓名與頭像），讓您日後可以再次登入；您的電子郵件絕不會顯示給其他群組成員。您加入群組時輸入的名稱，就是您在該群組中的顯示名稱，與 App 相同。</p>
@@ -820,7 +820,7 @@
     <li>在網頁版中，開啟群組的<strong>成員</strong>分頁並選擇<strong>離開群組</strong>即可離開群組（與 App 相同，需先結清餘額）。</li>
     <li>離開所有群組後，在網站的<strong>您的群組</strong>頁面選擇<strong>刪除我的網頁版登入</strong>，即可從 Firebase Authentication 刪除您的登入電子郵件地址並將您登出（見第 2 節）。</li>
     <li>登出網頁版會刪除該瀏覽器中保留的群組資料副本與您的登入狀態，並停止該瀏覽器的通知。</li>
-    <li>解除安裝 Node Expense 將移除您裝置上所有本機儲存的資料，但 App 保存在裝置鑰匙圈中的少數識別碼除外（用於復原您 PRO 購買項目的 App 識別碼，以及裝置移轉金鑰）；您的裝置會保留它們，讓重新安裝後可以接續使用。清除裝置後會將它們移除。</li>
+    <li>解除安裝 Node Expense 將移除您裝置上所有本機儲存的資料，但 App 保存在裝置鑰匙圈中的少數識別碼除外（用於復原您 PRO 購買項目的 App 識別碼，以及裝置移轉金鑰）；您的裝置會保留它們，讓重新安裝後可以接續使用。清除裝置後會將它們從該裝置移除；iCloud 鑰匙圈中的裝置移轉金鑰副本則會保留。</li>
   </ul>
   <p>注意：Firebase 群組資料可能在群組透過應用程式內的刪除流程正式刪除之前持續存在。</p>
 
@@ -850,7 +850,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-zh-hans">
-  <div class="meta"><strong>最后更新日期：</strong>2026-12-16 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、网页</div>
+  <div class="meta"><strong>最后更新日期：</strong>2026-12-24 &nbsp;·&nbsp; <strong>平台：</strong>iOS、iPadOS、macOS、网页</div>
 
   <h2><span class="section-number">1</span>概述</h2>
   <p>Node Expense: Track Together（"我们"、"我们的"）尊重您的隐私。本隐私政策解释了 Node Expense 收集哪些数据、如何使用这些数据，以及您在使用 Node Expense 时有哪些选择。本政策也适用于供群组成员使用的 Node Expense 网站（网页版，网址为 expense-tracker-70311.web.app），让没有 iPhone、iPad 或 Mac 的人也能在网页浏览器中加入群组，并查看群组的支出和余额。</p>
@@ -902,7 +902,7 @@
   <p>使用 Node Expense App <strong>无需账户或登录</strong>。若您在多台使用同一 Apple 账户的设备（iPhone、iPad 或 Mac）上拥有 PRO，您可以在"订阅"页面<strong>选择性地</strong>点按<strong>通过 Apple 登录</strong>，将您的 PRO 授权同步至这些设备。我们<strong>不会索取您的姓名或电子邮件</strong>——仅获取 Apple 提供的稳定、仅限本应用的标识符。该标识符<strong>仅</strong>用于通过 RevenueCat 在每台设备上将您的 PRO 授权（以及您兑换过的任何 App Store 优惠代码）比对至同一个订阅者身份，并让您各设备共用的购买在群组中只算作一位 PRO 成员，<strong>绝不会</strong>用于广告、追踪或建立用户画像。为此，我们的服务器会验证 Apple 的登录令牌，并只保留该标识符的单向哈希值，以及您已登录设备（最多 10 台）的 App 标识符；断开某台设备的连接后，该设备即会从列表中移除。您可随时在"订阅"页面断开某台设备的连接，也可以在"iOS/iPadOS 设置（Mac 上为系统设置） → 您的 Apple 账户 → 通过 Apple 登录"中完全撤销授权。</p>
 
   <h3>换到新设备</h3>
-  <p>当您使用旧设备的备份设置新的 iPhone 或 iPad（或直接从旧设备迁移）时，Node Expense 会让您继续以同一位成员的身份留在您的群组中，无需账户或登录。为此，App 会在每台设备上生成一个随机密钥，并保存在该设备的钥匙串中。该密钥不会通过 iCloud 钥匙串同步，只会随设备的加密备份或设备间的直接迁移而转移。我们的服务器只保留该密钥的单向哈希值，并关联到该密钥所属的 App 标识符，同时记录最后更新时间，以及使用的时间和次数。当新设备上的 App 找到来自同类设备的密钥（iPhone 的密钥用于 iPhone，iPad 的密钥用于 iPad），且尚未登录时，会将该密钥和该 App 标识符发送到我们的服务器；如果哈希值匹配，该设备便以同一位成员的身份继续使用。该密钥不会用于任何其他用途，也不会与任何人共享。如果密钥缺失或不匹配，App 会像以前一样，以新成员的身份开始。</p>
+  <p>当您使用旧设备的备份设置新的 iPhone 或 iPad（或直接从旧设备迁移）时，Node Expense 会让您继续以同一位成员的身份留在您的群组中，无需账户或登录。为此，App 会在每台设备上生成一个随机密钥，并保存在该设备的钥匙串中。该密钥会随电脑上的加密备份或设备间的直接迁移转移到新设备。如果您使用 iCloud 钥匙串，其中也会保存一份密钥副本，因为 iCloud 备份无法将密钥带到新设备。Apple 会对 iCloud 钥匙串进行端到端加密，并在您自己的设备之间同步；App 只会用这份副本，继续使用随您的备份或迁移来到该设备的账户。我们的服务器只保留该密钥的单向哈希值，并关联到该密钥所属的 App 标识符，同时记录最后更新时间，以及使用的时间和次数。当新设备上的 App 找到来自同类设备的密钥（iPhone 的密钥用于 iPhone，iPad 的密钥用于 iPad），且尚未登录时，会将该密钥和该 App 标识符发送到我们的服务器；如果哈希值匹配，该设备便以同一位成员的身份继续使用。该密钥不会用于任何其他用途，也不会与任何人共享。如果密钥缺失或不匹配，App 会像以前一样，以新成员的身份开始。</p>
 
   <h3>网页版（网站）</h3>
   <p>App 无需账户或登录，网页版则需要：您可以通过 Firebase Authentication，使用 Google 账户或发送到您电子邮件地址的一次性链接登录。Firebase 会保存您的电子邮件地址（若使用 Google，另含 Google 提供的姓名和头像），以便您日后再次登录；您的电子邮件绝不会显示给其他群组成员。您加入群组时输入的名称，就是您在该群组中的显示名称，与 App 相同。</p>
@@ -1078,7 +1078,7 @@
     <li>在网页版中，打开群组的<strong>成员</strong>标签页并选择<strong>离开群组</strong>即可离开群组（与 App 相同，需先结清余额）。</li>
     <li>离开所有群组后，在网站的<strong>您的群组</strong>页面选择<strong>删除我的网页版登录</strong>，即可从 Firebase Authentication 删除您的登录电子邮件地址并让您退出登录（见第 2 节）。</li>
     <li>退出网页版登录会删除该浏览器中保留的群组数据副本和您的登录状态，并停止该浏览器的通知。</li>
-    <li>卸载 Node Expense 将删除设备上存储的所有本地数据，但 App 保存在设备钥匙串中的少数标识符除外（用于恢复您 PRO 购买项目的 App 标识符，以及设备迁移密钥）；您的设备会保留它们，以便重新安装后可以接着使用。抹掉设备后会将它们删除。</li>
+    <li>卸载 Node Expense 将删除设备上存储的所有本地数据，但 App 保存在设备钥匙串中的少数标识符除外（用于恢复您 PRO 购买项目的 App 标识符，以及设备迁移密钥）；您的设备会保留它们，以便重新安装后可以接着使用。抹掉设备后会将它们从该设备删除；iCloud 钥匙串中的设备迁移密钥副本则会保留。</li>
   </ul>
   <p>注意：Firebase 群组数据可能会保留，直到通过应用内删除流程正式删除群组。</p>
 
@@ -1108,7 +1108,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-ja">
-  <div class="meta"><strong>最終更新日：</strong>2026-12-16 &nbsp;·&nbsp; <strong>プラットフォーム：</strong>iOS、iPadOS、macOS、Web</div>
+  <div class="meta"><strong>最終更新日：</strong>2026-12-24 &nbsp;·&nbsp; <strong>プラットフォーム：</strong>iOS、iPadOS、macOS、Web</div>
 
   <h2><span class="section-number">1</span>概要</h2>
   <p>Node Expense: Track Together（以下「当社」）はお客様のプライバシーを尊重します。本プライバシーポリシーは、Node Expense が収集するデータ、その使用方法、および Node Expense を使用する際のお客様の選択肢について説明します。本ポリシーは、グループメンバー向けの Node Expense ウェブサイト（Web 版、expense-tracker-70311.web.app）にも適用されます。Web 版では、iPhone、iPad、Mac をお持ちでない方も、Web ブラウザでグループに参加し、グループの支出と残高を確認できます。</p>
@@ -1160,7 +1160,7 @@
   <p>Node Expense アプリの利用に<strong>アカウントやサインインは不要</strong>です。同じ Apple アカウントでサインインした複数のデバイス（iPhone、iPad、Mac）で PRO をお持ちの場合、「サブスクリプション」画面で<strong>任意に</strong><strong>Apple でサインイン</strong>をタップすると、PRO ライセンスをそれらのデバイス間で同期できます。当社は<strong>氏名もメールアドレスも要求しません</strong>。Apple が提供する安定したアプリ固有の識別子のみを取得します。この識別子は、RevenueCat を通じて各デバイス上でお客様の PRO ライセンス（および利用済みの App Store オファーコード）を同一のサブスクライバー情報に照合し、お客様のデバイスが共有する購入をグループ内で1人の PRO メンバーとして数える目的に<strong>のみ</strong>使用され、広告・トラッキング・プロファイリングには<strong>一切</strong>使用されません。そのために当社のサーバーは Apple のサインイントークンを検証し、識別子の一方向ハッシュと、サインイン済みデバイス（最大 10 台）のアプリ識別子のみを保持します。デバイスの連携を解除すると、その一覧から削除されます。デバイスの連携はいつでも「サブスクリプション」画面から解除でき、「iOS/iPadOS 設定（Mac ではシステム設定） → お客様の Apple アカウント → Apple でサインイン」からサインインを完全に取り消すこともできます。</p>
 
   <h3>新しいデバイスへの移行</h3>
-  <p>古いデバイスのバックアップから新しい iPhone または iPad を設定した場合（または古いデバイスから直接転送した場合）、Node Expense はアカウントやサインインなしで、お客様をグループの同じメンバーとして引き継ぎます。そのためにアプリは各デバイスでランダムなキーを作成し、そのデバイスのキーチェーンに保存します。このキーは iCloud キーチェーンでは同期されず、デバイスの暗号化されたバックアップ、またはデバイス間の直接転送によってのみ移動します。当社のサーバーは、このキーの一方向ハッシュのみを、キーが属するアプリ識別子に関連付けて保持し、最終更新日時と、使用された日時および回数も記録します。新しいデバイスのアプリが、同じ種類のデバイスのキー（iPhone のキーは iPhone、iPad のキーは iPad）を見つけ、まだサインインしていない場合、キーとそのアプリ識別子を当社のサーバーに送信します。ハッシュが一致すれば、そのデバイスは同じメンバーとして引き継がれます。このキーがほかの目的に使われることはなく、誰とも共有されません。キーがない場合や一致しない場合、アプリはこれまでどおり新しいメンバーとして開始します。</p>
+  <p>古いデバイスのバックアップから新しい iPhone または iPad を設定した場合（または古いデバイスから直接転送した場合）、Node Expense はアカウントやサインインなしで、お客様をグループの同じメンバーとして引き継ぎます。そのためにアプリは各デバイスでランダムなキーを作成し、そのデバイスのキーチェーンに保存します。このキーは、コンピュータ上の暗号化されたバックアップ、またはデバイス間の直接転送によって新しいデバイスに移動します。iCloud キーチェーンをお使いの場合は、キーのコピーがそこにも保存されます。iCloud バックアップではキーを新しいデバイスに移せないためです。iCloud キーチェーンは Apple によってエンドツーエンドで暗号化され、お客様ご自身のデバイス間で同期されます。アプリがこのコピーを使うのは、バックアップまたは転送によってそのデバイスに引き継がれたアカウントを続けるためだけです。当社のサーバーは、このキーの一方向ハッシュのみを、キーが属するアプリ識別子に関連付けて保持し、最終更新日時と、使用された日時および回数も記録します。新しいデバイスのアプリが、同じ種類のデバイスのキー（iPhone のキーは iPhone、iPad のキーは iPad）を見つけ、まだサインインしていない場合、キーとそのアプリ識別子を当社のサーバーに送信します。ハッシュが一致すれば、そのデバイスは同じメンバーとして引き継がれます。このキーがほかの目的に使われることはなく、誰とも共有されません。キーがない場合や一致しない場合、アプリはこれまでどおり新しいメンバーとして開始します。</p>
 
   <h3>Web 版（ウェブサイト）</h3>
   <p>アプリにはアカウントもサインインも不要ですが、Web 版では必要です。Firebase Authentication を通じて、Google アカウント、またはメールアドレスに送られるワンタイムリンクでサインインします。Firebase は、再びサインインできるようにメールアドレス（Google の場合は、Google が提供する氏名とプロフィール写真も）を保持します。メールアドレスが他のグループメンバーに表示されることはありません。参加時に入力した名前は、アプリと同様に、そのグループでの表示名になります。</p>
@@ -1336,7 +1336,7 @@
     <li>Web 版では、グループの<strong>メンバー</strong>タブを開いて<strong>グループを退出</strong>を選ぶとグループから退出できます（アプリと同様、残高の精算後）。</li>
     <li>すべてのグループから退出した後、ウェブサイトの<strong>あなたのグループ</strong>ページで<strong>Web 版のサインインを削除</strong>を選ぶと、サインイン用のメールアドレスが Firebase Authentication から削除され、サインアウトします（第 2 条を参照）。</li>
     <li>Web 版からサインアウトすると、そのブラウザに保持されているグループデータのコピーとサインイン状態が削除され、そのブラウザへの通知も停止します。</li>
-    <li>Node Expense をアンインストールすると、デバイスに保存されているすべてのローカルデータが削除されます。ただし、アプリがデバイスのキーチェーンに保存している少数の識別子（PRO 購入の復元に使うアプリ識別子とデバイス移行キー）は除きます。これらは再インストール後に続きから使えるよう、デバイスに保持されます。デバイスを消去すると削除されます。</li>
+    <li>Node Expense をアンインストールすると、デバイスに保存されているすべてのローカルデータが削除されます。ただし、アプリがデバイスのキーチェーンに保存している少数の識別子（PRO 購入の復元に使うアプリ識別子とデバイス移行キー）は除きます。これらは再インストール後に続きから使えるよう、デバイスに保持されます。デバイスを消去すると、そのデバイスからは削除されますが、iCloud キーチェーンにあるデバイス移行キーのコピーは残ります。</li>
   </ul>
   <p>注意：Firebase のグループデータは、アプリ内の削除フローを通じてグループが正式に削除されるまで残る場合があります。</p>
 
@@ -1366,7 +1366,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-de">
-  <div class="meta"><strong>Zuletzt aktualisiert:</strong> 2026-12-16 &nbsp;·&nbsp; <strong>Plattform:</strong> iOS, iPadOS, macOS, Web</div>
+  <div class="meta"><strong>Zuletzt aktualisiert:</strong> 2026-12-24 &nbsp;·&nbsp; <strong>Plattform:</strong> iOS, iPadOS, macOS, Web</div>
 
   <h2><span class="section-number">1</span>Übersicht</h2>
   <p>Node Expense: Track Together („wir", „uns") respektiert Ihre Privatsphäre. Diese Datenschutzerklärung erläutert, welche Daten Node Expense erfasst, wie sie verwendet werden und welche Möglichkeiten Sie bei der Nutzung von Node Expense haben. Diese Datenschutzerklärung gilt auch für die Node Expense-Website für Gruppenmitglieder (die Web-Version unter expense-tracker-70311.web.app), mit der Personen ohne iPhone, iPad oder Mac in einem Webbrowser einer Gruppe beitreten und deren Ausgaben und Salden ansehen können.</p>
@@ -1418,7 +1418,7 @@
   <p>Für die Nutzung der Node Expense-App sind <strong>kein Konto und keine Anmeldung erforderlich</strong>. Wenn Sie PRO auf mehreren Geräten (iPhone, iPad oder Mac) besitzen, die mit demselben Apple-Account angemeldet sind, können Sie auf dem Abonnement-Bildschirm <strong>optional</strong> auf <strong>Mit Apple anmelden</strong> tippen, um Ihre PRO-Lizenz geräteübergreifend zu synchronisieren. Wir fordern <strong>weder Name noch E-Mail-Adresse</strong> an – nur die stabile, app-spezifische Kennung, die Apple bereitstellt. Diese Kennung wird <strong>ausschließlich</strong> dazu verwendet, Ihre PRO-Lizenz (sowie eingelöste App-Store-Angebotscodes) über RevenueCat auf jedem Gerät demselben Abonnentenprofil zuzuordnen und dafür zu sorgen, dass ein von Ihren Geräten geteilter Kauf in Gruppen als ein PRO-Mitglied zählt. Dazu prüfen unsere Server das Anmeldetoken von Apple und speichern nur einen Einweg-Hash der Kennung zusammen mit den App-Kennungen Ihrer angemeldeten Geräte (bis zu 10); wenn Sie ein Gerät trennen, wird es aus dieser Liste entfernt. Sie wird <strong>niemals</strong> für Werbung, Tracking oder Profilbildung verwendet. Sie können ein Gerät jederzeit über den Abonnement-Bildschirm trennen und die Anmeldung vollständig widerrufen unter „iOS-/iPadOS-Einstellungen (Systemeinstellungen auf dem Mac) → Ihr Apple-Account → Mit Apple anmelden“.</p>
 
   <h3>Umzug auf ein neues Gerät</h3>
-  <p>Wenn Sie ein neues iPhone oder iPad aus einem Backup Ihres alten Geräts einrichten (oder Daten direkt vom alten Gerät übertragen), bleiben Sie in Node Expense dasselbe Mitglied Ihrer Gruppen, ohne Konto oder Anmeldung. Dazu erstellt die App auf jedem Gerät einen zufälligen Schlüssel und speichert ihn im Schlüsselbund dieses Geräts. Der Schlüssel wird nicht über den iCloud-Schlüsselbund synchronisiert; er wird nur im verschlüsselten Backup Ihres Geräts oder bei einer direkten Übertragung von Gerät zu Gerät mitgenommen. Unsere Server speichern nur einen Einweg-Hash des Schlüssels, verknüpft mit der App-Kennung, zu der der Schlüssel gehört, sowie wann er zuletzt aktualisiert und wann und wie oft er verwendet wurde. Findet die App auf einem neuen Gerät einen Schlüssel von einem Gerät derselben Art (ein iPhone-Schlüssel auf einem iPhone, ein iPad-Schlüssel auf einem iPad) und besteht keine Anmeldung, sendet sie den Schlüssel und diese App-Kennung an unsere Server; stimmt der Hash überein, macht das Gerät als dasselbe Mitglied weiter. Der Schlüssel wird für nichts anderes verwendet und an niemanden weitergegeben. Fehlt der Schlüssel oder stimmt er nicht überein, startet die App wie bisher als neues Mitglied.</p>
+  <p>Wenn Sie ein neues iPhone oder iPad aus einem Backup Ihres alten Geräts einrichten (oder Daten direkt vom alten Gerät übertragen), bleiben Sie in Node Expense dasselbe Mitglied Ihrer Gruppen, ohne Konto oder Anmeldung. Dazu erstellt die App auf jedem Gerät einen zufälligen Schlüssel und speichert ihn im Schlüsselbund dieses Geräts. Der Schlüssel gelangt in einem verschlüsselten Backup auf Ihrem Computer oder bei einer direkten Übertragung von Gerät zu Gerät auf ein neues Gerät. Wenn Sie den iCloud-Schlüsselbund verwenden, wird dort ebenfalls eine Kopie des Schlüssels gespeichert, weil ein iCloud-Backup ihn nicht auf ein neues Gerät bringen kann. Apple verschlüsselt den iCloud-Schlüsselbund Ende-zu-Ende und synchronisiert ihn zwischen Ihren eigenen Geräten; die App verwendet diese Kopie nur, um das Konto fortzuführen, das mit Ihrem Backup oder Ihrer Übertragung auf das Gerät gekommen ist. Unsere Server speichern nur einen Einweg-Hash des Schlüssels, verknüpft mit der App-Kennung, zu der der Schlüssel gehört, sowie wann er zuletzt aktualisiert und wann und wie oft er verwendet wurde. Findet die App auf einem neuen Gerät einen Schlüssel von einem Gerät derselben Art (ein iPhone-Schlüssel auf einem iPhone, ein iPad-Schlüssel auf einem iPad) und besteht keine Anmeldung, sendet sie den Schlüssel und diese App-Kennung an unsere Server; stimmt der Hash überein, macht das Gerät als dasselbe Mitglied weiter. Der Schlüssel wird für nichts anderes verwendet und an niemanden weitergegeben. Fehlt der Schlüssel oder stimmt er nicht überein, startet die App wie bisher als neues Mitglied.</p>
 
   <h3>Web-Version (Website)</h3>
   <p>Die App benötigt kein Konto und keine Anmeldung, die Web-Version schon: Sie melden sich über Firebase Authentication mit einem Google-Konto oder mit einem einmaligen Link an, der an Ihre E-Mail-Adresse gesendet wird. Firebase speichert Ihre E-Mail-Adresse (bei Google zusätzlich den Namen und das Profilfoto, die Google bereitstellt), damit Sie sich erneut anmelden können; Ihre E-Mail-Adresse wird anderen Gruppenmitgliedern nie angezeigt. Der Name, den Sie beim Beitritt eingeben, ist wie in der App Ihr Anzeigename in dieser Gruppe.</p>
@@ -1594,7 +1594,7 @@
     <li>In der Web-Version öffnen Sie den Tab <strong>Mitglieder</strong> einer Gruppe und wählen <strong>Gruppe verlassen</strong>, um sie zu verlassen (sobald Ihr Saldo ausgeglichen ist, wie in der App).</li>
     <li>Sobald Sie alle Ihre Gruppen verlassen haben, löscht <strong>Meine Web-Anmeldung löschen</strong> auf der Seite <strong>Deine Gruppen</strong> der Website Ihre Anmelde-E-Mail-Adresse aus Firebase Authentication und meldet Sie ab (siehe Abschnitt 2).</li>
     <li>Das Abmelden von der Web-Version löscht die in diesem Browser gespeicherte Kopie der Gruppendaten und Ihre Anmeldung und beendet dort die Benachrichtigungen.</li>
-    <li>Die Deinstallation von Node Expense entfernt alle lokal gespeicherten Daten von Ihrem Gerät, mit Ausnahme der wenigen Kennungen, die die App im Schlüsselbund Ihres Geräts speichert (die App-Kennung zur Wiederherstellung Ihres PRO-Kaufs und der Geräteumzugs-Schlüssel). Ihr Gerät behält sie, damit eine Neuinstallation dort weitermachen kann, wo Sie aufgehört haben. Beim Löschen des Geräts werden sie entfernt.</li>
+    <li>Die Deinstallation von Node Expense entfernt alle lokal gespeicherten Daten von Ihrem Gerät, mit Ausnahme der wenigen Kennungen, die die App im Schlüsselbund Ihres Geräts speichert (die App-Kennung zur Wiederherstellung Ihres PRO-Kaufs und der Geräteumzugs-Schlüssel). Ihr Gerät behält sie, damit eine Neuinstallation dort weitermachen kann, wo Sie aufgehört haben. Beim Löschen des Geräts werden sie von diesem entfernt; eine Kopie des Geräteumzugs-Schlüssels in Ihrem iCloud-Schlüsselbund bleibt dort erhalten.</li>
   </ul>
   <p>Hinweis: Firebase-Gruppendaten können bestehen bleiben, bis die Gruppe über den gruppeninternen Löschvorgang formal gelöscht wird.</p>
 
@@ -1624,7 +1624,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-es">
-  <div class="meta"><strong>Última actualización:</strong> 2026-12-16 &nbsp;·&nbsp; <strong>Plataforma:</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Última actualización:</strong> 2026-12-24 &nbsp;·&nbsp; <strong>Plataforma:</strong> iOS, iPadOS, macOS, web</div>
 
   <h2><span class="section-number">1</span>Descripción general</h2>
   <p>Node Expense: Track Together ("nosotros", "nuestro") respeta su privacidad. Esta Política de Privacidad explica qué datos recopila Node Expense, cómo se utilizan y qué opciones tiene al usar Node Expense. Esta política también cubre el sitio web de Node Expense para miembros de grupos (la versión web, en expense-tracker-70311.web.app), que permite a quienes no tienen iPhone, iPad ni Mac unirse a un grupo y ver sus gastos y saldos en un navegador web.</p>
@@ -1676,7 +1676,7 @@
   <p>No se requiere cuenta ni inicio de sesión para usar la app Node Expense. Si tiene PRO en más de un dispositivo (iPhone, iPad o Mac) con la sesión iniciada en la misma cuenta de Apple, puede <strong>opcionalmente</strong> tocar <strong>Iniciar sesión con Apple</strong> en la pantalla de Suscripción para sincronizar su licencia PRO entre ellos. <strong>No solicitamos ni nombre ni correo electrónico</strong>: solo el identificador estable y específico de la app que proporciona Apple. Ese identificador se usa <strong>únicamente</strong> para asociar su licencia PRO (y cualquier código de oferta de la App Store que haya canjeado) al mismo perfil de suscriptor en cada dispositivo, a través de RevenueCat, y para que una compra que comparten sus dispositivos cuente como un solo miembro PRO en los grupos. Para ello, nuestros servidores comprueban el token de inicio de sesión de Apple y conservan solo un hash unidireccional del identificador, junto con los identificadores de la app de sus dispositivos con la sesión iniciada (hasta 10); al desconectar un dispositivo, se elimina de esa lista. <strong>Nunca</strong> se usa para publicidad, seguimiento ni elaboración de perfiles. Puede desconectar un dispositivo en cualquier momento desde la pantalla de Suscripción, y puede revocar el inicio de sesión por completo en Configuración de iOS/iPadOS (Ajustes del Sistema en Mac) → su cuenta de Apple → Iniciar sesión con Apple.</p>
 
   <h3>Cambio a un dispositivo nuevo</h3>
-  <p>Cuando configura un iPhone o iPad nuevo a partir de una copia de seguridad del anterior (o transfiriendo los datos directamente desde él), Node Expense le mantiene como el mismo miembro de sus grupos, sin cuenta ni inicio de sesión. Para ello, la app crea una clave aleatoria en cada dispositivo y la guarda en el llavero de ese dispositivo. La clave no se sincroniza con el llavero de iCloud; solo viaja dentro de la copia de seguridad cifrada de su dispositivo o en una transferencia directa entre dispositivos. Nuestros servidores conservan solo un hash unidireccional de la clave, vinculado al identificador de la app al que pertenece, junto con cuándo se actualizó por última vez y cuándo y cuántas veces se utilizó. Cuando la app de un dispositivo nuevo encuentra una clave de un dispositivo del mismo tipo (una clave de iPhone en un iPhone, una de iPad en un iPad) y no hay sesión iniciada, envía la clave y ese identificador de la app a nuestros servidores; si el hash coincide, el dispositivo continúa como el mismo miembro. La clave no se usa para nada más ni se comparte con nadie. Si falta la clave o no coincide, la app empieza como un miembro nuevo, como hasta ahora.</p>
+  <p>Cuando configura un iPhone o iPad nuevo a partir de una copia de seguridad del anterior (o transfiriendo los datos directamente desde él), Node Expense le mantiene como el mismo miembro de sus grupos, sin cuenta ni inicio de sesión. Para ello, la app crea una clave aleatoria en cada dispositivo y la guarda en el llavero de ese dispositivo. La clave pasa a un dispositivo nuevo dentro de una copia de seguridad cifrada en su computadora o en una transferencia directa entre dispositivos. Si usa el llavero de iCloud, también se guarda allí una copia de la clave, porque una copia de seguridad de iCloud no puede llevarla a un dispositivo nuevo. Apple cifra el llavero de iCloud de extremo a extremo y lo sincroniza entre sus propios dispositivos; la app usa esa copia solo para continuar la cuenta que llegó al dispositivo con su copia de seguridad o transferencia. Nuestros servidores conservan solo un hash unidireccional de la clave, vinculado al identificador de la app al que pertenece, junto con cuándo se actualizó por última vez y cuándo y cuántas veces se utilizó. Cuando la app de un dispositivo nuevo encuentra una clave de un dispositivo del mismo tipo (una clave de iPhone en un iPhone, una de iPad en un iPad) y no hay sesión iniciada, envía la clave y ese identificador de la app a nuestros servidores; si el hash coincide, el dispositivo continúa como el mismo miembro. La clave no se usa para nada más ni se comparte con nadie. Si falta la clave o no coincide, la app empieza como un miembro nuevo, como hasta ahora.</p>
 
   <h3>Versión web (sitio web)</h3>
   <p>La app no requiere cuenta ni inicio de sesión; la versión web sí: inicia sesión con una cuenta de Google o con un enlace de un solo uso enviado a su dirección de correo electrónico, a través de Firebase Authentication. Firebase guarda su dirección de correo electrónico (y, con Google, el nombre y la foto de perfil que proporciona Google) para que pueda volver a iniciar sesión; su correo electrónico nunca se muestra a otros miembros del grupo. El nombre que introduce al unirse es su nombre para mostrar en ese grupo, como en la app.</p>
@@ -1852,7 +1852,7 @@
     <li>En la versión web, abra la pestaña <strong>Miembros</strong> de un grupo y elija <strong>Salir del grupo</strong> para salir de él (una vez saldado su saldo, como en la app).</li>
     <li>Una vez que haya salido de todos sus grupos, <strong>Eliminar mi inicio de sesión web</strong> en la página <strong>Tus grupos</strong> del sitio web elimina de Firebase Authentication la dirección de correo electrónico con la que inicia sesión y cierra su sesión (consulte la sección 2).</li>
     <li>Cerrar sesión en la versión web borra la copia de los datos de grupo y la sesión guardadas en ese navegador, y detiene allí las notificaciones.</li>
-    <li>Desinstalar Node Expense elimina todos los datos almacenados localmente de su dispositivo, excepto los pocos identificadores que la app guarda en el llavero de su dispositivo (el identificador de la app que se usa para restaurar su compra PRO y la clave de cambio de dispositivo), que su dispositivo conserva para que una reinstalación pueda continuar donde lo dejó. Borrar el dispositivo los elimina.</li>
+    <li>Desinstalar Node Expense elimina todos los datos almacenados localmente de su dispositivo, excepto los pocos identificadores que la app guarda en el llavero de su dispositivo (el identificador de la app que se usa para restaurar su compra PRO y la clave de cambio de dispositivo), que su dispositivo conserva para que una reinstalación pueda continuar donde lo dejó. Borrar el dispositivo los elimina de él; la copia de la clave de cambio de dispositivo en su llavero de iCloud permanece allí.</li>
   </ul>
   <p>Nota: Los datos de grupo de Firebase pueden persistir hasta que el grupo se elimine formalmente a través del proceso de eliminación en la app.</p>
 
@@ -1882,7 +1882,7 @@
   </div>
 </div>
 <div class="lang-content" hidden id="lang-fr">
-  <div class="meta"><strong>Dernière mise à jour :</strong> 2026-12-16 &nbsp;·&nbsp; <strong>Plateforme :</strong> iOS, iPadOS, macOS, web</div>
+  <div class="meta"><strong>Dernière mise à jour :</strong> 2026-12-24 &nbsp;·&nbsp; <strong>Plateforme :</strong> iOS, iPadOS, macOS, web</div>
 
   <h2><span class="section-number">1</span>Aperçu</h2>
   <p>Node Expense : Track Together (« nous », « notre ») respecte votre vie privée. Cette Politique de Confidentialité explique quelles données Node Expense collecte, comment elles sont utilisées et quels choix vous avez lors de l'utilisation de Node Expense. Cette politique couvre aussi le site web de Node Expense destiné aux membres des groupes (la version web, à l'adresse expense-tracker-70311.web.app), qui permet aux personnes sans iPhone, iPad ni Mac de rejoindre un groupe et d'en voir les dépenses et les soldes dans un navigateur web.</p>
@@ -1934,7 +1934,7 @@
   <p>Aucun compte ni aucune connexion n'est requis pour utiliser l'app Node Expense. Si vous possédez PRO sur plusieurs appareils (iPhone, iPad ou Mac) connectés au même compte Apple, vous pouvez <strong>facultativement</strong> toucher <strong>Se connecter avec Apple</strong> sur l'écran Abonnement pour synchroniser votre licence PRO entre eux. Nous ne demandons <strong>ni nom ni e-mail</strong> — uniquement l'identifiant stable et propre à l'app fourni par Apple. Cet identifiant sert <strong>uniquement</strong> à associer votre licence PRO (ainsi que tout code promotionnel App Store que vous avez utilisé) au même profil d'abonné sur chaque appareil, via RevenueCat, et à faire compter un achat partagé par vos appareils comme un seul membre PRO dans les groupes. Pour cela, nos serveurs vérifient le jeton de connexion d'Apple et ne conservent qu'une empreinte à sens unique de l'identifiant, avec les identifiants d'app de vos appareils connectés (jusqu'à 10) ; déconnecter un appareil le retire de cette liste. Il n'est <strong>jamais</strong> utilisé à des fins de publicité, de suivi ou de profilage. Vous pouvez déconnecter un appareil à tout moment depuis l'écran Abonnement, et révoquer entièrement la connexion dans Réglages iOS/iPadOS (Réglages Système sur Mac) → votre compte Apple → Se connecter avec Apple.</p>
 
   <h3>Passer à un nouvel appareil</h3>
-  <p>Lorsque vous configurez un nouvel iPhone ou iPad à partir d'une sauvegarde de l'ancien (ou par transfert direct depuis celui-ci), Node Expense vous conserve comme le même membre de vos groupes, sans compte ni connexion. Pour cela, l'app crée une clé aléatoire sur chaque appareil et la conserve dans le trousseau de cet appareil. La clé n'est pas synchronisée par le trousseau iCloud ; elle ne voyage que dans la sauvegarde chiffrée de votre appareil ou lors d'un transfert direct d'appareil à appareil. Nos serveurs ne conservent qu'une empreinte à sens unique de la clé, liée à l'identifiant d'app auquel elle appartient, avec la date de sa dernière mise à jour ainsi que la date et le nombre de ses utilisations. Lorsque l'app d'un nouvel appareil trouve une clé provenant d'un appareil du même type (une clé d'iPhone sur un iPhone, une clé d'iPad sur un iPad) et qu'aucune connexion n'est active, elle envoie la clé et cet identifiant d'app à nos serveurs ; si l'empreinte correspond, l'appareil continue comme le même membre. La clé ne sert à rien d'autre et n'est partagée avec personne. Si la clé est absente ou ne correspond pas, l'app démarre comme un nouveau membre, comme auparavant.</p>
+  <p>Lorsque vous configurez un nouvel iPhone ou iPad à partir d'une sauvegarde de l'ancien (ou par transfert direct depuis celui-ci), Node Expense vous conserve comme le même membre de vos groupes, sans compte ni connexion. Pour cela, l'app crée une clé aléatoire sur chaque appareil et la conserve dans le trousseau de cet appareil. La clé passe sur un nouvel appareil dans une sauvegarde chiffrée sur votre ordinateur ou lors d'un transfert direct d'appareil à appareil. Si vous utilisez le trousseau iCloud, une copie de la clé y est aussi conservée, car une sauvegarde iCloud ne peut pas l'apporter sur un nouvel appareil. Apple chiffre le trousseau iCloud de bout en bout et le synchronise entre vos propres appareils ; l'app n'utilise cette copie que pour continuer le compte arrivé sur l'appareil avec votre sauvegarde ou votre transfert. Nos serveurs ne conservent qu'une empreinte à sens unique de la clé, liée à l'identifiant d'app auquel elle appartient, avec la date de sa dernière mise à jour ainsi que la date et le nombre de ses utilisations. Lorsque l'app d'un nouvel appareil trouve une clé provenant d'un appareil du même type (une clé d'iPhone sur un iPhone, une clé d'iPad sur un iPad) et qu'aucune connexion n'est active, elle envoie la clé et cet identifiant d'app à nos serveurs ; si l'empreinte correspond, l'appareil continue comme le même membre. La clé ne sert à rien d'autre et n'est partagée avec personne. Si la clé est absente ou ne correspond pas, l'app démarre comme un nouveau membre, comme auparavant.</p>
 
   <h3>Version web (site web)</h3>
   <p>L'app ne demande ni compte ni connexion ; la version web, si : vous vous connectez avec un compte Google ou avec un lien à usage unique envoyé à votre adresse e-mail, via Firebase Authentication. Firebase conserve votre adresse e-mail (et, avec Google, le nom et la photo de profil fournis par Google) pour que vous puissiez vous reconnecter ; votre e-mail n'est jamais montré aux autres membres du groupe. Le nom que vous saisissez en rejoignant un groupe est votre nom d'affichage dans ce groupe, comme dans l'app.</p>
@@ -2110,7 +2110,7 @@
     <li>Sur la version web, ouvrez l'onglet <strong>Membres</strong> d'un groupe et choisissez <strong>Quitter le groupe</strong> pour le quitter (une fois votre solde réglé, comme dans l'app).</li>
     <li>Une fois que vous avez quitté tous vos groupes, <strong>Supprimer ma connexion web</strong> sur la page <strong>Vos groupes</strong> du site web supprime votre adresse e-mail de connexion de Firebase Authentication et vous déconnecte (voir la section 2).</li>
     <li>Se déconnecter de la version web supprime la copie des données de groupe et la connexion conservées dans ce navigateur, et y arrête les notifications.</li>
-    <li>La désinstallation de Node Expense supprime toutes les données stockées localement de votre appareil, à l'exception des quelques identifiants que l'app conserve dans le trousseau de votre appareil (l'identifiant d'app utilisé pour restaurer votre achat PRO et la clé de changement d'appareil), que votre appareil garde pour qu'une réinstallation puisse reprendre là où vous en étiez. Effacer l'appareil les supprime.</li>
+    <li>La désinstallation de Node Expense supprime toutes les données stockées localement de votre appareil, à l'exception des quelques identifiants que l'app conserve dans le trousseau de votre appareil (l'identifiant d'app utilisé pour restaurer votre achat PRO et la clé de changement d'appareil), que votre appareil garde pour qu'une réinstallation puisse reprendre là où vous en étiez. Effacer l'appareil les supprime de celui-ci ; la copie de la clé de changement d'appareil dans votre trousseau iCloud y reste.</li>
   </ul>
   <p>Remarque : Les données de groupe Firebase peuvent persister jusqu'à ce que le groupe soit formellement supprimé via le processus de suppression intégré à l'app.</p>
 
@@ -2141,7 +2141,7 @@
 </div>
 <!-- ========== KOREAN ========== -->
 <div class="lang-content" hidden id="lang-ko">
-  <div class="meta"><strong>최종 업데이트:</strong> 2026-12-16 &nbsp;·&nbsp; <strong>플랫폼:</strong> iOS, iPadOS, macOS, 웹</div>
+  <div class="meta"><strong>최종 업데이트:</strong> 2026-12-24 &nbsp;·&nbsp; <strong>플랫폼:</strong> iOS, iPadOS, macOS, 웹</div>
 
   <h2><span class="section-number">1</span>개요</h2>
   <p>Node Expense: Track Together(이하 "당사")는 귀하의 개인정보를 소중히 여깁니다. 본 개인정보처리방침은 Node Expense가 수집하는 데이터, 사용 방법, 그리고 귀하의 선택권에 대해 설명합니다. 본 방침은 그룹 멤버를 위한 Node Expense 웹사이트(웹 버전, expense-tracker-70311.web.app)에도 적용됩니다. 웹 버전에서는 iPhone, iPad, Mac이 없는 사람도 웹 브라우저에서 그룹에 참가하고 그룹의 지출과 잔액을 확인할 수 있습니다.</p>
@@ -2193,7 +2193,7 @@
   <p>Node Expense 앱 사용에는 <strong>계정이나 로그인이 필요하지 않습니다</strong>. 동일한 Apple 계정으로 로그인한 여러 기기(iPhone, iPad, Mac)에서 PRO를 보유하고 있다면, 구독 화면에서 <strong>선택적으로</strong> <strong>Apple로 로그인</strong>을 탭하여 PRO 라이선스를 기기 간에 동기화할 수 있습니다. 당사는 <strong>이름이나 이메일을 요청하지 않으며</strong>, Apple이 제공하는 안정적이고 앱에 한정된 식별자만 받습니다. 이 식별자는 RevenueCat을 통해 각 기기에서 귀하의 PRO 라이선스(및 귀하가 사용한 App Store 오퍼 코드)를 동일한 구독자 프로필에 대조하고, 귀하의 기기들이 공유하는 구매를 그룹에서 PRO 멤버 한 명으로 계산하는 용도로만 사용되며, 광고·추적·프로파일링에는 <strong>절대</strong> 사용되지 않습니다. 이를 위해 당사 서버는 Apple의 로그인 토큰을 확인하고, 식별자의 단방향 해시와 로그인한 기기(최대 10대)의 앱 식별자만 보관합니다. 기기 연결을 해제하면 해당 목록에서 삭제됩니다. 구독 화면에서 언제든지 기기 연결을 해제할 수 있고, 「iOS/iPadOS 설정(Mac에서는 시스템 설정) → 귀하의 Apple 계정 → Apple로 로그인」에서 로그인을 완전히 취소할 수 있습니다.</p>
 
   <h3>새 기기로 옮기기</h3>
-  <p>이전 기기의 백업으로 새 iPhone 또는 iPad를 설정하면(또는 이전 기기에서 직접 전송하면), Node Expense는 계정이나 로그인 없이 귀하를 그룹의 같은 멤버로 유지합니다. 이를 위해 앱은 각 기기에서 무작위 키를 만들어 해당 기기의 키체인에 보관합니다. 이 키는 iCloud 키체인으로 동기화되지 않으며, 기기의 암호화된 백업이나 기기 간 직접 전송을 통해서만 옮겨집니다. 당사 서버는 이 키의 단방향 해시만 키가 속한 앱 식별자와 연결하여 보관하며, 마지막으로 업데이트된 시점과 사용된 시점 및 횟수도 함께 기록합니다. 새 기기의 앱이 같은 종류의 기기에서 온 키(iPhone의 키는 iPhone에서, iPad의 키는 iPad에서)를 찾고 로그인되어 있지 않으면, 키와 해당 앱 식별자를 당사 서버로 보냅니다. 해시가 일치하면 그 기기는 같은 멤버로 계속 사용됩니다. 이 키는 다른 어떤 용도로도 사용되지 않으며 누구와도 공유되지 않습니다. 키가 없거나 일치하지 않으면 앱은 이전과 같이 새 멤버로 시작합니다.</p>
+  <p>이전 기기의 백업으로 새 iPhone 또는 iPad를 설정하면(또는 이전 기기에서 직접 전송하면), Node Expense는 계정이나 로그인 없이 귀하를 그룹의 같은 멤버로 유지합니다. 이를 위해 앱은 각 기기에서 무작위 키를 만들어 해당 기기의 키체인에 보관합니다. 이 키는 컴퓨터의 암호화된 백업이나 기기 간 직접 전송을 통해 새 기기로 옮겨집니다. iCloud 키체인을 사용하는 경우 키의 사본이 그곳에도 보관됩니다. iCloud 백업으로는 키를 새 기기로 옮길 수 없기 때문입니다. Apple은 iCloud 키체인을 종단간 암호화하여 귀하의 기기 간에 동기화하며, 앱은 백업이나 전송을 통해 해당 기기로 옮겨진 계정을 계속 사용하는 데만 이 사본을 사용합니다. 당사 서버는 이 키의 단방향 해시만 키가 속한 앱 식별자와 연결하여 보관하며, 마지막으로 업데이트된 시점과 사용된 시점 및 횟수도 함께 기록합니다. 새 기기의 앱이 같은 종류의 기기에서 온 키(iPhone의 키는 iPhone에서, iPad의 키는 iPad에서)를 찾고 로그인되어 있지 않으면, 키와 해당 앱 식별자를 당사 서버로 보냅니다. 해시가 일치하면 그 기기는 같은 멤버로 계속 사용됩니다. 이 키는 다른 어떤 용도로도 사용되지 않으며 누구와도 공유되지 않습니다. 키가 없거나 일치하지 않으면 앱은 이전과 같이 새 멤버로 시작합니다.</p>
 
   <h3>웹 버전 (웹사이트)</h3>
   <p>앱은 계정이나 로그인이 필요하지 않지만, 웹 버전은 필요합니다. Firebase Authentication을 통해 Google 계정 또는 귀하의 이메일 주소로 전송되는 일회용 링크로 로그인합니다. Firebase는 귀하가 다시 로그인할 수 있도록 이메일 주소(Google의 경우 Google이 제공하는 이름과 프로필 사진 포함)를 보관하며, 귀하의 이메일은 다른 그룹 멤버에게 절대 표시되지 않습니다. 참가할 때 입력한 이름은 앱과 마찬가지로 해당 그룹에서의 표시 이름이 됩니다.</p>
@@ -2369,7 +2369,7 @@
     <li>웹 버전에서 그룹의 <strong>멤버</strong> 탭을 열고 <strong>그룹 나가기</strong>를 선택하면 그룹에서 나갈 수 있음 (앱과 마찬가지로 잔액 정산 후)</li>
     <li>모든 그룹에서 나간 후 웹사이트의 <strong>내 그룹</strong> 페이지에서 <strong>내 웹 로그인 삭제</strong>를 선택하면 로그인 이메일 주소가 Firebase Authentication에서 삭제되고 로그아웃됨 (제2조 참조)</li>
     <li>웹 버전에서 로그아웃하면 해당 브라우저에 보관된 그룹 데이터 사본과 로그인 상태가 삭제되고 그 브라우저의 알림이 중지됨</li>
-    <li>Node Expense 삭제 시 기기에 로컬로 저장된 모든 데이터가 제거됨. 단, 앱이 기기의 키체인에 보관하는 몇 가지 식별자(PRO 구매 복원에 쓰는 앱 식별자와 기기 이전 키)는 재설치 후 이어서 사용할 수 있도록 기기에 남아 있으며, 기기를 지우면 제거됨</li>
+    <li>Node Expense 삭제 시 기기에 로컬로 저장된 모든 데이터가 제거됨. 단, 앱이 기기의 키체인에 보관하는 몇 가지 식별자(PRO 구매 복원에 쓰는 앱 식별자와 기기 이전 키)는 재설치 후 이어서 사용할 수 있도록 기기에 남아 있으며, 기기를 지우면 해당 기기에서 제거됨. iCloud 키체인에 있는 기기 이전 키의 사본은 그대로 남음</li>
   </ul>
   <p>참고: Firebase 그룹 데이터는 앱 내 삭제 프로세스를 통해 그룹이 공식적으로 삭제될 때까지 유지될 수 있습니다.</p>
 
