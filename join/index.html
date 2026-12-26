@@ -85,7 +85,7 @@
   <section class="step hidden" id="webStep">
     <h2 id="s3"></h2>
     <p id="s3body"></p>
-    <a class="web" id="web" href="https://expense-tracker-70311.web.app/"></a>
+    <a class="web" id="web" href="https://nodeexpense.web.app/"></a>
   </section>
 
   <section class="step hidden" id="noCodeStep">
@@ -239,7 +239,7 @@
     // The web companion, for people without an Apple device. Same fragment, so
     // the code and name stay out of every server's logs there too.
     var webHash = '#c=' + encodeURIComponent(code) + (name ? '&n=' + encodeURIComponent(name) : '');
-    document.getElementById('web').href = 'https://expense-tracker-70311.web.app/join' + webHash;
+    document.getElementById('web').href = 'https://nodeexpense.web.app/join' + webHash;
     document.getElementById('webStep').classList.remove('hidden');
   } else {
     document.getElementById('codeStep').classList.add('hidden');
