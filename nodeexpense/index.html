@@ -103,6 +103,10 @@
   .hero h1 .h1-line { display: block; }
   #solo { scroll-margin-top: 12px; }
   .hero p { font-size: 21px; color: var(--muted); max-width: 600px; margin: 0 auto 30px; }
+  .hero .hero-web { font-size: 17px; font-weight: 500; margin: 18px auto 0; }
+  .hero-web a { color: var(--ink); text-decoration: none; }
+  .hero-web a:hover { text-decoration: underline; }
+  .hero-web span { white-space: nowrap; color: var(--indigo); }
   .hero-meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
   .hero-scenarios { margin-top: 20px; display: flex; align-items: center; justify-content: center;
         gap: 10px; flex-wrap: wrap; font-size: 15px; color: var(--muted); }
@@ -141,6 +145,11 @@
   .ticks { list-style: none; display: grid; gap: 10px; }
   .ticks li { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; }
   .ticks svg { width: 19px; height: 19px; flex: none; margin-top: 2px; fill: var(--indigo); }
+  /* Friends without an Apple device: centered text, no phone picture */
+  .web-join { scroll-margin-top: 72px; max-width: 640px; margin: 0 auto; padding: 24px 0 64px; text-align: center; }
+  .web-join h2 { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 14px; }
+  .web-join p { font-size: 17px; color: var(--muted); margin-bottom: 18px; }
+  .web-join .ticks { width: fit-content; margin: 0 auto; justify-items: start; text-align: left; }
 
   /* chapter bands — group the feature rows into readable chapters */
   .chapter-soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -216,7 +225,8 @@
   <h1>Split bills with friends. <span class="h1-line">Skip the awkward math.</span></h1>
   <p>Scan a receipt and AI splits it line by line — who owes who, settled in a tap. Just tracking your own money? Log what you earn and spend; it never leaves your device.</p>
   <a class="store" href="https://apps.apple.com/us/app/node-expense-track-together/id6759304601"><img src="../assets/badges/app-store-en-us.svg" alt="Download on the App Store" width="162" height="54"></a>
-  <div class="hero-meta">Free to start &nbsp;·&nbsp; <span style="white-space:nowrap">14-day free trial</span> &nbsp;·&nbsp; <span style="white-space:nowrap">Friends join free</span> &nbsp;·&nbsp; <span style="white-space:nowrap">No sign-up required</span> &nbsp;·&nbsp; <span style="white-space:nowrap">iPhone, iPad &amp; Mac</span> &nbsp;·&nbsp; <span style="white-space:nowrap">Friends can join on the web</span></div>
+  <p class="hero-web"><a href="#web">On Android or Windows? <span>Join a friend’s group on the web.</span></a></p>
+  <div class="hero-meta">Free to start &nbsp;·&nbsp; <span style="white-space:nowrap">14-day free trial</span> &nbsp;·&nbsp; <span style="white-space:nowrap">Friends join free</span> &nbsp;·&nbsp; <span style="white-space:nowrap">No sign-up required</span> &nbsp;·&nbsp; <span style="white-space:nowrap">iPhone, iPad &amp; Mac</span></div>
   <div class="hero-scenarios">
     <span>Perfect for</span>
     <a class="scen" href="./roommates.html"><span class="scen-emoji" aria-hidden="true">🏠</span>Roommates<svg class="scen-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -283,6 +293,18 @@
       </ul>
     </div>
     <div class="feat-img"><img class="phone" src="../assets/phone-hero.webp" alt="Pick &amp; Pay — assigning receipt items to each person" width="720" height="1564" decoding="async" loading="lazy"></div>
+  </section>
+
+  <section class="web-join" id="web">
+    <span class="label">On the web</span>
+    <h2>No iPhone? <span style="white-space:nowrap">No problem.</span></h2>
+    <p>Friends on Android, Windows or any computer can join the same group from a web browser. Nothing to install.</p>
+    <ul class="ticks">
+      <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Open your invite link and choose <strong>Join on the Web</strong></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>See balances, add expenses, record payments and get notified</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Everything stays in sync with the iPhone, iPad and Mac app</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>One person creates and manages the group in the iPhone, iPad or Mac app. Everyone else can use the web</span></li>
+    </ul>
   </section>
 
   <section class="feat">

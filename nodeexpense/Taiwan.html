@@ -102,6 +102,10 @@
   .hero h1 .h1-line { display: block; }
   #solo { scroll-margin-top: 12px; }
   .hero p { font-size: 21px; color: var(--muted); max-width: 640px; margin: 0 auto 30px; }
+  .hero .hero-web { font-size: 17px; font-weight: 500; margin: 18px auto 0; }
+  .hero-web a { color: var(--ink); text-decoration: none; }
+  .hero-web a:hover { text-decoration: underline; }
+  .hero-web span { white-space: nowrap; color: var(--indigo); }
   .hero-meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
   .hero-scenarios { margin-top: 20px; display: flex; align-items: center; justify-content: center;
         gap: 10px; flex-wrap: wrap; font-size: 15px; color: var(--muted); }
@@ -140,6 +144,11 @@
   .ticks { list-style: none; display: grid; gap: 10px; }
   .ticks li { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; }
   .ticks svg { width: 19px; height: 19px; flex: none; margin-top: 4px; fill: var(--indigo); }
+  /* Friends without an Apple device: centered text, no phone picture */
+  .web-join { scroll-margin-top: 72px; max-width: 640px; margin: 0 auto; padding: 24px 0 64px; text-align: center; }
+  .web-join h2 { font-size: 34px; font-weight: 700; letter-spacing: 0; line-height: 1.2; margin-bottom: 14px; }
+  .web-join p { font-size: 17px; color: var(--muted); margin-bottom: 18px; }
+  .web-join .ticks { width: fit-content; margin: 0 auto; justify-items: start; text-align: left; }
 
   /* chapter bands — group the feature rows into readable chapters */
   .chapter-soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -215,7 +224,8 @@
   <h1>和朋友分帳，<span class="h1-line">免去算錢的尷尬。</span></h1>
   <p>掃一張收據，AI 就幫您逐項拆分——誰欠誰，一鍵結清。只想記自己的帳？收入和支出都能記，而且完全不會離開您的裝置。</p>
   <a class="store" href="https://apps.apple.com/tw/app/node-expense-track-together/id6759304601"><img src="../assets/badges/app-store-zh-tw.svg" alt="App Store 下載" width="147" height="54"></a>
-  <div class="hero-meta">免費開始 &nbsp;·&nbsp; <span style="white-space:nowrap">14 天免費試用</span> &nbsp;·&nbsp; 朋友免費加入 &nbsp;·&nbsp; 無需註冊 &nbsp;·&nbsp; <span style="white-space:nowrap">iPhone、iPad 與 Mac</span> &nbsp;·&nbsp; <span style="white-space:nowrap">朋友也能用網頁加入</span></div>
+  <p class="hero-web"><a href="#web">使用 Android 或 Windows？<span>用網頁就能加入朋友的群組。</span></a></p>
+  <div class="hero-meta">免費開始 &nbsp;·&nbsp; <span style="white-space:nowrap">14 天免費試用</span> &nbsp;·&nbsp; 朋友免費加入 &nbsp;·&nbsp; 無需註冊 &nbsp;·&nbsp; <span style="white-space:nowrap">iPhone、iPad 與 Mac</span></div>
   <div class="hero-scenarios">
     <span>特別適合</span>
     <a class="scen" href="./Taiwan-roommates.html"><span class="scen-emoji" aria-hidden="true">🏠</span>室友<svg class="scen-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -275,6 +285,18 @@
       </ul>
     </div>
     <div class="feat-img"><img class="phone" src="../assets/phone-hero-zh.webp" alt="Pick & Pay——全聯收據的 11 個項目已全部分配給 Jenny、Cathy、John 與 Mark，底部按鈕為「分攤 $1,197」" width="720" height="1564" decoding="async" loading="lazy"></div>
+  </section>
+
+  <section class="web-join" id="web">
+    <span class="label">網頁版</span>
+    <h2>沒有 iPhone？<span style="white-space:nowrap">沒關係。</span></h2>
+    <p>使用 Android、Windows 或任何電腦的朋友，都能用瀏覽器加入同一個群組，無需安裝任何程式。</p>
+    <ul class="ticks">
+      <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>打開您的邀請連結，選擇<strong>「在網頁上加入」</strong></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>查看餘額、新增支出、記錄付款，還能收到通知</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>所有內容都與 iPhone、iPad 和 Mac App 保持同步</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>由一人在 iPhone、iPad 或 Mac App 中建立並管理群組，其他人都可以使用網頁版</span></li>
+    </ul>
   </section>
 
   <section class="feat">
