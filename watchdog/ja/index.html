@@ -63,6 +63,13 @@
   .lang-menu a:hover { background: var(--bg-soft); }
   .lang-menu a[aria-current] { color: var(--blue); font-weight: 600; }
 
+  /* back to the studio's home page */
+  .studio-in { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+  .studio a { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; margin-left: -5px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+  .studio a:hover { color: var(--ink); }
+  .studio svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .copyright a { text-decoration: underline; text-underline-offset: 2px; }
+
   /* nav */
   nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.86); backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line); }
@@ -184,6 +191,8 @@
 </head>
 <body>
 
+<div class="studio"><div class="studio-in"><a href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Dizzy Dog Studio</a></div></div>
+
 <nav>
   <div class="nav-in">
     <a class="brand" href="./"><img src="../assets/icon.png" alt=""><span>Watchdog</span></a>
@@ -240,7 +249,7 @@
 <footer>
   <div class="foot-in">
     <div class="foot-links"><a href="../../Watchdog-Support.html?lang=ja">サポート</a><a href="../../Watchdog-Privacy.html?lang=ja">プライバシーポリシー</a><a href="../../Watchdog-Terms.html?lang=ja">利用規約</a><a href="../../nodeexpense/">Node Expense</a></div>
-    <div class="copyright">© 2027 Dizzy Dog Studio · Watchdog: Wi-Fi Safety Check</div>
+    <div class="copyright">© 2027 <a href="../../">Dizzy Dog Studio</a> · Watchdog: Wi-Fi Safety Check</div>
     <div class="foot-langs"><a href="../" lang="en" hreflang="en" data-lang="en">English</a><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant">繁體中文</a><a href="./" lang="ja" hreflang="ja" data-lang="ja" aria-current="page">日本語</a><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></div>
   </div>
 </footer>

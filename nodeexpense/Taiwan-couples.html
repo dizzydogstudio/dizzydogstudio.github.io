@@ -53,6 +53,14 @@
         font-size: 14px; transition: transform .12s, box-shadow .12s; }
   .dl:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(79,70,229,0.34); }
 
+  /* back to the studio's home page */
+  .studio-in { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+  .studio a { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; margin-left: -5px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+  .studio a:hover { color: var(--ink); }
+  .studio svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .copyright a { text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 480px) { .studio-in { padding: 0 18px; } }
+
   /* nav */
   nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.85); backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line); }
@@ -154,6 +162,8 @@
 </style>
 </head>
 <body>
+
+<div class="studio"><div class="studio-in"><a href="../zh-Hant/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Dizzy Dog Studio</a></div></div>
 
 <nav>
   <div class="nav-in">
@@ -344,7 +354,7 @@
       <a href="../NodeExpense-Terms.html">服務條款</a>
       <a href="../NodeExpense-Support.html">支援</a>
     </div>
-    <div class="copyright">© 2027 Dizzy Dog Studio · Node Expense：一起記帳</div>
+    <div class="copyright">© 2027 <a href="../zh-Hant/">Dizzy Dog Studio</a> · Node Expense：一起記帳</div>
   </div>
 </footer>
 
