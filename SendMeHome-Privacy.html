@@ -67,6 +67,7 @@
   <li><strong>A random user ID.</strong> The app signs you in anonymously, so your tags and chats stay together. It isn't linked to your name, email address or phone number.</li>
   <li><strong>Your tags and groups:</strong> their names, the colors and icons you choose, and when they were created. Anyone who scans a tag sees that tag's name, so don't put private information in it.</li>
   <li><strong>Your messages</strong> to finders.</li>
+  <li><strong>Reports</strong> you send us about a chat (see section 5).</li>
   <li><strong>Your block list:</strong> the browser ID of each finder you block, the name they gave, and how long the block lasts.</li>
   <li><strong>A push notification token,</strong> so we can tell you when a tag is scanned or a message arrives.</li>
   <li><strong>A one-way hash of your restore key</strong> (see section 4).</li>
@@ -78,13 +79,23 @@
   <li><strong>Opening the page:</strong> the owner is told that the tag was scanned, even if you don't send a message.</li>
   <li><strong>Browser ID:</strong> the page creates a random ID and keeps it in your browser's storage. It is the same for every Send Me Home tag you scan with that browser, and it lets an owner block someone who is misusing a tag. The owner's app can show part of it. Clearing this site's data in your browser removes it from your browser.</li>
   <li><strong>Your name (optional) and your messages:</strong> stored on our servers and shown to the owner.</li>
+  <li><strong>Reports</strong> you send us about a chat (see section 5).</li>
   <li><strong>Your location (optional):</strong> sent only if you tick "Share my location with the owner", allow it in your browser, and send your message. The owner sees the place and can open it in Maps. It is taken once; we don't follow your location afterwards.</li>
 </ul>
 <p>Don't include anything in a message that you wouldn't want the owner to see.</p>
 <h2><span class="n">4</span>Moving to a New iPhone or iPad</h2>
 <p>So that you keep your tags on a new device, the app creates a random restore key and keeps it in your device's keychain. If you use iCloud Keychain, Apple also syncs a copy between your own devices, with end-to-end encryption. The key can also move in an encrypted backup on your computer.</p>
 <p>On a new device, the app sends the key and your random user ID to our servers. If they match, the device continues with your tags. We keep only a one-way hash of the key and the dates it was last saved and used.</p>
-<h2><span class="n">5</span>Usage Data and Approximate Location (App Only)</h2>
+<h2><span class="n">5</span>Reports and Word Filtering</h2>
+<p><strong>Reports.</strong> Owners and finders can report a chat to us. We then store:</p>
+<ul>
+  <li>The reason and any note from the person who reports.</li>
+  <li>A copy of up to 100 of the most recent messages, and the finder's name if they gave one.</li>
+  <li>The tag's name and ID, the owner's random user ID, and the finder's browser ID.</li>
+</ul>
+<p>The copy doesn't include a shared location, but a message may mention a place. We use reports to decide whether to stop someone from using the service, and we don't tell the other person who reported them. If we stop someone, we keep their random user ID or browser ID on a list to keep them blocked. This may not stop someone who starts again with another browser or device.</p>
+<p><strong>Word filtering.</strong> Our servers, the app and the web page automatically replace slurs, explicit words and threats with "•••" in messages, in finders' names, and in the tag names that finders see. We don't keep the original wording of messages or finders' names. Your own app still shows the tag name as you typed it.</p>
+<h2><span class="n">6</span>Usage Data and Approximate Location (App Only)</h2>
 <p>The app uses Google Analytics for Firebase, so we can see how many people use it and how well it works. It collects:</p>
 <ul>
   <li>A random identifier for the app on your device.</li>
@@ -94,28 +105,30 @@
 </ul>
 <p>We don't add your name, tag names or messages to this data, and we don't use an advertising identifier. The finder's web page has no analytics.</p>
 <p>We don't show ads, sell your data, or track you across other companies' apps and websites.</p>
-<h2><span class="n">6</span>Services We Rely On</h2>
+<h2><span class="n">7</span>Services We Rely On</h2>
 <ul>
   <li><strong>Google Firebase</strong> stores the data, runs our servers and sends notifications. Our server code runs in the United States, so your data is processed there and may be processed in other countries where Google operates.</li>
   <li><strong>Google reCAPTCHA and Google Fonts</strong> are used on the finder's web page. reCAPTCHA protects the service from abuse by looking at information about your browser and device. Both receive your internet (IP) address, and reCAPTCHA may set its own cookies. Google's <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms of Service</a> apply.</li>
   <li><strong>Apple</strong> delivers notifications, looks up place names, syncs iCloud Keychain, and confirms that requests come from the genuine app.</li>
 </ul>
 <p>We may also disclose data if the law requires it.</p>
-<h2><span class="n">7</span>Security</h2>
+<h2><span class="n">8</span>Security</h2>
 <p>Data is encrypted while it travels to our servers and while it is stored there by Google. Chats are not end-to-end encrypted, which means that we are technically able to read them. We do so only when needed to handle a report, fix a problem or follow the law. Please don't send passwords, payment details or other sensitive information in a chat.</p>
-<h2><span class="n">8</span>How Long We Keep Data</h2>
+<h2><span class="n">9</span>How Long We Keep Data</h2>
 <ul>
   <li><strong>Chats,</strong> including any name and shared location, are deleted about 90 days after the last message. If a tag has more than 100 chats, or a chat has more than 500 messages, the oldest are deleted sooner.</li>
+  <li><strong>Reports</strong> and their copy of the messages are deleted after about 90 days, even if the chat or tag is deleted sooner. We keep one longer only if we stopped someone because of it and they are still blocked, if the law requires it, or if it is needed for an investigation.</li>
+  <li><strong>The list of people we have stopped</strong> is kept until we allow them again.</li>
   <li><strong>Scans without a message</strong> are deleted within about two days.</li>
   <li><strong>Tags and groups</strong> are kept until you delete them.</li>
   <li><strong>Blocks</strong> stop working when they expire or when you remove them. A permanent block stays until you remove it.</li>
   <li><strong>Your user ID, notification token and restore key hash</strong> are kept until you ask us to delete them.</li>
   <li><strong>Usage data</strong> linked to a random identifier is kept by Google Analytics for no longer than 14 months. Totals that don't identify a device may be kept longer.</li>
 </ul>
-<h2><span class="n">9</span>Deleting Your Data and Your Choices</h2>
+<h2><span class="n">10</span>Deleting Your Data and Your Choices</h2>
 <p><strong>Owners</strong></p>
 <ul>
-  <li>Delete a tag to erase its name and all of its chats from our servers, for you and for the finders. Its QR code stops working. You can also delete a single chat or a group.</li>
+  <li>Delete a tag to erase its name and all of its chats from our servers, for you and for the finders. Its QR code stops working. If a chat was reported, our copy stays as described in section 9. You can also delete a single chat or a group.</li>
   <li>Deleting the app does not delete your data from our servers. Delete your tags and groups first, or contact us.</li>
   <li>To have everything erased, email us before you delete your tags and include a picture of one tag's QR code. We don't know who you are, so we need it to find your data.</li>
   <li>You can turn off notifications in your device's Settings.</li>
@@ -127,11 +140,11 @@
   <li>You can clear or block this site's cookies and storage in your browser.</li>
 </ul>
 <p>Depending on where you live, you may have other rights, such as seeing or correcting your data or objecting to its use. Email us to use them.</p>
-<h2><span class="n">10</span>Children</h2>
+<h2><span class="n">11</span>Children</h2>
 <p>Send Me Home is not intended for children under 13, and we do not knowingly collect their personal data. If you believe a child has given us personal information, please contact us.</p>
-<h2><span class="n">11</span>Changes to This Policy</h2>
+<h2><span class="n">12</span>Changes to This Policy</h2>
 <p>We may update this policy. The date at the top shows when it last changed.</p>
-<h2><span class="n">12</span>Contact</h2>
+<h2><span class="n">13</span>Contact</h2>
 <p>If you have questions about this policy or your data, please contact:<br>
 <strong>Email:</strong> <a href="mailto:thedizzydogstudio@gmail.com">thedizzydogstudio@gmail.com</a></p>
 </main>
