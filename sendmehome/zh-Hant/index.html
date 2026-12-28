@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- The app icon's QR code opens this page (through sendmehome.web.app), so keep this address working. -->
+<!-- Until launch: kept out of search results. At launch, remove noindex, add this page to sitemap.xml and swap "Coming soon" for the App Store badge. -->
+<meta name="robots" content="noindex">
+<title>Send Me Home：為你的東西加上 QR 碼標籤</title>
+<meta name="description" content="為包包、鑰匙或水壺加上小小的 QR 碼標籤。撿到的人掃描標籤就能傳訊息給你，不需要 App 或帳號，標籤上也沒有電話號碼。">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://dizzydogstudio.github.io/sendmehome/zh-Hant/">
+<link rel="alternate" hreflang="en" href="https://dizzydogstudio.github.io/sendmehome/">
+<link rel="alternate" hreflang="zh-Hant" href="https://dizzydogstudio.github.io/sendmehome/zh-Hant/">
+<link rel="alternate" hreflang="x-default" href="https://dizzydogstudio.github.io/sendmehome/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Send Me Home">
+<meta property="og:url" content="https://dizzydogstudio.github.io/sendmehome/zh-Hant/">
+<meta property="og:title" content="Send Me Home：為你的東西加上 QR 碼標籤">
+<meta property="og:description" content="為包包、鑰匙或水壺加上小小的 QR 碼標籤。撿到的人掃描標籤就能傳訊息給你，不需要 App 或帳號，標籤上也沒有電話號碼。">
+<meta property="og:image" content="https://dizzydogstudio.github.io/sendmehome/assets/icon.png">
+<link rel="preload" href="../../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../../assets/fonts/inter.woff2') format('woff2'); }
+  /* Colors from the app icon: teal and orange. */
+  :root { --ink: #14232b; --muted: #55666f; --line: #dde8ea; --teal: #0b6e80; --soft: #edf6f7; --orange: #a85a0a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #fff; color: var(--ink); font-family: 'Inter', sans-serif; font-size: 17px; line-height: 1.65; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+  /* back to the studio's home page */
+  .studio-in { max-width: 1040px; margin: 0 auto; padding: 0 28px; display: flex; justify-content: space-between; }
+  .studio a { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; margin-left: -5px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+  .studio a:hover { color: var(--ink); }
+  .studio svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; white-space: nowrap; }
+  .brand img { width: 30px; height: 30px; border-radius: 7px; }
+  .soon { display: inline-flex; padding: 13px 26px; border: 1px solid #c4d5d9; border-radius: 13px; font-weight: 600; white-space: nowrap; }
+  nav .soon { padding: 7px 15px; border-radius: 10px; font-size: 13.5px; }
+  .hero { text-align: center; padding-top: 72px; padding-bottom: 76px; }
+  .hero > img { width: 132px; height: 132px; border-radius: 30px; margin-bottom: 28px; box-shadow: 0 10px 28px rgba(20,35,43,.18); }
+  h1 { font-size: 56px; font-weight: 800; line-height: 1.06; letter-spacing: -.03em; max-width: 760px; margin: 0 auto 20px; text-wrap: balance; }
+  .hero p { font-size: 20px; color: var(--muted); max-width: 620px; margin: 0 auto 30px; text-wrap: pretty; }
+  .hero .meta { font-size: 14px; margin: 16px auto 0; }
+  .step { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; padding: 84px 0; border-top: 1px solid var(--line); }
+  .step.alt .text { order: 2; }
+  .label { display: block; font-size: 14px; font-weight: 600; color: var(--orange); margin-bottom: 10px; }
+  h2 { font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.14; margin-bottom: 14px; text-wrap: balance; }
+  .step p { color: var(--muted); margin-bottom: 18px; text-wrap: pretty; }
+  .ticks { list-style: none; display: grid; gap: 10px; }
+  .ticks li { display: flex; gap: 10px; font-size: 16px; line-height: 1.5; }
+  .ticks svg { width: 19px; height: 19px; flex: none; margin-top: 3px; fill: var(--teal); }
+  .art { background: var(--soft); border-radius: 28px; min-height: 420px; padding: 36px 24px; display: flex; align-items: center; justify-content: center; }
+  .tag { background: #fff; border: 3px solid var(--teal); border-radius: 20px; width: 236px; padding: 18px 24px 20px; text-align: center; transform: rotate(-4deg); box-shadow: 0 14px 34px rgba(20,35,43,.14); }
+  .tag i { display: block; width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--teal); background: var(--soft); margin: 0 auto 8px; }
+  .tag b { display: block; font-size: 21px; line-height: 1.3; margin-bottom: 12px; }
+  .tag svg { display: block; width: 100%; height: auto; }
+  .tag span { display: block; font-size: 15px; font-weight: 600; margin-top: 12px; }
+  .tag em { display: block; font-style: normal; font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .tag small { display: block; font-size: 13px; color: var(--teal); font-weight: 600; margin-top: 2px; }
+  .screen { background: #fff; width: 280px; border: 8px solid #1d2a31; border-radius: 34px; overflow: hidden; font-size: 13px; line-height: 1.45; box-shadow: 0 14px 34px rgba(20,35,43,.16); }
+  .head { background: #1a3a5c; color: #fff; text-align: center; padding: 22px 16px 16px; font-size: 16px; line-height: 1.3; }
+  .head span { display: inline-block; font-size: 12px; background: rgba(255,255,255,.16); border-radius: 20px; padding: 3px 10px; margin-top: 10px; }
+  .form { padding: 16px; display: grid; gap: 12px; font-weight: 500; }
+  .form div { border: 1px solid #dcd8d2; border-radius: 8px; padding: 8px 10px; margin-top: 5px; font-weight: 400; }
+  .form .go { background: #1a3a5c; border: 0; color: #fff; text-align: center; font-weight: 600; padding: 11px; margin: 0; }
+  .bar { text-align: center; font-weight: 600; font-size: 14px; padding: 18px 12px 12px; border-bottom: 1px solid var(--line); }
+  .place { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #eaf7ee; padding: 8px 12px; font-size: 12px; font-weight: 600; }
+  .place em { font-style: normal; background: #1f7a3d; color: #fff; border-radius: 20px; padding: 3px 10px; }
+  .chat { padding: 16px 12px 20px; display: grid; gap: 9px; }
+  .chat p { margin: 0; padding: 8px 12px; border-radius: 16px; max-width: 84%; background: #ebebef; color: var(--ink); font-size: 13px; line-height: 1.4; justify-self: start; }
+  .chat .me { background: #0a66d6; color: #fff; justify-self: end; }
+  .band { background: var(--soft); border-block: 1px solid var(--line); padding: 76px 0; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 36px; margin-top: 26px; }
+  .facts p { color: var(--muted); font-size: 16px; text-wrap: pretty; } .facts b { display: block; color: var(--ink); }
+  .cta { text-align: center; padding-top: 76px; padding-bottom: 80px; } .cta h2 { margin-bottom: 24px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 44px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  footer div div { display: flex; gap: 8px 22px; flex-wrap: wrap; } footer a:hover { color: var(--ink); }
+  @media (max-width: 800px) {
+    .hero { padding-top: 48px; padding-bottom: 52px; } h1 { font-size: 39px; } .hero p { font-size: 18px; } .hero .meta { font-size: 14px; }
+    h2 { font-size: 28px; } .step { grid-template-columns: 1fr; gap: 30px; padding: 56px 0; } .step.alt .text { order: 0; }
+    .facts { grid-template-columns: 1fr; gap: 20px; } .band { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="studio"><div class="studio-in"><a href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Dizzy Dog Studio</a><a href="../" lang="en" hreflang="en">English</a></div></div>
+
+<nav><div class="wrap"><a class="brand" href="./"><img src="../assets/icon.png" alt="" width="30" height="30"><span>Send Me Home</span></a><span class="soon">即將推出</span></div></nav>
+
+<header class="hero wrap">
+  <img src="../assets/icon.png" alt="Send Me Home 的 App 圖示：QR 碼裡的房子" width="132" height="132">
+  <h1>幫遺失的東西找到回家的路。</h1>
+  <p>為包包、鑰匙或水壺加上小小的 QR 碼標籤。撿到的人掃描標籤，就能傳訊息給你，而且看不到你的電話號碼。</p>
+  <span class="soon">即將推出</span>
+  <p class="meta">適用於 iPhone 與 iPad。撿到的人用任何手機都可以。</p>
+  <p class="meta"><b>撿到有我們標籤的東西嗎？</b> 用手機相機掃描 QR 碼，就能傳訊息給主人。</p>
+</header>
+
+<main class="wrap">
+  <section class="step">
+    <div class="text"><span class="label">在弄丟之前</span><h2>做一個標籤，貼上去。</h2>
+      <p>在 App 裡為標籤取名，列印 QR 碼，再加到任何你捨不得弄丟的東西上。</p>
+      <ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>筆電、平板、相機、鑰匙、後背包和行李箱</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>水壺、腳踏車、瑜伽墊、運動用品，連孩子的外套也可以</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>依旅行、學校或工作為標籤分組</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>隨時可以改名，不必重新列印</span></li></ul></div>
+    <div class="art"><div class="tag" role="img" aria-label="標籤上寫著：撿到我了嗎？掃描 QR 碼，送我回家。下面有英文，還有網址 sendmehome.web.app"><i></i><b>撿到我了嗎？<em lang="en">Found this?</em></b><svg viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><path fill="#14232b" d="M0 0h7v1h-7zM11 0h1v1h-1zM16 0h2v1h-2zM19 0h2v1h-2zM22 0h1v1h-1zM24 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h3v1h-3zM15 1h2v1h-2zM19 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM12 2h1v1h-1zM15 2h1v1h-1zM19 2h4v1h-4zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM13 3h3v1h-3zM18 3h1v1h-1zM21 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h3v1h-3zM15 4h1v1h-1zM18 4h1v1h-1zM20 4h4v1h-4zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM13 5h7v1h-7zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM9 7h1v1h-1zM14 7h6v1h-6zM22 7h3v1h-3zM2 8h1v1h-1zM5 8h5v1h-5zM11 8h2v1h-2zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM24 8h2v1h-2zM27 8h5v1h-5zM0 9h4v1h-4zM5 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM22 9h6v1h-6zM29 9h1v1h-1zM32 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM6 10h4v1h-4zM11 10h3v1h-3zM16 10h2v1h-2zM20 10h5v1h-5zM26 10h3v1h-3zM30 10h1v1h-1zM32 10h1v1h-1zM1 11h5v1h-5zM10 11h2v1h-2zM13 11h2v1h-2zM17 11h1v1h-1zM22 11h3v1h-3zM27 11h1v1h-1zM31 11h2v1h-2zM1 12h1v1h-1zM3 12h2v1h-2zM6 12h1v1h-1zM8 12h3v1h-3zM14 12h3v1h-3zM20 12h3v1h-3zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h2v1h-2zM31 12h2v1h-2zM0 13h4v1h-4zM5 13h1v1h-1zM9 13h4v1h-4zM15 13h1v1h-1zM18 13h7v1h-7zM26 13h1v1h-1zM29 13h2v1h-2zM32 13h1v1h-1zM2 14h2v1h-2zM5 14h2v1h-2zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h4v1h-4zM23 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM32 14h1v1h-1zM0 15h6v1h-6zM7 15h5v1h-5zM14 15h1v1h-1zM16 15h2v1h-2zM19 15h1v1h-1zM22 15h1v1h-1zM24 15h2v1h-2zM31 15h2v1h-2zM1 16h1v1h-1zM6 16h1v1h-1zM8 16h2v1h-2zM12 16h2v1h-2zM16 16h1v1h-1zM19 16h1v1h-1zM22 16h2v1h-2zM26 16h2v1h-2zM29 16h3v1h-3zM0 17h2v1h-2zM3 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM13 17h2v1h-2zM17 17h1v1h-1zM20 17h2v1h-2zM23 17h1v1h-1zM26 17h2v1h-2zM30 17h1v1h-1zM32 17h1v1h-1zM0 18h2v1h-2zM3 18h1v1h-1zM5 18h2v1h-2zM9 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM23 18h1v1h-1zM29 18h4v1h-4zM0 19h4v1h-4zM5 19h1v1h-1zM8 19h1v1h-1zM13 19h2v1h-2zM16 19h1v1h-1zM22 19h2v1h-2zM26 19h2v1h-2zM29 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM6 20h6v1h-6zM13 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM23 20h1v1h-1zM27 20h1v1h-1zM31 20h2v1h-2zM2 21h1v1h-1zM4 21h2v1h-2zM7 21h3v1h-3zM12 21h2v1h-2zM16 21h1v1h-1zM19 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h8v1h-8zM9 22h2v1h-2zM12 22h1v1h-1zM14 22h1v1h-1zM16 22h2v1h-2zM19 22h1v1h-1zM21 22h3v1h-3zM25 22h3v1h-3zM30 22h1v1h-1zM32 22h1v1h-1zM5 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h6v1h-6zM27 23h3v1h-3zM31 23h1v1h-1zM0 24h2v1h-2zM5 24h2v1h-2zM8 24h1v1h-1zM10 24h4v1h-4zM17 24h3v1h-3zM23 24h7v1h-7zM8 25h3v1h-3zM17 25h1v1h-1zM21 25h2v1h-2zM24 25h1v1h-1zM28 25h5v1h-5zM0 26h7v1h-7zM8 26h1v1h-1zM11 26h2v1h-2zM14 26h1v1h-1zM18 26h3v1h-3zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h2v1h-2zM32 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h3v1h-3zM14 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM24 27h1v1h-1zM28 27h2v1h-2zM31 27h2v1h-2zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM16 28h6v1h-6zM23 28h6v1h-6zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM9 29h1v1h-1zM11 29h2v1h-2zM19 29h3v1h-3zM24 29h2v1h-2zM27 29h5v1h-5zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h2v1h-2zM14 30h2v1h-2zM17 30h1v1h-1zM23 30h2v1h-2zM28 30h2v1h-2zM31 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM19 31h2v1h-2zM22 31h1v1h-1zM24 31h3v1h-3zM29 31h2v1h-2zM0 32h7v1h-7zM9 32h5v1h-5zM17 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h3v1h-3zM32 32h1v1h-1z"/></svg><span>掃描 QR 碼，送我回家<em lang="en">Scan to send me home</em></span><small>sendmehome.web.app</small></div></div>
+  </section>
+
+  <section class="step alt">
+    <div class="text"><span class="label">有人撿到時</span><h2>對方掃描標籤，傳訊息給你。</h2>
+      <p>標籤會在對方的手機打開一個網頁，寫好訊息就能傳送。</p>
+      <ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>不必安裝 App，也不必註冊帳號</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>可以不留名字</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>對方可以分享自己的位置，但由對方決定</span></li></ul></div>
+    <div class="art"><div class="screen" role="img" aria-label="撿到的人看到的網頁，訊息寫著背包在中山路的咖啡廳"><div class="head">你撿到了別人的東西<br><span>藍色後背包</span></div><div class="form"><section>你的名字（選填）<div>小明</div></section><section>給主人的訊息<div>你好！你的背包在中山路的咖啡廳。</div></section><div class="go">傳送訊息</div></div></div></div>
+  </section>
+
+  <section class="step">
+    <div class="text"><span class="label">然後拿回來</span><h2>你在 App 裡回覆。</h2>
+      <p>標籤被掃描或收到訊息時，你都會收到通知。你們可以在聊天裡約好在哪裡見面，或怎麼歸還。</p>
+      <ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>雙方都看不到彼此的電話號碼或電子郵件</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>如果對方分享了位置，可以在「地圖」中打開</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>可以封鎖濫用標籤的人</span></li></ul></div>
+    <div class="art"><div class="screen" role="img" aria-label="App 裡的聊天，約好去拿藍色後背包"><div class="bar">藍色後背包</div><div class="place"><span>中山路咖啡廳</span><em>地圖</em></div><div class="chat"><p>你好！你的背包在中山路的咖啡廳。</p><p class="me">太感謝了！我可以 5 點去拿嗎？</p><p>可以，到櫃台找小明就好。</p><p class="me">我出發了！</p></div></div></div>
+  </section>
+</main>
+
+<section class="band"><div class="wrap"><h2>你該知道的事</h2><div class="facts">
+  <p><b>你的資料不會公開</b>標籤上沒有電話號碼、電子郵件或地址。撿到的人只會看到你為標籤取的名稱。</p>
+  <p><b>它不是追蹤器</b>列印的標籤無法顯示東西在哪裡。它能幫好心人聯絡到你。</p>
+  <p><b>聊天不會永久保存</b>最後一則訊息之後大約 90 天，聊天就會刪除。你也可以提早刪除。</p>
+</div></div></section>
+
+<section class="cta wrap"><h2>即將在 iPhone 與 iPad 推出。</h2><a class="soon" href="mailto:thedizzydogstudio@gmail.com?subject=Send%20Me%20Home">有問題嗎？寫信給我們</a></section>
+
+<footer><div class="wrap"><div><a href="../../SendMeHome-Support.html?lang=zh-hant">支援</a><a href="../../SendMeHome-Privacy.html?lang=zh-hant">隱私權政策</a><a href="../../SendMeHome-Terms.html?lang=zh-hant">服務條款</a><a href="../../">Dizzy Dog Studio</a></div><span>© 2026 Dizzy Dog Studio</span></div></footer>
+</body>
+</html>

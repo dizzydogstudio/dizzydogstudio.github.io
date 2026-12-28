@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dizzy Dog Studio: Apps for iPhone, iPad and Mac</title>
-<meta name="description" content="Dizzy Dog Studio makes Node Expense, for splitting bills and tracking spending, and Watchdog, for checking if a Wi-Fi network is safe to use.">
+<meta name="description" content="Dizzy Dog Studio makes Node Expense, for splitting bills and tracking spending, Watchdog, for checking if a Wi-Fi network is safe to use, and Send Me Home, QR tags for your belongings.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://dizzydogstudio.github.io/">
 <link rel="alternate" hreflang="en" href="https://dizzydogstudio.github.io/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Dizzy Dog Studio">
 <meta property="og:url" content="https://dizzydogstudio.github.io/">
 <meta property="og:title" content="Dizzy Dog Studio: Apps for iPhone, iPad and Mac">
-<meta property="og:description" content="Dizzy Dog Studio makes Node Expense, for splitting bills and tracking spending, and Watchdog, for checking if a Wi-Fi network is safe to use.">
+<meta property="og:description" content="Dizzy Dog Studio makes Node Expense, for splitting bills and tracking spending, Watchdog, for checking if a Wi-Fi network is safe to use, and Send Me Home, QR tags for your belongings.">
 <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* Self-hosted: see assets/fonts/OFL.txt. No third-party font requests. */
@@ -35,7 +35,7 @@
   header p { font-size: 20px; color: var(--muted); max-width: 640px; margin: 0 auto; text-wrap: pretty; }
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .card { border-radius: 28px; padding: 36px 36px 0; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; }
-  .card.ne { background: #f1f0fe; --app: var(--indigo); } .card.wd { background: #EDF3FC; --app: #155ae0; }
+  .card.ne { background: #f1f0fe; --app: var(--indigo); } .card.wd { background: #EDF3FC; --app: #155ae0; } .card.smh { background: #e4f2f4; --app: #0b6e80; }
   .card .logo { display: block; width: 68px; height: 68px; margin-bottom: 18px; border-radius: 16px; transition: transform .12s; } .card .logo:hover { transform: scale(1.05); }
   .card img.icon { display: block; width: 68px; height: 68px; border-radius: 16px; }
   .card h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; }
@@ -61,6 +61,11 @@
   a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
   .shot { align-self: center; margin-top: auto; width: 270px; max-width: 86%; height: 340px; overflow: hidden; border-radius: 32px 32px 0 0; box-shadow: 0 10px 34px rgba(16,24,40,0.16); }
   .shot img { display: block; width: 100%; height: auto; }
+  .card.smh .txt { display: flex; flex-direction: column; align-items: flex-start; }
+  @media (min-width: 821px) {
+    .card.smh { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; }
+    .card.smh .txt { align-self: center; padding-bottom: 36px; } .card.smh .acts { margin-bottom: 0; } .card.smh .shot { justify-self: center; }
+  }
   .both { padding: 72px 0; }
   .both h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; text-align: center; margin-bottom: 28px; }
   .both ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -82,7 +87,7 @@
 
 <header class="wrap">
   <h1>Helpful apps for everyday life.</h1>
-  <p>Split a dinner bill. Check the hotel <span class="nw">Wi-Fi</span>. Dizzy Dog Studio makes apps for iPhone, iPad and Mac that give you a clear answer, fast.</p>
+  <p>Split a dinner bill. Check the hotel <span class="nw">Wi-Fi</span>. Help a lost bag get home. Dizzy Dog Studio makes apps for iPhone, iPad and Mac that give you a clear answer, fast.</p>
 </header>
 
 <main class="wrap">
@@ -105,17 +110,29 @@
     <div class="acts"><span class="soon">Coming soon</span><a class="t" href="./watchdog/?lang=en">Learn more</a><details class="langs"><summary aria-label="Watchdog, Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>English</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lang-menu"><a href="./watchdog/?lang=en" lang="en" hreflang="en" aria-current="true">English</a><a href="./watchdog/zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="./watchdog/ja/" lang="ja" hreflang="ja">日本語</a><a href="./watchdog/ko/" lang="ko" hreflang="ko">한국어</a></div></details></div>
     <div class="shot"><img src="./watchdog/assets/check-library.jpg" alt="Wi-Fi Check on Mountain View Library: Looks OK" width="720" height="1564" decoding="async"></div>
   </article>
+  <article class="card smh">
+    <div class="txt">
+      <a class="logo" href="./sendmehome/"><img class="icon" src="./assets/sendmehome-icon.png" alt="Send Me Home" width="68" height="68"></a>
+      <h2>Send Me Home: Lost &amp; Found <span class="nw">QR Tags</span></h2>
+      <p class="tag">Help your lost things find their way home.</p>
+      <p class="p">Put a small QR tag on your bag, keys or water bottle. Whoever finds it scans the tag and messages you, without ever seeing your phone number.</p>
+      <p class="meta">iPhone &amp; iPad · Finders can use any phone</p>
+      <div class="acts"><span class="soon">Coming soon</span><a class="t" href="./sendmehome/">Learn more</a></div>
+    </div>
+    <div class="shot"><img src="./sendmehome/assets/chat.jpg" alt="A chat in Send Me Home with the person who found a blue backpack" width="720" height="1564" decoding="async"></div>
+  </article>
 </div>
-<section class="both"><h2>What you can expect from both</h2><ul><li><b>Free to start</b>Try each app before you pay for anything</li><li><b>No ads</b>Not even in the free versions</li><li><b>No account needed to begin</b>Open the app and go</li></ul></section>
+<section class="both"><h2>What you can expect from every app</h2><ul><li><b>Free to start</b>Try each app before you pay for anything</li><li><b>No ads</b>Not even in the free versions</li><li><b>No account needed to begin</b>Open the app and go</li></ul></section>
 </main>
 
 <footer><div class="wrap">
   <div><b>Node Expense:</b><a href="./NodeExpense-Support.html">Support</a><a href="./NodeExpense-Privacy.html">Privacy Policy</a><a href="./NodeExpense-Terms.html">Terms of Service</a></div>
   <div><b>Watchdog:</b><a href="./Watchdog-Support.html">Support</a><a href="./Watchdog-Privacy.html">Privacy Policy</a><a href="./Watchdog-Terms.html">Terms of Service</a></div>
+  <div><b>Send Me Home:</b><a href="./SendMeHome-Support.html">Support</a><a href="./SendMeHome-Privacy.html">Privacy Policy</a><a href="./SendMeHome-Terms.html">Terms of Service</a></div>
   <div class="copy">© 2027 Dizzy Dog Studio</div>
 </div></footer>
 <script>
-// Close an open language list when clicking elsewhere, opening the other one, or pressing Escape.
+// Close an open language list when clicking elsewhere, opening another one, or pressing Escape.
 (function () {
   var lists = document.querySelectorAll('.langs');
   document.addEventListener('click', function (e) {

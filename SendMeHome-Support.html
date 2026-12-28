@@ -263,6 +263,7 @@
     document.querySelector('h1').textContent = titles[lang];
     document.title = 'Send Me Home — ' + titles[lang];
     document.documentElement.lang = lang === 'zh-hant' ? 'zh-Hant' : 'en';
+    document.querySelector('.brand').href = lang === 'zh-hant' ? './sendmehome/zh-Hant/' : './sendmehome/';
   }
   for (const tab of document.querySelectorAll('.lang-tab')) tab.onclick = () => { show(tab.value); scrollTo(0, 0); };
   // The app's own language wins: the browser only knows the phone's. Simplified Chinese isn't here, so it gets English.

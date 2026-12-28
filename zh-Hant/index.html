@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dizzy Dog Studio：iPhone、iPad 與 Mac App</title>
-<meta name="description" content="Dizzy Dog Studio 推出 Node Expense（分帳與記帳）和 Watchdog（檢查 Wi-Fi 是否安全）。">
+<meta name="description" content="Dizzy Dog Studio 推出 Node Expense（分帳與記帳）、Watchdog（檢查 Wi-Fi 是否安全）和 Send Me Home（失物招領 QR 碼標籤）。">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://dizzydogstudio.github.io/zh-Hant/">
 <link rel="alternate" hreflang="en" href="https://dizzydogstudio.github.io/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Dizzy Dog Studio">
 <meta property="og:url" content="https://dizzydogstudio.github.io/zh-Hant/">
 <meta property="og:title" content="Dizzy Dog Studio：iPhone、iPad 與 Mac App">
-<meta property="og:description" content="Dizzy Dog Studio 推出 Node Expense（分帳與記帳）和 Watchdog（檢查 Wi-Fi 是否安全）。">
+<meta property="og:description" content="Dizzy Dog Studio 推出 Node Expense（分帳與記帳）、Watchdog（檢查 Wi-Fi 是否安全）和 Send Me Home（失物招領 QR 碼標籤）。">
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* Self-hosted: see assets/fonts/OFL.txt. No third-party font requests. */
@@ -35,7 +35,7 @@
   header p { font-size: 20px; color: var(--muted); max-width: 640px; margin: 0 auto; text-wrap: pretty; }
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .card { border-radius: 28px; padding: 36px 36px 0; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; }
-  .card.ne { background: #f1f0fe; --app: var(--indigo); } .card.wd { background: #EDF3FC; --app: #155ae0; }
+  .card.ne { background: #f1f0fe; --app: var(--indigo); } .card.wd { background: #EDF3FC; --app: #155ae0; } .card.smh { background: #e4f2f4; --app: #0b6e80; }
   .card .logo { display: block; width: 68px; height: 68px; margin-bottom: 18px; border-radius: 16px; transition: transform .12s; } .card .logo:hover { transform: scale(1.05); }
   .card img.icon { display: block; width: 68px; height: 68px; border-radius: 16px; }
   .card h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; }
@@ -61,6 +61,11 @@
   a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
   .shot { align-self: center; margin-top: auto; width: 270px; max-width: 86%; height: 340px; overflow: hidden; border-radius: 32px 32px 0 0; box-shadow: 0 10px 34px rgba(16,24,40,0.16); }
   .shot img { display: block; width: 100%; height: auto; }
+  .card.smh .txt { display: flex; flex-direction: column; align-items: flex-start; }
+  @media (min-width: 821px) {
+    .card.smh { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; }
+    .card.smh .txt { align-self: center; padding-bottom: 36px; } .card.smh .acts { margin-bottom: 0; } .card.smh .shot { justify-self: center; }
+  }
   .both { padding: 72px 0; }
   .both h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; text-align: center; margin-bottom: 28px; }
   .both ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -82,7 +87,7 @@
 
 <header class="wrap">
   <h1>日常生活的<span class="nw">好幫手 App。</span></h1>
-  <p>聚餐分帳，檢查飯店 <span class="nw">Wi-Fi</span>。Dizzy Dog Studio 為 iPhone、iPad 與 Mac 打造 App，快速給出明確的答案。</p>
+  <p>聚餐分帳，檢查飯店 <span class="nw">Wi-Fi</span>，幫遺失的包包回家。Dizzy Dog Studio 為 iPhone、iPad 與 Mac 打造 App，快速給出明確的答案。</p>
 </header>
 
 <main class="wrap">
@@ -105,17 +110,29 @@
     <div class="acts"><span class="soon">即將推出</span><a class="t" href="../watchdog/zh-Hant/">瞭解更多</a><details class="langs"><summary aria-label="Watchdog, 語言: 繁體中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>繁體中文</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lang-menu"><a href="../watchdog/?lang=en" lang="en" hreflang="en">English</a><a href="../watchdog/zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" aria-current="true">繁體中文</a><a href="../watchdog/ja/" lang="ja" hreflang="ja">日本語</a><a href="../watchdog/ko/" lang="ko" hreflang="ko">한국어</a></div></details></div>
     <div class="shot"><img src="../watchdog/zh-Hant/assets/check-library.jpg" alt="Mountain View Library 的 Wi-Fi 檢查：看起來沒問題" width="720" height="1564" decoding="async"></div>
   </article>
+  <article class="card smh">
+    <div class="txt">
+      <a class="logo" href="../sendmehome/zh-Hant/"><img class="icon" src="../assets/sendmehome-icon.png" alt="Send Me Home" width="68" height="68"></a>
+      <h2>Send Me Home：<span class="nw">失物招領 QR 碼標籤</span></h2>
+      <p class="tag">幫遺失的東西找到回家的路。</p>
+      <p class="p">為包包、鑰匙或水壺加上小小的 QR 碼標籤。撿到的人掃描標籤，就能傳訊息給你，而且看不到你的電話號碼。</p>
+      <p class="meta">iPhone 與 iPad · 撿到的人用任何手機都可以</p>
+      <div class="acts"><span class="soon">即將推出</span><a class="t" href="../sendmehome/zh-Hant/">瞭解更多</a></div>
+    </div>
+    <div class="shot"><img src="../sendmehome/zh-Hant/assets/chat.jpg" alt="在 Send Me Home 裡和撿到藍色背包的人聊天" width="720" height="1564" decoding="async"></div>
+  </article>
 </div>
-<section class="both"><h2>兩款 App 都一樣</h2><ul><li><b>免費開始</b>先試用，再決定要不要付費</li><li><b>沒有廣告</b>免費版也沒有</li><li><b>不需帳號就能開始</b>打開 App 就能用</li></ul></section>
+<section class="both"><h2>每款 App 都一樣</h2><ul><li><b>免費開始</b>先試用，再決定要不要付費</li><li><b>沒有廣告</b>免費版也沒有</li><li><b>不需帳號就能開始</b>打開 App 就能用</li></ul></section>
 </main>
 
 <footer><div class="wrap">
   <div><b>Node Expense：</b><a href="../NodeExpense-Support.html?lang=zh-hant">支援</a><a href="../NodeExpense-Privacy.html?lang=zh-hant">隱私權</a><a href="../NodeExpense-Terms.html?lang=zh-hant">服務條款</a></div>
   <div><b>Watchdog：</b><a href="../Watchdog-Support.html?lang=zh-hant">支援</a><a href="../Watchdog-Privacy.html?lang=zh-hant">隱私權政策</a><a href="../Watchdog-Terms.html?lang=zh-hant">服務條款</a></div>
+  <div><b>Send Me Home：</b><a href="../SendMeHome-Support.html?lang=zh-hant">支援</a><a href="../SendMeHome-Privacy.html?lang=zh-hant">隱私權政策</a><a href="../SendMeHome-Terms.html?lang=zh-hant">服務條款</a></div>
   <div class="copy">© 2027 Dizzy Dog Studio</div>
 </div></footer>
 <script>
-// Close an open language list when clicking elsewhere, opening the other one, or pressing Escape.
+// Close an open language list when clicking elsewhere, opening another one, or pressing Escape.
 (function () {
   var lists = document.querySelectorAll('.langs');
   document.addEventListener('click', function (e) {
