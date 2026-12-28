@@ -53,6 +53,7 @@
   .langs { position: relative; }
   .langs summary { list-style: none; cursor: pointer; }
   .langs summary::-webkit-details-marker { display: none; }
+  .langs[open] .chev { transform: rotate(180deg); }
   .lang { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--muted);
         border: 1px solid var(--line); padding: 7px 12px; border-radius: 10px; white-space: nowrap; }
   .lang:hover { color: var(--ink); }
@@ -171,15 +172,9 @@
   /* Japanese has no spaces: break headings between phrases where the browser can (Chrome), not mid-word. */
   body:lang(ja) h1, body:lang(ja) h2 { word-break: auto-phrase; }
   /* Language names in plain sight: in the top bar on wide screens (the globe menu on phones), and in the footer. */
-  .lang-links { display: flex; gap: 2px; font-size: 13.5px; font-weight: 500; }
-  .lang-links a { padding: 6px 10px; border-radius: 8px; color: var(--muted); white-space: nowrap; }
-  .lang-links a:hover { color: var(--ink); background: var(--bg-soft); }
-  .lang-links a[aria-current] { color: var(--blue); background: var(--blue-soft); font-weight: 600; }
-  .langs { display: none; }
   .foot-langs { display: flex; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; width: 100%; }
   .foot-langs a:hover { color: var(--ink); }
   .foot-langs a[aria-current] { color: var(--ink); font-weight: 600; }
-  @media (max-width: 760px) { .lang-links { display: none; } .langs { display: block; } }
   /* Phones: the top bar keeps the language menu; the big badge sits just below in the hero. */
   @media (max-width: 760px) { .nav-right .dl-sm { display: none; } }
   /* Short tags for readers who skim (as on the Node Expense page). */
@@ -197,8 +192,7 @@
   <div class="nav-in">
     <a class="brand" href="./"><img src="../assets/icon.png" alt=""><span>Watchdog</span></a>
     <div class="nav-right">
-      <div class="lang-links"><a href="../" lang="en" hreflang="en" data-lang="en">English</a><a href="./" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant" aria-current="page">繁體中文</a><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></div>
-      <details class="langs"><summary class="lang" aria-label="語言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span></summary><div class="lang-menu"><a href="../" lang="en" hreflang="en" data-lang="en">English</a><a href="./" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant" aria-current="page">繁體中文</a><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></div></details>
+      <details class="langs"><summary class="lang" aria-label="語言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lang-menu"><a href="../" lang="en" hreflang="en" data-lang="en">English</a><a href="./" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant" aria-current="page">繁體中文</a><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></div></details>
       <span class="dl dl-sm">即將推出</span>
     </div>
   </div>
