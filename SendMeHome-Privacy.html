@@ -25,6 +25,10 @@
   a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
   .home-arrow { width: 14px; height: 14px; margin-right: -4px; flex: none; fill: none; stroke: var(--ink-muted); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   h1 { font-weight: 700; letter-spacing: -0.02em; font-size: 22px; margin-bottom: 14px; }
+  .lang-tabs { display: flex; gap: 6px; padding-bottom: 14px; }
+  .lang-tab { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); cursor: pointer; font: 500 13px/1.4 'Inter', sans-serif; }
+  .lang-tab[aria-pressed="true"] { background: var(--accent-light); border-color: #dcd8fb; color: var(--accent); font-weight: 600; }
+  .lang-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   main { max-width: 780px; margin: 0 auto; padding: 40px 24px 80px; }
   main a { color: var(--accent); text-decoration: none; font-weight: 500; }
   main a:hover { text-decoration: underline; }
@@ -51,9 +55,11 @@
   <div class="header-inner">
     <a class="brand" href="./sendmehome/" title="Back to Send Me Home"><svg class="home-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><img src="./sendmehome/assets/icon.png" alt="" width="30" height="30"><span>Send Me Home</span></a>
     <h1>Privacy Policy</h1>
+    <div class="lang-tabs"><button class="lang-tab" value="en" lang="en" aria-pressed="true">English</button><button class="lang-tab" value="zh-hant" lang="zh-Hant" aria-pressed="false">繁體中文</button></div>
   </div>
 </header>
 <main>
+<div data-lang="en" lang="en">
 <div class="meta"><strong>Last Updated:</strong> 2026-12-27<br><strong>App Name:</strong> Send Me Home Tags (shown as "Send Me Home" on your device)<br><strong>Platform:</strong> iOS, iPadOS, and the web page that opens when a tag is scanned</div>
 <h2><span class="n">1</span>Introduction</h2>
 <p>Send Me Home is made by Dizzy Dog Studio ("we", "us"). You don't need to create an account or give us your name or email address to use it. This policy explains what data we handle, why, and what choices you have. It covers two groups of people:</p>
@@ -147,7 +153,124 @@
 <h2><span class="n">13</span>Contact</h2>
 <p>If you have questions about this policy or your data, please contact:<br>
 <strong>Email:</strong> <a href="mailto:thedizzydogstudio@gmail.com">thedizzydogstudio@gmail.com</a></p>
+</div>
+<div data-lang="zh-hant" lang="zh-Hant" hidden>
+<div class="meta"><strong>最後更新：</strong> 2026-12-27<br><strong>App 名稱：</strong> Send Me Home Tags（在裝置上顯示為「Send Me Home」）<br><strong>平台：</strong> iOS、iPadOS，以及掃描標籤時打開的網頁</div>
+<h2><span class="n">1</span>簡介</h2>
+<p>Send Me Home 由 Dizzy Dog Studio（「我們」）製作。使用時不需要註冊帳號，也不需要提供你的名字或電子郵件地址。本政策說明我們處理哪些資料、原因，以及你有哪些選擇。內容涵蓋兩類使用者：</p>
+<ul>
+  <li><strong>主人：</strong>使用 App 為自己的東西建立標籤的人。</li>
+  <li><strong>撿到的人：</strong>掃描標籤的 QR 碼，並透過我們的網頁（sendmehome.web.app）聯絡主人的人。</li>
+</ul>
+<h2><span class="n">2</span>如果你使用 App（主人）</h2>
+<p>我們會在伺服器上儲存以下資料：</p>
+<ul>
+  <li><strong>隨機的使用者 ID。</strong> App 會以匿名方式為你登入，讓你的標籤和聊天保持在一起。它不會和你的名字、電子郵件地址或電話號碼連結。</li>
+  <li><strong>你的標籤和群組：</strong>名稱、你選擇的顏色和圖示，以及建立時間。任何掃描標籤的人都看得到標籤名稱，所以請不要寫入私人資訊。</li>
+  <li><strong>你傳給撿到的人的訊息。</strong></li>
+  <li><strong>你送出的檢舉：</strong>你針對聊天向我們送出的檢舉（請參閱第 5 節）。</li>
+  <li><strong>你的封鎖名單：</strong>你封鎖的每個人的瀏覽器 ID、對方提供的名字，以及封鎖多久。</li>
+  <li><strong>推播通知權杖：</strong>讓我們能在標籤被掃描或收到訊息時通知你。</li>
+  <li><strong>還原金鑰的單向雜湊值</strong>（請參閱第 4 節）。</li>
+</ul>
+<p>App 不會要求取得你裝置的位置。如果你將 QR 碼儲存到「照片」，App 只會加入那張圖片，看不到你的其他照片。</p>
+<p>當撿到的人分享位置時，App 會將座標傳送給 Apple，以查詢地點名稱。</p>
+<h2><span class="n">3</span>如果你掃描標籤（撿到的人）</h2>
+<ul>
+  <li><strong>打開網頁：</strong>即使你沒有傳送訊息，主人也會收到標籤被掃描的通知。</li>
+  <li><strong>瀏覽器 ID：</strong>網頁會建立一個隨機 ID，並保存在你瀏覽器的儲存空間中。你用同一個瀏覽器掃描的每個 Send Me Home 標籤都會使用相同的 ID，讓主人可以封鎖濫用標籤的人。主人的 App 可能會顯示其中一部分。清除瀏覽器中這個網站的資料，就會從你的瀏覽器移除它。</li>
+  <li><strong>你的名字（選填）和你的訊息：</strong>儲存在我們的伺服器上，並顯示給主人。</li>
+  <li><strong>你送出的檢舉：</strong>你針對聊天向我們送出的檢舉（請參閱第 5 節）。</li>
+  <li><strong>你的位置（選填）：</strong>只有在你勾選「和主人分享我的位置」、在瀏覽器中允許，並傳送訊息時才會傳送。主人會看到地點，也可以在「地圖」中打開。位置只會取得一次，之後我們不會追蹤你的位置。</li>
+</ul>
+<p>請不要在訊息中寫入你不想讓主人看到的內容。</p>
+<h2><span class="n">4</span>換新的 iPhone 或 iPad</h2>
+<p>為了讓你在新裝置上保留標籤，App 會建立一把隨機的還原金鑰，並保存在裝置的鑰匙圈中。如果你使用「iCloud 鑰匙圈」，Apple 也會以端對端加密的方式，在你自己的裝置之間同步一份副本。金鑰也可以透過你電腦上的加密備份轉移。</p>
+<p>在新裝置上，App 會將金鑰和你的隨機使用者 ID 傳送到我們的伺服器。如果兩者相符，新裝置就會繼續使用你的標籤。我們只保留金鑰的單向雜湊值，以及它最後一次儲存和使用的日期。</p>
+<h2><span class="n">5</span>檢舉和字詞過濾</h2>
+<p><strong>檢舉。</strong> 主人和撿到的人都可以向我們檢舉聊天。我們會儲存：</p>
+<ul>
+  <li>檢舉原因，以及檢舉人寫下的說明。</li>
+  <li>最近最多 100 則訊息的副本，以及撿到的人的名字（如果有提供）。</li>
+  <li>標籤的名稱和 ID、主人的隨機使用者 ID，以及撿到的人的瀏覽器 ID。</li>
+</ul>
+<p>副本不包含對方分享的位置，但訊息中可能會提到地點。我們會根據檢舉決定是否停止某人使用本服務，而且不會告訴對方是誰檢舉的。如果我們停止了某人的使用權，會將其隨機使用者 ID 或瀏覽器 ID 保留在名單上，以持續封鎖。如果對方改用其他瀏覽器或裝置重新開始，可能無法擋住。</p>
+<p><strong>字詞過濾。</strong> 我們的伺服器、App 和網頁會自動將訊息、撿到的人的名字，以及撿到的人看到的標籤名稱中的歧視字眼、露骨字詞和威脅換成「•••」。我們不會保留訊息或撿到的人的名字的原始文字。你自己的 App 仍會顯示你輸入的標籤名稱。</p>
+<h2><span class="n">6</span>使用資料和大概位置（僅限 App）</h2>
+<p>App 使用 Google Analytics for Firebase，讓我們了解有多少人使用，以及運作是否良好。它會收集：</p>
+<ul>
+  <li>你裝置上這個 App 的隨機識別碼。</li>
+  <li>你的裝置類型、系統版本、語言和 App 版本。</li>
+  <li>基本活動，例如何時打開 App，以及查看了哪些畫面。</li>
+  <li>你的大概位置，例如所在城市。Google 會根據你的網路連線估計，這不是你裝置的 GPS 位置。</li>
+</ul>
+<p>我們不會將你的名字、標籤名稱或訊息加入這些資料，也不會使用廣告識別碼。撿到的人使用的網頁沒有分析功能。</p>
+<p>我們不顯示廣告、不出售你的資料，也不會在其他公司的 App 和網站上追蹤你。</p>
+<h2><span class="n">7</span>我們使用的服務</h2>
+<ul>
+  <li><strong>Google Firebase</strong>負責儲存資料、執行我們的伺服器和傳送通知。我們的伺服器程式在美國執行，所以你的資料會在美國處理，也可能在 Google 營運的其他國家處理。</li>
+  <li><strong>Google reCAPTCHA 和 Google Fonts</strong>用於撿到的人的網頁。reCAPTCHA 會查看你的瀏覽器和裝置的相關資訊，以防止本服務遭到濫用。兩者都會收到你的網路（IP）位址，reCAPTCHA 也可能設定自己的 Cookie。適用 Google 的<a href="https://policies.google.com/privacy">隱私權政策</a>和<a href="https://policies.google.com/terms">服務條款</a>。</li>
+  <li><strong>Apple</strong>負責傳送通知、查詢地點名稱、同步「iCloud 鑰匙圈」，並確認要求來自正版 App。</li>
+</ul>
+<p>如果法律要求，我們也可能揭露資料。</p>
+<h2><span class="n">8</span>安全性</h2>
+<p>資料在傳送到我們的伺服器途中，以及由 Google 儲存在伺服器上時，都會加密。聊天並非端對端加密，也就是說，技術上我們能夠讀取。只有在處理檢舉、修正問題或遵守法律需要時，我們才會這麼做。請不要在聊天中傳送密碼、付款資料或其他敏感資訊。</p>
+<h2><span class="n">9</span>資料保留多久</h2>
+<ul>
+  <li><strong>聊天，</strong>包括名字和分享的位置，會在最後一則訊息之後大約 90 天刪除。如果一個標籤有超過 100 個聊天，或一個聊天有超過 500 則訊息，最舊的會提早刪除。</li>
+  <li><strong>檢舉</strong>及其訊息副本會在大約 90 天後刪除，即使聊天或標籤提早刪除也一樣。只有在我們因該檢舉停止了某人的使用權且對方仍被封鎖、法律要求，或調查需要時，才會保留更久。</li>
+  <li><strong>我們停止使用權的名單</strong>會保留到我們再次允許對方使用為止。</li>
+  <li><strong>沒有訊息的掃描紀錄</strong>會在大約兩天內刪除。</li>
+  <li><strong>標籤和群組</strong>會保留到你刪除為止。</li>
+  <li><strong>封鎖</strong>會在到期或你解除時失效。永久封鎖會持續到你解除為止。</li>
+  <li><strong>你的使用者 ID、通知權杖和還原金鑰雜湊值</strong>會保留到你要求我們刪除為止。</li>
+  <li><strong>使用資料</strong>如果和隨機識別碼連結，Google Analytics 最多保留 14 個月。無法識別裝置的總計數字可能會保留更久。</li>
+</ul>
+<h2><span class="n">10</span>刪除你的資料和你的選擇</h2>
+<p><strong>主人</strong></p>
+<ul>
+  <li>刪除標籤，就會從我們的伺服器清除它的名稱和所有聊天，你和撿到的人都看不到了。它的 QR 碼也會失效。如果聊天曾被檢舉，我們的副本會依第 9 節的說明保留。你也可以刪除單一聊天或群組。</li>
+  <li>刪除 App 並不會從我們的伺服器刪除你的資料。請先刪除你的標籤和群組，或聯絡我們。</li>
+  <li>如果要清除所有資料，請在刪除標籤之前寫電子郵件給我們，並附上一個標籤的 QR 碼圖片。我們不知道你是誰，所以需要它來找到你的資料。</li>
+  <li>你可以在裝置的「設定」中關閉通知。</li>
+</ul>
+<p><strong>撿到的人</strong></p>
+<ul>
+  <li>你可以自行決定是否分享名字和位置。</li>
+  <li>如果要刪除聊天，請向主人提出，或寫電子郵件給我們，並附上標籤的 QR 碼圖片和你傳送訊息的大約時間。</li>
+  <li>你可以在瀏覽器中清除或封鎖這個網站的 Cookie 和儲存空間。</li>
+</ul>
+<p>依你居住的地區，你可能還有其他權利，例如查看或更正你的資料，或反對使用你的資料。如果要行使這些權利，請寫電子郵件給我們。</p>
+<h2><span class="n">11</span>兒童</h2>
+<p>Send Me Home 不適合 13 歲以下的兒童使用，我們也不會在知情的情況下收集他們的個人資料。如果你認為有兒童向我們提供了個人資訊，請聯絡我們。</p>
+<h2><span class="n">12</span>本政策的變更</h2>
+<p>我們可能會更新本政策。上方的日期顯示最後一次變更的時間。</p>
+<h2><span class="n">13</span>聯絡方式</h2>
+<p>如果你對本政策或你的資料有任何問題，請聯絡：<br>
+<strong>電子郵件：</strong> <a href="mailto:thedizzydogstudio@gmail.com">thedizzydogstudio@gmail.com</a></p>
+</div>
 </main>
-<footer><a href="./SendMeHome-Terms.html">Terms of Service</a> <a href="./SendMeHome-Support.html">Support</a><br>© 2026 Dizzy Dog Studio · Send Me Home</footer>
+<footer><div data-lang="en" lang="en"><a href="./SendMeHome-Terms.html?lang=en">Terms of Service</a> <a href="./SendMeHome-Support.html?lang=en">Support</a></div><div data-lang="zh-hant" lang="zh-Hant" hidden><a href="./SendMeHome-Terms.html?lang=zh-hant">服務條款</a> <a href="./SendMeHome-Support.html?lang=zh-hant">支援</a></div>© 2026 Dizzy Dog Studio · Send Me Home</footer>
+<script>
+  const titles = { en: 'Privacy Policy', 'zh-hant': '隱私權政策' };
+  function show(lang) {
+    for (const part of document.querySelectorAll('[data-lang]')) part.hidden = part.dataset.lang !== lang;
+    for (const tab of document.querySelectorAll('.lang-tab')) tab.setAttribute('aria-pressed', tab.value === lang);
+    document.querySelector('h1').textContent = titles[lang];
+    document.title = 'Send Me Home — ' + titles[lang];
+    document.documentElement.lang = lang === 'zh-hant' ? 'zh-Hant' : 'en';
+  }
+  for (const tab of document.querySelectorAll('.lang-tab')) tab.onclick = () => { show(tab.value); scrollTo(0, 0); };
+  // The app's own language wins: the browser only knows the phone's. Simplified Chinese isn't here, so it gets English.
+  function browserLang() {
+    for (const l of navigator.languages || [navigator.language || 'en']) {
+      if (/^en\b/i.test(l)) return 'en';
+      if (/^zh-(hant|tw|hk|mo)\b/i.test(l)) return 'zh-hant';
+    }
+    return 'en';
+  }
+  const asked = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  show(titles[asked] ? asked : browserLang());
+</script>
 </body>
 </html>
